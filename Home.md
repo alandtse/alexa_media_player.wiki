@@ -56,6 +56,10 @@ Amazon may not have enabled this. Does your mobile app work?
 
 Don't use the media player UI. You need to use media_player.alexa_tts. If you can code, you can also fix the Media player UI.
 
+> Alexa suddenly stopped working. It was working for a few months.
+
+The login cookie may have expired.  Delete your alexa_media.pickle from your configuration directory and restart HA. If you're uncomfortable deleting it, rename it to alexa_media.pickle.old so you can restore it.
+
 > My question or issue isn't here!
 
 Search the [community thread](https://community.home-assistant.io/t/echo-devices-alexa-as-media-player-testers-needed/) and put the answer here or file an [issue](https://github.com/keatontaylor/custom_components/issues) if it's new.
