@@ -32,7 +32,8 @@ media_player:
 Once set, reboot and you should see all your Alexa devices in home assistant
 
 # Notable Additional Features
-Text-to-Speech - Can be invoked from the HA UI services menu. media_player.alexa_tts and requires a payload like this:
+## Text-to-Speech
+Can be invoked from the HA UI services menu. media_player.alexa_tts and requires a payload like this:
 
 ```json
 {"entity_id": "media_player.bedroom_echo_dot", "message": "Test message"}
@@ -40,13 +41,17 @@ Text-to-Speech - Can be invoked from the HA UI services menu. media_player.alexa
 
 **The Media_Player UI will not work!**
 
+### Known working languages:
+* US English
+* Italian
+
 ## Online status of devices 
 Additional attribute to tell you if the Alexa device is online (extremely useful if you want to send a TTS after one has come back online (such as one in a vehicle)
 
 # FAQ and common errors
 > idna.core.InvalidCodepoint: Codepoint U+201C at position 1 of '“amazon' not allowed
 
-Remove or change the quotations in the configuration.
+You copy and pasted the configuration values with a "smart" quotation which is unsupported.  Remove or change the quotations in the configuration.
 
 > TTS doesn't support my language. (e.g., Spanish).
 
