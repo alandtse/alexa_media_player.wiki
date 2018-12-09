@@ -12,28 +12,31 @@ Allows for control of Amazon Echo products as home assistant media devices with 
 * Next/Previous (Track)
 * Volume
 * Retrieval for displaying in home assistant of:
- * Song Title
- * Artists Name
- * Album Name
- * Album Image
+  * Song Title
+  * Artists Name
+  * Album Name
+  * Album Image
 
 # Installation of Custom Component
-## Installing the custom component
 First thing is to download the alexa.py file. This file will be placed in your config directory under a folder named custom_components/media_player. If these folders do not exist you can add them.
 
 Once there you’ll need to update your config to include the following:
 
-> media_player:
->    \- platform: alexa
->     email: your amazon email
->     password: your amazon password
->     url: amazon.com
+```yaml
+media_player:
+  - platform: alexa
+    email: your amazon email
+    password: your amazon password
+    url: amazon.com
+```
 Once set, reboot and you should see all your Alexa devices in home assistant
 
 # Notable Additional Features
 Text-to-Speech - Can be invoked from the HA UI services menu. media_player.alexa_tts and requires a payload like this:
 
-`{"entity_id": "media_player.bedroom_echo_dot", "message": "Test message"}`
+```json
+{"entity_id": "media_player.bedroom_echo_dot", "message": "Test message"}
+```
 
 **The Media_Player UI will not work!**
 
