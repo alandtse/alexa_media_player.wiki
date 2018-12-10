@@ -43,7 +43,8 @@ Can be invoked from the HA UI services menu. media_player.alexa_tts and requires
 
 ### Known working languages:
 * US English
-* Italian
+* [Italian](https://community.home-assistant.io/t/echo-devices-alexa-as-media-player-testers-needed/58639/1334)
+* [Mexican Spanish](https://community.home-assistant.io/t/echo-devices-alexa-as-media-player-testers-needed/58639/1431)
 
 ## Online status of devices 
 Additional attribute to tell you if the Alexa device is online (extremely useful if you want to send a TTS after one has come back online (such as one in a vehicle)
