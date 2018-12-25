@@ -29,7 +29,47 @@ media_player:
     password: your amazon password
     url: amazon.com
 ```
-Once set, reboot and you should see all your Alexa devices in home assistant
+Once set, reboot and you should see all your Alexa devices in home assistant.
+
+## Configuring Inclusions or Exclusions
+
+Starting with version 0.9.6 you have the ability to only include or exclude devices.  The configuration file needs the Amazon name and **not** the homeassistant entity_id.  To find the Amazon name, check the Alexa app or get it from the raw json from [here (update to your region url](https://alexa.amazon.com/api/devices-v2/device). 
+ Specifically, look for the “accountName” attribute in the json response.
+
+```json (abbreviated example)
+{"devices":[{"accountName":"Kitchen"},  {"accountName":"Stairs"}]}
+```
+
+To exclude devices, you will need to exclude them with the `exclude_devices` key.  Please note it is case sensitive and you will need to use quotations for entries with spaces.
+
+```yaml
+media_player:
+  - platform: alexa
+    email: your amazon email
+    password: your amazon password
+    url: amazon.com
+    exclude_devices:
+      - "This Device"
+      - "Alan's Alexa Apps"
+      - Stairs
+      - Garage
+```
+
+Alternatively, you can only include specific devices using the `include_devices` key. If you have both `include_devices` and `exclude_devices`, the exclude will only remove devices already included. So in the example below, only "Master Bedroom" will be picked up.
+
+```yaml
+media_player:
+  - platform: alexa
+    email: your amazon email
+    password: your amazon password
+    url: amazon.com
+    include_devices:
+      - "Master Bedroom"
+      - Stairs
+    exclude_devices:
+      - Stairs
+      - Garage
+```
 
 # Notable Additional Features
 ## Text-to-Speech
@@ -65,6 +105,12 @@ Don't use the media player UI. You need to use media_player.alexa_tts. If you ca
 > Alexa suddenly stopped working. It was working for a few months.
 
 The login cookie may have expired.  Delete your alexa_media.pickle from your configuration directory and restart HA. If you're uncomfortable deleting it, rename it to alexa_media.pickle.old so you can restore it.
+
+> urllib3.exceptions.NewConnectionError: <urllib3.connection.VerifiedHTTPSConnection object at 0x7010b490>: Failed to establish a new connection: [Errno -3] Try again
+> urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='alexa.amazon.com', port=443): Max retries exceeded with url: /api/devices-v2/device (Caused by NewConnectionError('<urllib3.connection.VerifiedHTTPSConnection object at 0x7010b490>: Failed to establish a new connection: [Errno -3] Try again',))
+> requests.exceptions.ConnectionError: HTTPSConnectionPool(host='alexa.amazon.com', port=443): Max retries exceeded with url: /api/devices-v2/device (Caused by NewConnectionError('<urllib3.connection.VerifiedHTTPSConnection object at 0x7010b490>: Failed to establish a new connection: [Errno -3] Try again',))
+
+Reboot. Connection pool issues are deeper issues for HA.
 
 > How do I enable debug logging for the component?
 
