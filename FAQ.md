@@ -1,27 +1,27 @@
 # FAQ and common errors
-> idna.core.InvalidCodepoint: Codepoint U+201C at position 1 of '“amazon' not allowed
+## idna.core.InvalidCodepoint: Codepoint U+201C at position 1 of '“amazon' not allowed
 
 You copy and pasted the configuration values with a "smart" quotation which is unsupported.  Remove or change the quotations in the configuration.
 
-> TTS doesn't support my language. (e.g., Spanish).
+## TTS doesn't support my language. (e.g., Spanish).
 
 Amazon may not have enabled this. Please review [this list](#known-working-languages) for known supported languages.  Does your mobile app work with the language? If not, it's probably Amazon.
 
-> Sorry, text to speech cannot be read with the alexa tts media player service
+## Sorry, text to speech cannot be read with the alexa tts media player service
 
 Don't use the media player UI. You need to use media_player.alexa_tts. If you can code, you can also fix the Media player UI.
 
-> Alexa suddenly stopped working. It was working for a few months.
+## Alexa suddenly stopped working. It was working for a few months.
 
 The login cookie may have expired.  Delete your alexa_media.pickle from your configuration directory and restart HA. If you're uncomfortable deleting it, rename it to alexa_media.pickle.old so you can restore it.
 
-> urllib3.exceptions.NewConnectionError: <urllib3.connection.VerifiedHTTPSConnection object at 0x7010b490>: Failed to establish a new connection: [Errno -3] Try again
-> urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='alexa.amazon.com', port=443): Max retries exceeded with url: /api/devices-v2/device (Caused by NewConnectionError('<urllib3.connection.VerifiedHTTPSConnection object at 0x7010b490>: Failed to establish a new connection: [Errno -3] Try again',))
-> requests.exceptions.ConnectionError: HTTPSConnectionPool(host='alexa.amazon.com', port=443): Max retries exceeded with url: /api/devices-v2/device (Caused by NewConnectionError('<urllib3.connection.VerifiedHTTPSConnection object at 0x7010b490>: Failed to establish a new connection: [Errno -3] Try again',))
+## urllib3.exceptions.NewConnectionError: <urllib3.connection.VerifiedHTTPSConnection object at 0x7010b490>: Failed to establish a new connection: [Errno -3] Try again
+## urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='alexa.amazon.com', port=443): Max retries exceeded with url: /api/devices-v2/device (Caused by NewConnectionError('<urllib3.connection.VerifiedHTTPSConnection object at 0x7010b490>: Failed to establish a new connection: [Errno -3] Try again',))
+##  requests.exceptions.ConnectionError: HTTPSConnectionPool(host='alexa.amazon.com', port=443): Max retries exceeded with url: /api/devices-v2/device (Caused by NewConnectionError('<urllib3.connection.VerifiedHTTPSConnection object at 0x7010b490>: Failed to establish a new connection: [Errno -3] Try again',))
 
 Reboot. Connection pool issues are deeper issues for HA.
 
-> How do I enable debug logging for the component?
+## How do I enable debug logging for the component?
 
 To turn on DEBUG mode, you’d need to edit your configuration.yaml:
 ```yaml
@@ -29,6 +29,6 @@ logger:
   logs:
     custom_components.media_player.alexa: debug
 ```
-> My question or issue isn't here!
+## My question or issue isn't here!
 
 Search the [community thread](https://community.home-assistant.io/t/echo-devices-alexa-as-media-player-testers-needed/) and put the answer here or file an [issue](https://github.com/keatontaylor/custom_components/issues) if it's new.
