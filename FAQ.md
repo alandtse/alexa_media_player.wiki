@@ -10,6 +10,7 @@ Amazon may not have enabled this. Please review [this list](#known-working-langu
 ## Sorry, text to speech cannot be read with the alexa tts media player service
 
 Don't use the media player UI. You need to use media_player.alexa_tts. If you can code, you can also fix the Media player UI.
+You can of course use the Lovelace custom-card, [Mini Media Player](https://github.com/kalkih/mini-media-player) to get it working in lovelace
 
 ## Alexa suddenly stopped working. It was working for a few months.
 
