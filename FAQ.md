@@ -49,6 +49,8 @@ This will generate two debug files in the configuration directory.
 * `alexa_mediaget.html` - This will show the initial form where the credentials will be input.
 * `alexa_mediapost.html` - This is the webpage immediately after submitting login credential data via a post.  This will often show Amazon's response indicating a need for 2FA or a captcha.
 
+While you can use these html files in your browser to see where you are in the login process, actually logging in won't solve the component login problems as the component won't be able to save any cookies you generate in your browser.
+
 ## My question or issue isn't here!
 
 Search the [community thread](https://community.home-assistant.io/t/echo-devices-alexa-as-media-player-testers-needed/) and put the answer here or file an [issue](https://github.com/keatontaylor/custom_components/issues) if it's new.
