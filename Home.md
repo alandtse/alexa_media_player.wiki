@@ -37,7 +37,7 @@ Additional attribute to tell you if the Alexa device is online (extremely useful
 
 ## Experimental Feature
 ### Last called device
-Each device will report whether it is the `last_called` or not. This could allow us to identify the device that was called according to the Alexa Activities API.
+Each device will report whether it is the `last_called` or not. This allows us to identify the device that was called according to the Alexa Activities API.
 
 ### Creating sensor.last_alexa
 ```
