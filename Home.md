@@ -37,4 +37,18 @@ Additional attribute to tell you if the Alexa device is online (extremely useful
 
 ## Experimental Feature
 ### Last called device
-Each device will report whether it is the `last_called` or not. This could allow us to send TTS to the device we last spoke to.
+Each device will report whether it is the `last_called` or not. This could allow us to identify the device that was called according to the Alexa Activities API.
+
+### Creating sensor.last_alexa
+```
+sensor:
+  - platform: template
+    sensors:
+      last_alexa:
+        value_template: >
+          {%- for entity in states.media_player -%}
+            {%- if state_attr(entity.entity_id, 'last_called') == True -%}
+              {{ entity.entity_id }}
+            {%- endif -%}
+          {%- endfor -%}
+```
