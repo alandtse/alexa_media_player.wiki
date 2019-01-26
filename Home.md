@@ -34,3 +34,7 @@ Can be invoked from the HA UI services menu. media_player.alexa_tts and requires
 
 ## Online status of devices
 Additional attribute to tell you if the Alexa device is online (extremely useful if you want to send a TTS after one has come back online (such as one in a vehicle)
+
+## Experimental Feature
+### Last called device
+Each device will report whether it is the `last_called` or not. This could allow us to send TTS to the device we last spoke to.
