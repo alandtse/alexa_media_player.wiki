@@ -1,0 +1,55 @@
+# 1.0.0 in-dev
+* Split to platform and pypi API
+* Add multiple account support
+* Fix bug where cookie login didn't detect changes in configuration
+
+# 0.10.1 1/25/2019
+* Typo fix in last_call
+
+# 0.10.0 1/25/2019
+* Bug fix to use logged in user for media playback
+* Add last_called attribute (thanks @brianhanifin)
+
+# 0.9.6 12/22/2018
+* Add exclude and include device config (thanks @nuttytree)
+
+# 0.9.5 9/11/2018
+* Bug fixes on get_bluetooth parsing
+* Change refresh to online devices only
+
+# 0.9.4 8/31/2018
+* Fix bug where failed cookie login doesn't try config login
+# 0.9.3 8/30/2018
+* Handle Amazon verification method request page
+# 0.9.2 8/25/2018
+* Bug fixes on unavailable data
+# 0.9.1 8/20/2018
+* Bug fixes to improve login robustness and unavailable data
+# 0.9.0 8/13/2018
+* Add 2FA support
+# 0.8.1 8/7/2018
+* Json fixes for python 3.5
+# 0.8.0 8/5/2018
+* Bug fixes
+* Flake 8 lint fixes
+
+# 0.7.1 8/4/2018
+* Bug fixes
+* Cookie support
+* Play media support
+
+# 0.6 7/17/2018
+* Fix bs4 issues
+* Add configurator and deprecate addon requirement
+
+# 0.5 7/10/2018
+* Add bluetooth disconnect controls
+
+# 0.4 7/10/2018
+* First versioned release
+* Bluetooth device selection
+
+# < 0.4 7/3/2018
+* Initial public release
+
+This changelog was manually created based off the commit history after the fact by a contributor (@alandtse) and not the original maintainer (@keatontaylor). [Commit history](https://github.com/keatontaylor/custom_components/commits/master) should be considered authoritative.
