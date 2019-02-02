@@ -27,7 +27,7 @@ Can be invoked from the HA UI services menu. media_player.alexa_tts and requires
 
 **The Media_Player UI will not work!**
 
-### Known working languages:
+### Known working languages for TTS:
 * US English
 * [Italian](https://community.home-assistant.io/t/echo-devices-alexa-as-media-player-testers-needed/58639/1334)
 * [Mexican Spanish](https://community.home-assistant.io/t/echo-devices-alexa-as-media-player-testers-needed/58639/1431)
@@ -35,20 +35,5 @@ Can be invoked from the HA UI services menu. media_player.alexa_tts and requires
 ## Online status of devices
 Additional attribute to tell you if the Alexa device is online (extremely useful if you want to send a TTS after one has come back online (such as one in a vehicle)
 
-## Experimental Feature
-### Last called device
+## Last called device (versions >= 0.10.0)
 Each device will report whether it is the `last_called` or not. This allows us to identify the device that was called according to the Alexa Activities API.
-
-### Creating sensor.last_alexa
-```
-sensor:
-  - platform: template
-    sensors:
-      last_alexa:
-        value_template: >
-          {%- for entity in states.media_player -%}
-            {%- if state_attr(entity.entity_id, 'last_called') == True -%}
-              {{ entity.entity_id }}
-            {%- endif -%}
-          {%- endfor -%}
-```
