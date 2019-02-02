@@ -1,5 +1,43 @@
-# Installation and Configuration of Custom Component
-First thing is to download the alexa.py file. This file will be placed in your config directory under a folder named custom_components/media_player. If these folders do not exist you can add them.
+# Installation and Configuration 
+## (Versions > 1.0.0)
+**Please note these are pre-release instructions for a pre-release build with breaking changes. You should only be using this version if you are comfortable debugging issues without help.**
+
+### Install dependencies
+As of 1.0.0 we have broken out the alexapy library into a separate library as required by Home assistant. The beta repo is [here](https://gitlab.com/alandtse/alexapy). Currently it is unpublished to pypi but may be installed manually using pip below:
+```bash
+pip3 install git+https://gitlab.com/alandtse/alexapy.git
+```
+
+### Download python files
+Reproduce the directory structure of the [experimental branch](https://github.com/alandtse/custom_components/tree/platform) in your config directory custom_components directory. You will need to create the custom_components directory.
+
+### Configure HA
+Once there you’ll need to update your config to include the following under the **alexa_media domain**:
+
+```yaml
+alexa_media:
+  accounts:
+    - email: your amazon email
+      password: your amazon password
+      url: amazon.com
+```
+
+Multiple accounts has been added but [need feedback](https://github.com/keatontaylor/custom_components/issues):
+```yaml
+alexa_media:
+  accounts:
+    - email: your amazon email
+      password: your amazon password
+      url: amazon.com
+    - email: your second email
+      password: your amazon password
+      url: amazon.com
+```
+
+Please note that for version 1.0.0 and greater, all other instructions should use the alexa_media domain and not the media_player domain.
+
+## (Versions < 1.0.0)
+First thing is to download the media_player alexa.py file. This file will be placed in your config directory under a folder named custom_components/media_player. If these folders do not exist you can add them.
 
 Once there you’ll need to update your config to include the following:
 
@@ -10,14 +48,14 @@ media_player:
     password: your amazon password
     url: amazon.com
 ```
-Once set, reboot and you should see all your Alexa devices in home assistant.
+Once set, restart home assistant and you should see all your Alexa devices in home assistant. Amazon may require additional steps like a Captcha or 2FA. In this case, home assistant will provide a configurator to guide you through final installation.
 
-## Configuring Inclusions or Exclusions
+## Configuring Inclusions or Exclusions (versions >= 0.9.6)
 
 Starting with version 0.9.6 you have the ability to only include or exclude devices.  The configuration file needs the Amazon name and **not** the homeassistant entity_id.  To find the Amazon name, check the Alexa app or get it from the raw json from [here (update to your region url](https://alexa.amazon.com/api/devices-v2/device).
  Specifically, look for the “accountName” attribute in the json response.
 
-```json (abbreviated example)
+```json
 {"devices":[{"accountName":"Kitchen"},  {"accountName":"Stairs"}]}
 ```
 
@@ -50,4 +88,20 @@ media_player:
     exclude_devices:
       - Stairs
       - Garage
+```
+### Last called device (versions >= 0.10.0)
+Each device will report whether it is the `last_called` or not. This allows us to identify the device that was called according to the Alexa Activities API.
+
+### Creating sensor.last_alexa
+```yaml
+sensor:
+  - platform: template
+    sensors:
+      last_alexa:
+        value_template: >
+          {%- for entity in states.media_player -%}
+            {%- if state_attr(entity.entity_id, 'last_called') == True -%}
+              {{ entity.entity_id }}
+            {%- endif -%}
+          {%- endfor -%}
 ```
