@@ -9,7 +9,13 @@ pip3 install git+https://gitlab.com/alandtse/alexapy.git
 ```
 
 ### Download python files
-Reproduce the directory structure of the [experimental branch](https://github.com/alandtse/custom_components/tree/platform) in your config directory custom_components directory. You will need to create the custom_components directory.
+Reproduce the directory structure of the [experimental branch](https://github.com/alandtse/custom_components/tree/platform) in your config directory custom_components directory and copy alexa_media.py. Currently it should look like:
+```
+custom_components
+  alexa_media.py
+  media_player
+    alexa_media.py
+```
 
 ### Configure HA
 Once there you’ll need to update your config to include the following under the **alexa_media domain**:
