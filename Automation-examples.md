@@ -1,7 +1,7 @@
 Send TTS message after a sensor change:
 
 scripts.yaml
-----
+```yaml
 doorbell:
   alias: Doorbell
   sequence:
@@ -13,9 +13,9 @@ doorbell:
     data_template:
       entity_id: media_player.upstairs
       message: -> ' Ding-Dong. Someone is at the door.'
-----
+```
 automation.yaml
-----
+```yaml
 - id: washing_machine_finished
   alias: Washing machine klaar
   trigger:
@@ -28,9 +28,9 @@ automation.yaml
     data_template:
       entity_id: media_player.downstairs
       message: -> 'Yo.. The washing machine is finished. Get off the couch.'
-----
+```
 Templating also works in script/automation:
-----
+```yaml
 remco_home:
   alias: Remco comes home
   sequence:
@@ -44,8 +44,9 @@ remco_home:
         inside is {{ states("sensor.broadlink_sensor_temperature") }} degrees. And
         outside it is {{ states("sensor.weather_temperature") }} degrees.'
     service: media_player.alexa_tts
-----
-----
+```
+
+```yaml
 remco_woke_up:
   sequence:
   - data_template:
@@ -59,4 +60,4 @@ remco_woke_up:
         }} minutes if you take {{ states.sensor.waze_travel_time.attributes.route
         }}. Have a nice day'
     service: media_player.alexa_tts
-----
+```
