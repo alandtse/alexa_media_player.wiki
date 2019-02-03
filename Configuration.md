@@ -9,7 +9,7 @@ pip3 install git+https://gitlab.com/alandtse/alexapy.git
 ```
 
 ### Download python files
-Reproduce the directory structure of the [experimental branch](https://github.com/alandtse/custom_components/tree/alexapy) in your config directory custom_components directory and copy alexa_media.py. Currently it should look like:
+Reproduce the directory structure of the [experimental dev branch](https://github.com/alandtse/custom_components/tree/dev) in your config directory custom_components directory and copy alexa_media.py. Currently it should look like:
 ```
 custom_components
   alexa_media.py
