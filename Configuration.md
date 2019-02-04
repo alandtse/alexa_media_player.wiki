@@ -5,8 +5,9 @@
 ### Install dependencies
 As of 1.0.0 we have broken out the alexapy library into a separate library as required by Home assistant. The beta repo is [here](https://gitlab.com/alandtse/alexapy). Currently it is unpublished to pypi but may be installed manually using pip below:
 ```bash
-pip3 install git+https://gitlab.com/alandtse/alexapy.git
+pip3 install --force git+https://gitlab.com/alandtse/alexapy.git
 ```
+As this is a dev build without version control, if something is breaking, please rerun the install command to force an update if you receive any errors.
 
 ### Download python files
 Reproduce the directory structure of the [experimental dev branch](https://github.com/alandtse/custom_components/tree/dev) in your config directory custom_components directory and copy alexa_media.py. Currently it should look like:
@@ -96,8 +97,9 @@ media_player:
       - Garage
 ```
 ### Last called device (versions >= 0.10.0)
-Each device will report whether it is the `last_called` or not. This allows us to identify the device that was called according to the Alexa Activities API.
+Each device will report an attribute on whether it is the `last_called` device or not. This allows us to identify the device that was called according to the Alexa Activities API. This is updated based on the [scan_interval](#scan-interval-versions--100).
 
+Here is an example to create a sensor based off the attribute.
 ### Creating sensor.last_alexa
 ```yaml
 sensor:
@@ -110,4 +112,17 @@ sensor:
               {{ entity.entity_id }}
             {%- endif -%}
           {%- endfor -%}
+```
+### Scan interval (versions >= 1.0.0)
+The default scan_interval has been increased from 30 seconds to 60 seconds and is now configurable. There is still a non-user configurable hard limiter at 15 seconds.
+
+**Please be careful as each additional Alexa device on your network will contact Amazon and excessive flooding may result in Amazon throttling your account.**  As of 1.0.0, we have implemented countermeasures so media players will stop polling when idle. Polling will resume automatically if controlled via voice or through HA. 
+
+```yaml
+alexa_media:
+  accounts:
+  - email: your amazon email
+    password: your amazon password
+    url: amazon.com
+    scan_interval: 30
 ```
