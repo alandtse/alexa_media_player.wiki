@@ -37,3 +37,32 @@ Additional attribute to tell you if the Alexa device is online (extremely useful
 
 ## Last called device (versions >= 0.10.0)
 Each device will report whether it is the `last_called` or not. This allows us to identify the device that was called according to the Alexa Activities API.
+
+## In development
+
+### Sequence commands (versions >= 1.0.0)
+Alexa accepts certain sequences and this is what provides TTS and play_media. This is now exposed through the media_player.play_media service when the `media_content_type` is set to `sequence` 
+
+Example json:
+```json
+{
+  "entity_id": "media_player.alexa",
+  "media_content_id": "Alexa.Joke.Play",
+  "media_content_type": "sequence"
+}
+```
+
+Supported sequences (may be region specific):
+* Alexa.Weather.Play
+* Alexa.Traffic.Play
+* Alexa.FlashBriefing.Play
+* Alexa.GoodMorning.Play
+* Alexa.GoodNight.Play
+* Alexa.SingASong.Play
+* Alexa.TellStory.Play
+* Alexa.FunFact.Play
+* Alexa.Joke.Play
+* Alexa.Music.PlaySearchPhrase
+* Alexa.Calendar.PlayTomorrow
+* Alexa.Calendar.PlayToday
+* Alexa.Calendar.PlayNext
