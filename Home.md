@@ -66,6 +66,7 @@ Supported sequences (may be region specific):
 * Alexa.Calendar.PlayTomorrow
 * Alexa.Calendar.PlayToday
 * Alexa.Calendar.PlayNext
+* Alexa.CleanUp.Play
 
 ### Automation routines (versions >= 1.0.0)
 Running Alexa automation routines is now supported.  Please create them using the Alexa [app](https://www.amazon.com/gp/help/customer/display.html?nodeId=G202200080) and ensure they are **enabled**.  This is now exposed through the media_player.play_media service when the `media_content_type` is set to `routine` 
