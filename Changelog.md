@@ -1,10 +1,11 @@
 # 1.0.0 in-dev
-* Split to platform and pypi API
-* Add multiple account support
-* Fix bug where cookie login didn't detect changes in configuration
-* Reduce media player polling. Polling should restart using HA or voice, but not other Apps.
+* Split to platform and pypi API (resolves #14, #62)
+* Add multiple account support (resolves #37)
+* Fix bug where cookie login didn't detect changes in configuration (resolves #63)
+* Reduce media player polling. Polling should restart using HA or voice, but not other Apps. (resolves #70)
 * Add sequence processing for more programmatic support.
 * Add automation routine support.
+* Allow for volume changes when media not playing or paused (resolves #43)
 
 # 0.10.1 1/25/2019
 * Typo fix in last_call
