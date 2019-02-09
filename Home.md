@@ -3,7 +3,7 @@ Welcome to the alexa media player wiki!
 # What This Is:
 This topic and this post is a place I hope to use to collaborate with enthusiastic Home Assistant users that want to see this component become the best it possibly can be. What I hope for is that we can each test and debug features within our skill set to make sure that once submitted for code review to be integrated into an official home assistant component that it will be a seamless experience for all users that wish to enable it.
 
-For anyone who wishes to install the custom component and hassio add-on (or docker container) be aware that this component is absolutely still a work in progress and may have currently unforeseen issues. With that said
+For anyone who wishes to install the custom component be aware that this component is absolutely still a work in progress and may have currently unforeseen issues. With that said
 
 # What It Does:
 Allows for control of Amazon Echo products as home assistant media devices with the following features:
@@ -51,7 +51,6 @@ Example json:
   "media_content_type": "sequence"
 }
 ```
-
 Supported sequences (may be region specific):
 * Alexa.Weather.Play
 * Alexa.Traffic.Play
@@ -67,6 +66,8 @@ Supported sequences (may be region specific):
 * Alexa.Calendar.PlayToday
 * Alexa.Calendar.PlayNext
 * Alexa.CleanUp.Play
+
+Follow these [instructions](../Sequence-Discovery) to discover more sequences and please update this list!
 
 ### Automation routines (versions >= 1.0.0)
 Running Alexa automation routines is now supported.  Please create them using the Alexa [app](https://www.amazon.com/gp/help/customer/display.html?nodeId=G202200080) and ensure they are **enabled**.  This is now exposed through the media_player.play_media service when the `media_content_type` is set to `routine` 
