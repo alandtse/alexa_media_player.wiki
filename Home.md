@@ -66,6 +66,7 @@ Supported sequences (may be region specific):
 * Alexa.Calendar.PlayToday
 * Alexa.Calendar.PlayNext
 * Alexa.CleanUp.Play
+* Alexa.ImHome.Play
 
 Follow these [instructions](../wiki/Sequence-Discovery) to discover more sequences and please update this list!
 
