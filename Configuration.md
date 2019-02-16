@@ -2,6 +2,9 @@
 ## (Versions > 1.0.0)
 **Please note these are pre-release instructions for a pre-release build with breaking changes. You should only be using this version if you are comfortable debugging issues without help.**
 
+### Update HA to 0.88.0 or above.
+The latest build will only work on **HA >= 0.88.0**. We are targeting that release now.
+
 ### Install dependencies
 As of 1.0.0 we have broken out the alexapy library into a separate library as required by Home assistant. The beta repo is [here](https://gitlab.com/alandtse/alexapy). Currently it is unpublished to pypi but may be installed manually using pip below:
 ```bash
@@ -13,9 +16,9 @@ As this is a dev build without version control, if something is breaking, please
 Reproduce the directory structure of the [experimental dev branch](https://github.com/alandtse/custom_components/tree/dev) in your config directory custom_components directory and copy alexa_media.py. Currently it should look like:
 ```
 custom_components
-  alexa_media.py
   media_player
-    alexa_media.py
+    __init__.py
+    media_player.py
 ```
 
 ### Configure HA
