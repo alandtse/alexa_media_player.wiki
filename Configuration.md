@@ -16,8 +16,9 @@ As this is a dev build without version control, if something is breaking, please
 Reproduce the directory structure of the [experimental dev branch](https://github.com/alandtse/custom_components/tree/dev) in your config directory custom_components directory and copy alexa_media.py. Currently it should look like:
 ```
 custom_components
-  media_player
+  alexa_media
     __init__.py
+    const.py
     media_player.py
 ```
 
