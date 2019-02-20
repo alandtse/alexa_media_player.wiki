@@ -7,6 +7,9 @@
 * Add automation routine support.
 * Allow for volume changes when media not playing or paused (resolves #43)
 
+# 0.10.2 2/20/2019
+* Fix for HA 0.88.0 architecture change (#77)
+
 # 0.10.1 1/25/2019
 * Typo fix in last_call
 
