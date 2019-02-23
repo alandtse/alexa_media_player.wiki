@@ -69,7 +69,6 @@ alexa_media:
   accounts:
   - email: your amazon email
     password: your amazon password
-    password: your amazon password
     url: amazon.com
     exclude_devices:
       - "This Device"
