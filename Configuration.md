@@ -65,9 +65,10 @@ Starting with version 0.9.6 you have the ability to only include or exclude devi
 To exclude devices, you will need to exclude them with the `exclude_devices` key.  Please note it is case sensitive and you will need to use quotations for entries with spaces.
 
 ```yaml
-media_player:
-  - platform: alexa
-    email: your amazon email
+alexa_media:
+  accounts:
+  - email: your amazon email
+    password: your amazon password
     password: your amazon password
     url: amazon.com
     exclude_devices:
@@ -80,9 +81,9 @@ media_player:
 Alternatively, you can only include specific devices using the `include_devices` key. If you have both `include_devices` and `exclude_devices`, the exclude will only remove devices already included. So in the example below, only "Master Bedroom" will be picked up.
 
 ```yaml
-media_player:
-  - platform: alexa
-    email: your amazon email
+alexa_media:
+  accounts:
+  - email: your amazon email
     password: your amazon password
     url: amazon.com
     include_devices:
