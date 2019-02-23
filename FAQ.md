@@ -24,7 +24,7 @@ Reboot. Connection pool issues are deeper issues for HA.
 
 ## How do I enable debug logging for the component?
 
-To turn on DEBUG mode, you’d need to edit your configuration.yaml:
+To turn on DEBUG mode, you’d need to edit your configuration.yaml.  **Before publicly posting logs, please scrub emails, cookies, serialNumbers, etc.**
 ```yaml
 logger:
   logs:
