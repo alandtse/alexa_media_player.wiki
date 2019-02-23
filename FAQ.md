@@ -37,12 +37,12 @@ The component can also capture the various Amazon webpages it is processing. Thi
 **Please note, Amazon pages may store login credentials in the html, so be careful sharing these files without scrubbing. Also, this debug functionality may change between versions depending on the last issue debugged.**
 
 ```yaml
-media_player:
-  - platform: alexa
-    email: your amazon email
-    password: your amazon password
-    url: amazon.com
-    debug: True
+alexa_media:
+  accounts:
+    - email: your amazon email
+      password: your amazon password
+      url: amazon.com
+      debug: True
 ```
 This will generate two debug files in the configuration directory.
 
