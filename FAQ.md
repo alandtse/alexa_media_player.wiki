@@ -32,6 +32,8 @@ logger:
     custom_components.alexa_media: debug  
 # for v 0.0.0
    custom_components.media_player.alexa: debug
+# for API debugging (verbose and intended for service debugging)
+   alexapy: debug
 ```
 
 ## How do I enable advanced debugging?
