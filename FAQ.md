@@ -14,7 +14,7 @@ You can of course use the Lovelace custom-card, [Mini Media Player](https://gith
 
 ## Alexa suddenly stopped working. It was working for a few months.
 
-The login cookie may have expired.  Delete your alexa_media.pickle from your configuration directory and restart HA. If you're uncomfortable deleting it, rename it to alexa_media.pickle.old so you can restore it.
+The login cookie may have expired.  Delete your alexa_media.(email).pickle from your configuration directory and restart HA. If you're uncomfortable deleting it, rename it to alexa_media.pickle.old so you can restore it.
 
 ## urllib3.exceptions.NewConnectionError: <urllib3.connection.VerifiedHTTPSConnection object at 0x7010b490>: Failed to establish a new connection: [Errno -3] Try again
 ## urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='alexa.amazon.com', port=443): Max retries exceeded with url: /api/devices-v2/device (Caused by NewConnectionError('<urllib3.connection.VerifiedHTTPSConnection object at 0x7010b490>: Failed to establish a new connection: [Errno -3] Try again',))
@@ -28,7 +28,10 @@ To turn on DEBUG mode, you’d need to edit your configuration.yaml:
 ```yaml
 logger:
   logs:
-    custom_components.media_player.alexa: debug
+# for v 1.0.0
+    custom_components.alexa_media: debug  
+# for v 0.0.0
+   custom_components.media_player.alexa: debug
 ```
 
 ## How do I enable advanced debugging?
@@ -46,8 +49,8 @@ alexa_media:
 ```
 This will generate two debug files in the configuration directory.
 
-* `alexa_mediaget.html` - This will show the initial form where the credentials will be input.
-* `alexa_mediapost.html` - This is the webpage immediately after submitting login credential data via a post.  This will often show Amazon's response indicating a need for 2FA or a captcha.
+* `alexa_media.(email).get.html` - This will show the initial form where the credentials will be input.
+* `alexa_media.(email).post.html` - This is the webpage immediately after submitting login credential data via a post.  This will often show Amazon's response indicating a need for 2FA or a captcha.
 
 While you can use these html files in your browser to see where you are in the login process, actually logging in won't solve the component login problems as the component won't be able to save any cookies you generate in your browser.
 
