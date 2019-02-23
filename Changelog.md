@@ -1,4 +1,4 @@
-# 1.0.0 in-dev
+# 1.0.0 2/22/2019
 * Split to platform and pypi API (resolves #14, #62)
 * Add multiple account support (resolves #37)
 * Fix bug where cookie login didn't detect changes in configuration (resolves #63)
