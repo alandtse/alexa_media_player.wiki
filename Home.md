@@ -78,5 +78,5 @@ Example json:
   "media_content_type": "routine"
 }
 ```
-
+**Note: There are currently a few bugs with running routines if you have non-utterance routines or have routines with a single action.** Please follow the [instructions](https://github.com/keatontaylor/custom_components/issues/90#issuecomment-466763034) to manually update your alexapy library.
 ## In development
