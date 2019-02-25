@@ -56,6 +56,19 @@ This will generate two debug files in the configuration directory.
 
 While you can use these html files in your browser to see where you are in the login process, actually logging in won't solve the component login problems as the component won't be able to save any cookies you generate in your browser.
 
+## ModuleNotFoundError: No module named 'alexapy'
+Alexapy may need to be manually installed. Run the `pip3 install alexapy` or `pip install alexapy` in the appropriate python environment. For example:
+
+### Docker:
+```bash
+docker exec -it <my_container_name> /bin/bash
+```
+
+### Virtual environment:
+```bash
+source /srv/homeassistant/homeassistant_venv/bin/activate
+```
+
 ## My question or issue isn't here!
 
 Search the [community thread](https://community.home-assistant.io/t/echo-devices-alexa-as-media-player-testers-needed/) and put the answer here or file an [issue](https://github.com/keatontaylor/custom_components/issues) if it's new.
