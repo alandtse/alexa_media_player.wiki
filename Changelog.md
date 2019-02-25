@@ -1,3 +1,11 @@
+Please see [configuration](../Configuration) for update instructions.
+
+# 1.0.1 in-dev
+* Truncate event_bus data to 32 chars #89
+* Fix display of media position while playing #92
+* Add custom_updater support (manually update still required)
+* Fix bugs with routines
+
 # 1.0.0 2/22/2019
 * Split to platform and pypi API (resolves #14, #62)
 * Add multiple account support (resolves #37)
