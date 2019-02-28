@@ -80,3 +80,22 @@ Example json:
 ```
 **Note: There are currently a few bugs with running routines if you have non-utterance routines or have routines with a single action.** Please follow the [instructions](https://github.com/keatontaylor/custom_components/issues/90#issuecomment-466763034) to manually update your alexapy library.
 ## In development
+### Custom_updater (versions >= 1.1.0)
+We now support [custom_updater](https://github.com/custom-components/custom_updater).
+
+Add this to your configuration:
+```yaml
+custom_updater:
+  component_urls:
+# Dev build (unstable)
+    - https://raw.githubusercontent.com/keatontaylor/custom_components/next/custom_components.json
+# Released build
+    - https://raw.githubusercontent.com/keatontaylor/custom_components/master/custom_components.json
+```
+### `update_last_called` service (versions >= 1.1.0)
+You can now force a last_called update with the `alexa_media.update_last_called` service .  This is intended to be used in scripts/automations to get the latest data.
+With no service data, it will refresh all accounts. If you want to selectively refresh an email account:
+```json
+{
+  "email" : ["email1", "email2"]
+}
