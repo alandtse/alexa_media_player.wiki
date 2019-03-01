@@ -20,8 +20,8 @@ Once there you’ll need to **update your config** to include the following unde
 ```yaml
 alexa_media:
   accounts:
-    - email: your amazon email
-      password: your amazon password
+    - email: !secret amazon_user
+      password: !secret amazon_password
       url: amazon.com
 ```
 
