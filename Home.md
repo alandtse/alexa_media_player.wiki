@@ -18,8 +18,57 @@ Allows for control of Amazon Echo products as home assistant media devices with 
   * Album Image
 
 # Notable Additional Features
+## Play Music
+We can basically do anything a Alexa [Routine](https://www.amazon.com/gp/help/customer/display.html?nodeId=G202200080) can do.  You'll have to [discover specifics](../wiki/Sequence-Discovery), but here are some examples (and please help add them below!).
+To play music using the `media_player.play_media` service, you have to define the media_content_type appropriately. Search the [forum](https://community.home-assistant.io/t/echo-devices-alexa-as-media-player-testers-needed/58639/2055) for other examples.
+
+### Amazon
+```json
+{
+  "entity_id": "media_player.guest_room",
+  "media_content_id": "cats the musical",
+  "media_content_type": "AMAZON_MUSIC"
+}
+```
+Playlist named "Duets"
+```json
+{
+  "entity_id": "media_player.guest_room",
+  "media_content_id": "My playlist Duets",
+  "media_content_type": "AMAZON_MUSIC"
+}
+```
+
+### Apple Music
+```
+{
+  "entity_id": "media_player.guest_room",
+  "media_content_id": "7 rings",
+  "media_content_type": "APPLE_MUSIC"
+}
+```
+Tunein
+```json
+{
+  "entity_id": "media_player.guest_room",
+  "media_content_id": "BBC one",
+  "media_content_type": "TUNEIN"
+}
+```
+
+### Play in Alexa groups
+It is currently not possible to play to an Alexa group using routines.  However, there is currently a hack that may or may not work where you can play to an Alexa group using any Alexa entity on that account.  For example, to play to the "everywhere group".  **NOTE: We are sending to `media_player.guest_room` instead of  `media_player.everywhere`**
+```json
+{
+  "entity_id": "media_player.guest_room",
+  "media_content_id": "boyz ii men in everywhere group",
+  "media_content_type": "AMAZON_MUSIC"
+}
+```
+
+
 ## Text-to-Speech
-Can be invoked from the HA UI services menu. media_player.alexa_tts and requires a payload like this:
+Can be invoked from the HA UI services menu. `media_player.alexa_tts` and requires a payload like this:
 
 ```json
 {"entity_id": "media_player.bedroom_echo_dot", "message": "Test message"}
@@ -39,7 +88,7 @@ Additional attribute to tell you if the Alexa device is online (extremely useful
 Each device will report whether it is the `last_called` or not. This allows us to identify the device that was called according to the Alexa Activities API.
 
 ## Sequence commands (versions >= 1.0.0)
-Alexa accepts certain sequences and this is what provides TTS and play_media. This is now exposed through the media_player.play_media service when the `media_content_type` is set to `sequence` 
+Alexa accepts certain pre-defined sequences and this is what provides TTS and play_media. This is now exposed through the `media_player.play_media service` when the `media_content_type` is set to `sequence` 
 
 Example json:
 ```json
@@ -69,7 +118,8 @@ Supported sequences (may be region specific):
 Follow these [instructions](../wiki/Sequence-Discovery) to discover more sequences and please update this list!
 
 ## Automation routines (versions >= 1.0.0)
-Running Alexa automation routines is now supported.  Please create them using the Alexa [app](https://www.amazon.com/gp/help/customer/display.html?nodeId=G202200080) and ensure they are **enabled**.  This is now exposed through the media_player.play_media service when the `media_content_type` is set to `routine` 
+Running Alexa automation routines is now supported.  Routines are tasks you can trigger through the Alexa App. 
+ Please create them using the Alexa [app](https://www.amazon.com/gp/help/customer/display.html?nodeId=G202200080) and ensure they are **enabled**.  This is now exposed through the media_player.play_media service when the `media_content_type` is set to `routine` 
 Example json:
 ```json
 {
@@ -80,6 +130,7 @@ Example json:
 ```
 **Note: There are currently a few bugs with running routines if you have non-utterance routines or have routines with a single action.** Please follow the [instructions](https://github.com/keatontaylor/custom_components/issues/90#issuecomment-466763034) to manually update your alexapy library.
 ## In development
+**PLEASE NOTE: These features are not in the main release and are for testing only. Check the [`next` branch](https://github.com/keatontaylor/custom_components/tree/next) if you want to try it.  We may not be able to help you with configuration questions as we'll be focusing on getting it ready for release, but appreciate bug reports.**
 ### Custom_updater (versions >= 1.1.0)
 We now support [custom_updater](https://github.com/custom-components/custom_updater).
 
