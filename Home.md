@@ -47,7 +47,7 @@ Playlist named "Duets"
   "media_content_type": "APPLE_MUSIC"
 }
 ```
-Tunein
+### Tunein
 ```json
 {
   "entity_id": "media_player.guest_room",
@@ -128,10 +128,7 @@ Example json:
   "media_content_type": "routine"
 }
 ```
-**Note: There are currently a few bugs with running routines if you have non-utterance routines or have routines with a single action.** Please follow the [instructions](https://github.com/keatontaylor/custom_components/issues/90#issuecomment-466763034) to manually update your alexapy library.
-## In development
-**PLEASE NOTE: These features are not in the main release and are for testing only. Check the [`next` branch](https://github.com/keatontaylor/custom_components/tree/next) if you want to try it.  We may not be able to help you with configuration questions as we'll be focusing on getting it ready for release, but appreciate bug reports.**
-### Custom_updater (versions >= 1.1.0)
+## Custom_updater (versions >= 1.1.0)
 We now support [custom_updater](https://github.com/custom-components/custom_updater).
 
 Add this to your configuration:
@@ -143,10 +140,13 @@ custom_updater:
 # Released build
     - https://raw.githubusercontent.com/keatontaylor/custom_components/master/custom_components.json
 ```
-### `update_last_called` service (versions >= 1.1.0)
+## `update_last_called` service (versions >= 1.1.0)
 You can now force a last_called update with the `alexa_media.update_last_called` service .  This is intended to be used in scripts/automations to get the latest data.
 With no service data, it will refresh all accounts. If you want to selectively refresh an email account:
 ```json
 {
   "email" : ["email1", "email2"]
 }
+```
+## In development
+**PLEASE NOTE: These features are not in the main release and are for testing only. Check the [`next` branch](https://github.com/keatontaylor/custom_components/tree/next) if you want to try it.  We may not be able to help you with configuration questions as we'll be focusing on getting it ready for release, but appreciate bug reports.**
