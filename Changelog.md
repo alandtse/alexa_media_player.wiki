@@ -19,11 +19,6 @@ Changes:
 - More debugging
 - Update to alexapy 0.2.1 (fixes and announce/mobile push)
 
-Changes:
-- Additional polling on detection of a voice event to handle case where command would be to play on other devices
-- More debugging
-- Update to alexapy 0.2.1 (fixes and announce/mobile push)
-
 # 1.0.0 2/22/2019
 * Split to platform and pypi API (resolves #14, #62)
 * Add multiple account support (resolves #37)
