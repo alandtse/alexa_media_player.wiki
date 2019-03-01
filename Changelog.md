@@ -1,10 +1,28 @@
 Please see [configuration](../Configuration) for update instructions.
 
-# 1.0.1 in-dev
-* Truncate event_bus data to 32 chars #89
-* Fix display of media position while playing #92
-* Add custom_updater support (manually update still required)
-* Fix bugs with routines
+# 1.1.0 03/01/2019
+Features:
+- Custom_updater support (resolve #58)
+- `alexa_media.update_last_called` service to allow manual update of last_called (resolve #83)
+
+Fixes:
+- Entry too long database errors (resolve #88) 
+- Display of media position while playing (resolve #91) 
+- Routines failing if only one step or presence of non_utterance routines (resolve #90)
+- Configurator failure if no verification options available (resolve #101)
+- TTS failure with multiple accounts (resolve #86)
+- Configurator only able to configure one account per restart (resolve #98)
+- Multiple last_called devices for same account (resolve #97)
+
+Changes:
+- Additional polling on detection of a voice event to handle case where command would be to play on other devices
+- More debugging
+- Update to alexapy 0.2.1 (fixes and announce/mobile push)
+
+Changes:
+- Additional polling on detection of a voice event to handle case where command would be to play on other devices
+- More debugging
+- Update to alexapy 0.2.1 (fixes and announce/mobile push)
 
 # 1.0.0 2/22/2019
 * Split to platform and pypi API (resolves #14, #62)
