@@ -66,6 +66,29 @@ It is currently not possible to play to an Alexa group using routines.  However,
 }
 ```
 
+### Query errors
+If you get errors, please check Alexa history to see if there's special parsing happening. There have been multiple reports of inconsistent behavior.
+
+**Acronym issues**
+
+[ESPN](https://community.home-assistant.io/t/echo-devices-alexa-as-media-player-testers-needed/58639/2086)
+```json
+{
+  "entity_id": "media_player.guest_room",
+  "media_content_id": "e._s._p._n. radio",
+  "media_content_type": "TUNEIN"
+}
+```
+
+[NPR](https://community.home-assistant.io/t/echo-devices-alexa-as-media-player-testers-needed/58639/2092)
+> 1. “BBC one” This works.
+> 2. "NPR” This has always worked but no longer…Alexa says it “can not play by artist on Tune-in”
+> 3. "N P R” sorta works but picks the incorrect media channel.
+> 4. “n. p. r.” now works properly. I found out by verbally asking Alexa to play N P R and checking history.
+
+
+Please also note that **different** services may parse text differently. [Umlaut problems](https://github.com/keatontaylor/custom_components/issues/74#issuecomment-462731989)
+
 
 ## Text-to-Speech
 Can be invoked from the HA UI services menu. `media_player.alexa_tts` and requires a payload like this:
