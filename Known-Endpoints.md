@@ -16,3 +16,17 @@ This is a list of known endpoints.  This can be discovered by debugging https://
 * https://alexa.amazon.com/api/device-wifi-details?deviceSerialNumber=XXX&deviceType=XXX
 * https://alexa.amazon.com/api/wake-words-locale?deviceSerialNumber=XXX&deviceType=XXX&softwareVersion=XXX
 * https://alexa.amazon.com/api/dnd/schedule?deviceType=XXX&deviceSerialNumber=XXX
+
+Player
+* https://alexa.amazon.com/api/np/queue?deviceSerialNumber=XXX&deviceType=XXX&size=25
+* https://alexa.amazon.com/api/np/player?deviceSerialNumber=XXX&deviceType=XXX&screenWidth=1402&lemurId=XXX&lemurDeviceType=XXX
+* https://alexa.amazon.com/api/media/historical-queue?deviceSerialNumber=XXX&deviceType=XXX&size=50&offset=-1
+
+Lists (brackets means replace with value)
+* https://alexa.amazon.com/api/namedLists
+* https://alexa.amazon.com/api/namedLists/[itemId]/items?startTime=&endTime=&completed=&listIds=[itemId]
+Smarthome
+* https://alexa.amazon.com/api/phoenix/group
+
+Whole Home Audio (lemur)
+* https://alexa.amazon.com/api/lemur
