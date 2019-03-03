@@ -98,16 +98,14 @@ Each device will report an attribute on whether it is the `last_called` device o
 Here is an example to create a sensor based off the attribute.
 ### Creating sensor.last_alexa
 ```yaml
-sensor:
-  - platform: template
-    sensors:
-      last_alexa:
-        value_template: >
-          {%- for entity in states.media_player -%}
-            {%- if state_attr(entity.entity_id, 'last_called') == True -%}
-              {{ entity.entity_id }}
-            {%- endif -%}
-          {%- endfor -%}
+- platform: template
+  sensors:
+    last_alexa:
+      entity_id:
+        - media_player.YOUR_ECHO_1
+        - media_player.YOUR_ECHO_2
+      value_template: >
+        {{ states.media_player | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
 ```
 ## Scan interval (versions >= 1.0.0)
 The default scan_interval has been increased from 30 seconds to 60 seconds and is now configurable. There is still a non-user configurable hard limiter at 15 seconds.
