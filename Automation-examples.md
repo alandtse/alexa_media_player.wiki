@@ -64,4 +64,21 @@ remco_woke_up:
     service: media_player.alexa_tts
 ```
 ## Routines:
-First make a routine in the Alexa App.
+First make a routine in the Alexa App. Make the invocation, the same phrase you want to use in the _media_content_id:_.
+
+```yaml
+remco_awake:
+  alias: Remco woke up
+  sequence:
+  - data:
+      entity_id: media_player.upstairs
+      media_content_id: remcowakeup
+      media_content_type: routine
+    service: media_player.play_media
+  - wait_template: '{{ is_state(''sensor.broadlink_s1c_living_room_door'', ''open'') }}'
+  - data:
+      entity_id: media_player.downstairs
+      media_content_id: remcodownstairs
+      media_content_type: routine
+    service: media_player.play_media
+```
