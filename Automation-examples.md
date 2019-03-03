@@ -1,4 +1,6 @@
+## TTS:
 Send TTS message after a sensor change:
+_(Be sure to use 'data_template:' when templating.)_
 
 scripts.yaml
 ```yaml
@@ -61,3 +63,5 @@ remco_woke_up:
         }}. Have a nice day'
     service: media_player.alexa_tts
 ```
+## Routines:
+First make a routine in the Alexa App.
