@@ -66,6 +66,7 @@ remco_woke_up:
 ## Routines:
 First make a routine in the Alexa App. Make the invocation, the same phrase you want to use in the _media_content_id:_.
 
+scripts.yaml
 ```yaml
 remco_awake:
   alias: Remco woke up
@@ -81,4 +82,24 @@ remco_awake:
       media_content_id: remcodownstairs
       media_content_type: routine
     service: media_player.play_media
+```
+## Sequence commands:
+Look for available sequences in [Sequence commands](https://github.com/keatontaylor/custom_components/wiki#sequence-commands-versions--100)
+This is case sensitive, so copy it exactly as it is in the list.
+
+automation.yaml
+```yaml
+- id: Remco_welcome_home
+  trigger:
+  - platform: state
+    entity_id: device_tracker.remco
+    to: home
+  action:
+  - wait_template: '{{ is_state(''sensor.broadlink_s1c_sliding_door'', ''open'') }}'
+  - data:
+      entity_id: media_player.downstairs
+      media_content_id: Alexa.ImHome.Play
+      media_content_type: sequence
+    service: media_player.play_media
+  condition: []
 ```
