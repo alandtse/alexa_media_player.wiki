@@ -130,6 +130,8 @@ alexa_set_volume:
 ### Send a tts to the last called alexa device:
 Call this script in your automation. Turn on an input boolean or a dummy bulb with an alexa routine and use this as trigger for your automation.
 
+Note: I am not sure if the delays are necessary.
+
 In script.yaml:
 ```yaml
 alexa_tts:
