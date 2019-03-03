@@ -107,6 +107,70 @@ Here is an example to create a sensor based off the attribute.
       value_template: >
         {{ states.media_player | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
 ```
+
+### Setting the volume for the last called device at a certain level
+This can be useful, if you want to set up different volume levels for different echos. For example the echo dot second gen is much quieter at volume 0.3 than a echo dot third gen. So you probably want to set a higher volume for the second gen echo dot.
+
+In script.yaml
+
+```yaml
+alexa_set_volume:
+  sequence:
+    - service: media_player.volume_set
+      data_template: 
+        entity_id: '{{ states.sensor.last_alexa.state }}' 
+        volume_level: >
+          {% if is_state("sensor.last_alexa", "media_player.echo_dot_second_gen") %}
+            0.5
+          {% else %}
+            0.3
+          {% endif %} 
+```
+
+### Send a tts to the last called alexa device:
+Call this script in your automation. Turn on an input boolean or a dummy bulb with an alexa routine and use this as trigger for your automation.
+
+In script.yaml:
+```yaml
+alexa_tts:
+  sequence:
+    - service: script.turn_on
+      entity_id: script.alexa_set_volume
+    - delay: '00:00:01'      
+    - service: media_player.alexa_tts
+      data_template:
+        entity_id: '{{ states.sensor.last_alexa.state }}' 
+        message: "YOUR MESSAGE"
+```
+
+Here is an example how the automation could look like:
+
+```yaml
+- alias: Alexa Routine TTS
+  initial_state: 'on'
+  trigger:
+    platform: state
+    entity_id: light.alexa_dummy_bulb
+    to: 'on'
+  condition:
+    - condition: template
+      value_template: '{{ states.light.alexa_dummy_bulb.attributes.brightness == (1 * 255)//100 }}' # Replace 1 by the percentage you set in the alexa app
+  action:
+    - delay:
+        seconds: 0.5  
+    - service: alexa_media.update_last_called 
+    - delay:
+        seconds: 0.5  
+    - service: homeassistant.turn_on
+      data_template: 
+        entity_id: >
+          {% if is_state("binary_sensor.some_state", "on") %}
+            script.some_state_on_tts
+          {% else %}
+            script.some_state_off_tts
+          {% endif %}  
+```
+
 ## Scan interval (versions >= 1.0.0)
 The default scan_interval has been increased from 30 seconds to 60 seconds and is now configurable. There is still a non-user configurable hard limiter at 15 seconds.
 
