@@ -65,6 +65,7 @@ remco_woke_up:
 ```
 ## Routines:
 First make a routine in the Alexa App. Make the invocation, the same phrase you want to use in the _media_content_id:_.
+You can let Alexa read your flash briefing, news, traffic, the weather, your next calendar event, random/custom phrases and all other features available in the Alexa App under Routines. With the _entity_id_ , you can set wich echo will carry out the routine.
 
 scripts.yaml
 ```yaml
