@@ -25,7 +25,7 @@ alexa_media:
       url: amazon.com
 ```
 
-Multiple accounts has been added but [need testing feedback](https://github.com/keatontaylor/custom_components/issues):
+Multiple accounts has been added:
 ```yaml
 alexa_media:
   accounts:
@@ -36,6 +36,7 @@ alexa_media:
       password: your amazon password
       url: amazon.com
 ```
+**WARNING:** When you update to 1.0.0 from 0.x.y, you may have your entities added as `entity_id_2`. [Rename those entities in Home Assistant](https://www.home-assistant.io/docs/configuration/customizing-devices/) and restart to get your old entity names again. This way you don’t have to change your automations.
 
 Please note that for version 1.0.0 and greater, all other instructions should use the alexa_media domain and not the media_player domain.
 
