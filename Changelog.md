@@ -6,6 +6,9 @@ Features:
 Changes:
 - Update to alexapy 0.3.0 (announce/mobile push)
 
+**Deprecation Warning:**
+`media_player.alexa_tts` will be deprecated in the next version. Please use the `notify.alexa_media` [service](https://github.com/keatontaylor/alexa_media_player/wiki/Notification-Component).
+
 # 1.1.0 03/01/2019
 Features:
 - Custom_updater support (resolve #58)
