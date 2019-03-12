@@ -91,6 +91,11 @@ Please also note that **different** services may parse text differently. [Umlaut
 
 
 ## Text-to-Speech
+For version 1.2.0 and above, can be provided via the [Notification Component](https://github.com/keatontaylor/alexa_media_player/wiki/Notification-Component).
+
+**Deprecation warning:** The following will be deprecated in the future and is only here for historical reference.
+
+For versions < 1.2.0.
 Can be invoked from the HA UI services menu. `media_player.alexa_tts` and requires a payload like this:
 
 ```json
@@ -159,9 +164,9 @@ Add this to your configuration:
 custom_updater:
   component_urls:
 # Dev build (unstable)
-    - https://raw.githubusercontent.com/keatontaylor/custom_components/next/custom_components.json
+    - https://raw.githubusercontent.com/keatontaylor/alexa_media_player/next/custom_components.json
 # Released build
-    - https://raw.githubusercontent.com/keatontaylor/custom_components/master/custom_components.json
+    - https://raw.githubusercontent.com/keatontaylor/alexa_media_player/master/custom_components.json
 ```
 ## `update_last_called` service (versions >= 1.1.0)
 You can now force a last_called update with the `alexa_media.update_last_called` service .  This is intended to be used in scripts/automations to get the latest data.
