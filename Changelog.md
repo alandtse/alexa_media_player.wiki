@@ -1,4 +1,9 @@
 Please see [configuration](../Configuration) for update instructions.
+# 1.2.0 03/12/2019
+Features:
+- Add notification service. (resolves #51)
+Changes:
+- Update to alexapy 0.3.0 (announce/mobile push)
 
 # 1.1.0 03/01/2019
 Features:
