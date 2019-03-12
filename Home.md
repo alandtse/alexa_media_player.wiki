@@ -91,7 +91,7 @@ Please also note that **different** services may parse text differently. [Umlaut
 
 
 ## Text-to-Speech
-For version 1.2.0 and above, can be provided via the [Notification Component](https://github.com/keatontaylor/alexa_media_player/wiki/Notification-Component).
+For version 1.2.0 and above, can be provided via the [Notification Component](https://github.com/keatontaylor/alexa_media_player/wiki/Notification-Component) using `TTS` or `Announce`.
 
 **Deprecation warning:** The following will be deprecated in the future and is only here for historical reference.
 
@@ -176,7 +176,8 @@ With no service data, it will refresh all accounts. If you want to selectively r
   "email" : ["email1", "email2"]
 }
 ```
+## Notification service (versions >= 1.2.0)
+Please see [Notification Component](https://github.com/keatontaylor/alexa_media_player/wiki/Notification-Component).
+
 ## In development
 **PLEASE NOTE: These features are not in the main release and are for testing only. Check the [`next` branch](https://github.com/keatontaylor/custom_components/tree/next) if you want to try it.  We may not be able to help you with configuration questions as we'll be focusing on getting it ready for release, but appreciate bug reports.**
-### Notify service
-We are preparing a notify service to replace the `media_player.tts` service which will be deprecated.
