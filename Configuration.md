@@ -12,6 +12,7 @@ custom_components
     __init__.py
     const.py
     media_player.py
+    notify.py
 ```
 
 ### Configure HA
