@@ -11,7 +11,7 @@ notify:
 
 # Functionality
 The component supports three types of notifications as supported by the Alexa App:
-1. [TTS](#tts) - This is the older `media_player.alexa_tts` functionality. Alexa will speak using Alexa's `Simon says` skill and will not be sync between devices. This did not work when specifying an Alexa Whole House Audio group (WHA). Speech will not sync between devices.
+1. [TTS](#tts) - This is the older `media_player.alexa_tts` functionality. Alexa will speak using Alexa's `Simon says` skill and will not sync between devices. This does not work with an Alexa Whole House Audio group (WHA). 
 2. [Announce](#announce) - This functionality will result in a beep prior to speaking. It can also allow display on Echo Shows/Spots (currently untested). Speech will sync across multiple devices and WHA groups should work.
 3. [Mobile Push](#mobile-push) - This will send a Mobile Push to any Alexa Apps linked to the target Alexa device.
 
