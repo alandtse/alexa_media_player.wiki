@@ -19,11 +19,12 @@ The component supports three types of notifications as supported by the Alexa Ap
 Use the `notify.alexa_media` service.
 
 The following args are supported in the Service Data:
-* message - The message to send.
-* title - The title to display. Only works for Announce and Mobile Push.
-* data:type - The type of notification. [tts, announce, push]
-* data:method - For Announce only, controls whether the announcement should be spoken, displayed, or both. [speak, show, all] 
-* target - The target Alexa devices. This can be the Friendly Name, Serial Number, entity_id, or Home Assistant Group.  **Warning:** Mobile Push using groups will result in a push from every Echo device to every Alexa App.
+* "message:" - The message to send. (Required)
+* "title:" - The title to display. Only works for Announce and Mobile Push. (Optional)
+* "data:type:" - The type of notification. [tts, announce, push] (Required)
+* "data:method:" - For Announce only, controls whether the announcement should be spoken, displayed, or both. [speak, show, all] (Optional)
+* "target:" - The target Alexa devices. This can be the Friendly Name, Serial Number, entity_id, or Home Assistant Group.  (Required) 
+**Warning:** Mobile Push using groups will result in a push from every Echo device to every Alexa App.
 
 ## TTS
 ```json
@@ -50,4 +51,29 @@ The following args are supported in the Service Data:
 "data":{"type":"push"},
 "target":["Guest Room", "media_player.kitchen", "serialNumber"]
 }
+```
+
+This is an example of how to use this service in an automation using the "announce" type (script usage would be similar):
+
+```
+- alias: Notification Test Weekly TTS
+  initial_state: 'on'
+  trigger:
+    platform: time
+    at: '12:15:00'
+  condition:
+    condition: time
+    weekday:
+      - wed
+  action:
+    - service: notify.alexa_media
+      data:
+        target: 
+          - media_player.computer_room_dot
+          - media_player.kitchen_dot
+        #title: "My title for Echo show"
+        data:
+          type: announce
+          #method: all
+        message: "This is a weekly test of the announcing system."
 ```
