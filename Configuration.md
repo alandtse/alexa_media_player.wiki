@@ -5,14 +5,15 @@
 The latest build will only work on **HA >= 0.88.0**. We are targeting that release now. If you need something for older versions of HA, see the [0.x.y branch](#versions--100-1).
 
 ### Download python files
-Reproduce the directory structure of the [master branch](https://github.com/keatontaylor/custom_components) in your config directory custom_components directory to create the folder `alexa_media`. Currently it should look like:
+Reproduce the directory structure of the [master branch](https://github.com/keatontaylor/custom_components) in your config/custom_components directory to create the folder `alexa_media`. After copying all files from the `alexa_media` directory, your configuration should look like:
 ```
-custom_components
-  alexa_media
-    __init__.py
-    const.py
-    media_player.py
-    notify.py
+config
+  custom_components
+    alexa_media
+      __init__.py
+      const.py
+      media_player.py
+      notify.py
 ```
 
 ### Configure HA
@@ -42,6 +43,8 @@ alexa_media:
 Please note that for version 1.0.0 and greater, all other instructions should use the alexa_media domain and not the media_player domain.
 
 ## (Versions < 1.0.0)
+**WARNING:** This version is for historical reference only. This will only work for HA < 0.89.0 and is unsupported.
+
 First thing is to download the media_player alexa.py file from the [0.x.y branch](https://github.com/keatontaylor/custom_components/tree/0.x.y). This file will be placed in your config directory under a folder named custom_components/media_player. If these folders do not exist you need to add them.
 
 Once there you’ll need to update your config to include the following:
