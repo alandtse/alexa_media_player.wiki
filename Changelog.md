@@ -1,4 +1,8 @@
 Please see [configuration](../Configuration) for update instructions.
+# 1.2.1 03/12/2019
+Fixes:
+- Fix bugs related to generation of targets for announce (resolves #114, #117, #118)
+
 # 1.2.0 03/12/2019
 Features:
 - Add notification service. (resolves #51)
