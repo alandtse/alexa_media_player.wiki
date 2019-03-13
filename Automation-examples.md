@@ -10,11 +10,11 @@ doorbell:
   - service: media_player.alexa_tts
     data_template:
       entity_id: media_player.downstairs
-      message: -> ' Ding-Dong. Someone is at the door.'
+      message: ' Ding-Dong. Someone is at the door.'
   - service: media_player.alexa_tts
     data_template:
       entity_id: media_player.upstairs
-      message: -> ' Ding-Dong. Someone is at the door.'
+      message: ' Ding-Dong. Someone is at the door.'
 ```
 automation.yaml
 ```yaml
@@ -29,7 +29,7 @@ automation.yaml
   - service: media_player.alexa_tts
     data_template:
       entity_id: media_player.downstairs
-      message: -> 'Yo.. The washing machine is finished. Get off the couch.'
+      message: 'Yo.. The washing machine is finished. Get off the couch.'
 ```
 Templating also works in script/automation:
 ```yaml
@@ -41,7 +41,7 @@ remco_home:
   - delay: 00:00:12
   - data_template:
       entity_id: media_player.downstairs
-      message: -> 'Hello Remco. Welcome home. Cherry is {% if is_state("device_tracker.cherry",
+      message: 'Hello Remco. Welcome home. Cherry is {% if is_state("device_tracker.cherry",
         "home") -%} also at home. {%- else -%} not at home. {%- endif %} The temperature
         inside is {{ states("sensor.broadlink_sensor_temperature") }} degrees. And
         outside it is {{ states("sensor.weather_temperature") }} degrees.'
@@ -53,7 +53,7 @@ remco_woke_up:
   sequence:
   - data_template:
       entity_id: media_player.upstairs
-      message: -> 'Hello Remco. Goodmorning. The temperature outside is {{ states("sensor.weather_temperature")
+      message: 'Hello Remco. Goodmorning. The temperature outside is {{ states("sensor.weather_temperature")
         }} degrees. There will be {% if states("sensor.weather_precipitation") ==   '0.0'  -%}
         no rain today. {%- else -%} {{states("sensor.weather_precipitation")}} milimeter
         of rain today, bring an umbrella. {%- endif %} Your first calendar item is;
