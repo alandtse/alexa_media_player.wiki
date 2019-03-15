@@ -66,9 +66,8 @@ remco_woke_up:
 
 ## Using the Last Alexa Sensor and Alexa routines to have Alexa provide information about your HA sensors
 
-```
 In your sensors.yaml
-
+```
 - platform: template
   sensors:
       last_alexa:
@@ -80,8 +79,7 @@ In your sensors.yaml
         value_template: >
           {{ states.media_player | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
 ```
-
-Put this in your configuration.yaml, but if you have a lights.yaml, put this there.
+Put this in your configuration.yaml. If you have a lights.yaml, put this there.
 ```
 light:
   - platform: template
@@ -92,7 +90,7 @@ light:
         turn_off:
         set_level:
 ```
-This it the automation
+This is the automation
 ```	
 - alias: "Alexa Report"
   trigger:
@@ -101,8 +99,8 @@ This it the automation
     to: 'on'
   condition:
   action:
-  - service: alexa_media.update_last_called  #this force update the last alexa attribute used by the sensor
-  - delay: 00:00:01
+  - service: alexa_media.update_last_called  #this will force update the last Alexa attribute used by the sensor
+  - delay: 00:00:01  # you may need to increase this value if you dont get the response on the echo you asked the question
   - service: notify.alexa_media
     data_template:
       target: 
