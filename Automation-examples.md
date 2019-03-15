@@ -63,6 +63,95 @@ remco_woke_up:
         }}. Have a nice day'
     service: media_player.alexa_tts
 ```
+
+## Using the Last Alexa Sensor and Alexa routines to have Alexa provide information about your HA sensors
+
+```
+In your sensors.yaml
+
+- platform: template
+  sensors:
+      last_alexa:
+        entity_id:
+          - media_player.your_echo_name
+          - media_player.your_echo_name_2
+          - media_player.your_echo_name_3
+          - media_player.your_echo_name_4
+        value_template: >
+          {{ states.media_player | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
+```
+
+Put this in your configuration.yaml, but if you have a lights.yaml, put this there.
+```
+light:
+  - platform: template
+    lights:
+      alexa_virtual:
+        friendly_name: "Alexa Dummy Light"
+        turn_on:
+        turn_off:
+        set_level:
+```
+This it the automation
+```	
+- alias: "Alexa Report"
+  trigger:
+  - platform: state
+    entity_id: light.alexa_virtual
+    to: 'on'
+  condition:
+  action:
+  - service: alexa_media.update_last_called  #this force update the last alexa attribute used by the sensor
+  - delay: 00:00:01
+  - service: notify.alexa_media
+    data_template:
+      target: 
+        -  '{{ states.sensor.last_alexa.state }}' 
+      data:
+        type: tts
+      message: >-
+        {% if (states.light.alexa_virtual.attributes.brightness | int / 255 * 100 ) | round  == 1  %}
+          Words.  What you want to say {{ states('sensor.name_of_sensor') }} follow on informtion.  For example Degreess
+        {% elif (states.light.alexa_virtual.attributes.brightness | int / 255 * 100 ) | round  == 2 %}
+          Words.  What you want to say {{ states('sensor.name_of_sensor') }} follow on informtion. For example  miles
+        {% elif (states.light.alexa_virtual.attributes.brightness | int / 255 * 100 ) | round  == 3 %}
+          Words.  What you want to say {{ states('sensor.name_of_sensor') }} follow on informtion For example minutes
+        {% elif (states.light.alexa_virtual.attributes.brightness | int / 255 * 100 ) | round  == 4 %}
+          Words.  What you want to say {{ states('sensor.name_of_sensor') }} follow on informtion
+        {% elif (states.light.alexa_virtual.attributes.brightness | int / 255 * 100 ) | round  == 5 %}
+          Words.  What you want to say {{ states('sensor.name_of_sensor') }} follow on informtion
+        {% elif (states.light.alexa_virtual.attributes.brightness | int / 255 * 100 ) | round  == 6 %}
+          Words.  What you want to say {{ states('sensor.name_of_sensor') }} follow on informtion
+        {% elif (states.light.alexa_virtual.attributes.brightness | int / 255 * 100 ) | round  == 7 %}
+          Words.  What you want to say {{ states('sensor.name_of_sensor') }} follow on informtion
+        {% elif (states.light.alexa_virtual.attributes.brightness | int / 255 * 100 ) | round  == 9 %}
+          Words.  What you want to say {{ states('sensor.name_of_sensor') }} follow on informtion
+        {% elif (states.light.alexa_virtual.attributes.brightness | int / 255 * 100 ) | round  == 10 %}
+          Words.  What you want to say {{ states('sensor.name_of_sensor') }} follow on informtion
+        {% else %}
+         {{ states('light.alexa_virtual.attributes.brightness') }}
+        {% endif %}
+  - service: light.turn_off
+    entity_id: light.alexa_virtual
+```
+
+You need to then expose the "light.alexa_virtual" to your alexas.  This is the same as exposing any HA device to your alexa's and not directly related to this component.
+You can do this with emulated_hue, haaska, or the HA cloud.
+
+Once the light is exposed and you can turn it on/off, etc with your voice start the next steps
+
+Use the alexa app to create a routine
+Click + to create a new routine
+Click the + next to "when this happens"
+Click on Voice and enter what you want to say.  For example "Alexa, give me the surf report"
+Then click on add action
+I recommend you add a step for "Alexa Says" and enter a short phrase "Let me check for you" is good example
+Then add another step
+Smart Home --> Control Device --> Select your Alexa Dummy Light and then select brightness
+Select a value from 1 to 100, the number will correlate to the automation above
+Click Save, give it a few minutes, and try it out.
+
+Good uses of this would be to get temp info of a sensor, distance/time to a location using a waze/google sensor, tides, doors open/closed, etc.
 ## Routines:
 First make a routine in the Alexa App. Make the invocation, the same phrase you want to use in the _media_content_id:_.
 You can let Alexa read your flash briefing, news, traffic, the weather, your next calendar event, random/custom phrases and all other features available in the Alexa App under Routines. With the _entity_id_ , you can set wich echo will carry out the routine.
