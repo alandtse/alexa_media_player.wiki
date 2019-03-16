@@ -115,6 +115,14 @@ Additional attribute to tell you if the Alexa device is online (extremely useful
 ## Last called device (versions >= 0.10.0)
 Each device will report whether it is the `last_called` or not. This allows us to identify the device that was called according to the Alexa Activities API.
 
+### `update_last_called` service (versions >= 1.1.0)
+You can now force a last_called update with the `alexa_media.update_last_called` service .  This is intended to be used in scripts/automations to get the latest data.
+With no service data, it will refresh all accounts. If you want to selectively refresh an email account:
+```json
+{
+  "email" : ["email1", "email2"]
+}
+```
 ## Sequence commands (versions >= 1.0.0)
 Alexa accepts certain pre-defined sequences and this is what provides TTS and play_media. This is now exposed through the `media_player.play_media service` when the `media_content_type` is set to `sequence` 
 
@@ -168,14 +176,7 @@ custom_updater:
 # Released build
     - https://raw.githubusercontent.com/keatontaylor/alexa_media_player/master/custom_components.json
 ```
-## `update_last_called` service (versions >= 1.1.0)
-You can now force a last_called update with the `alexa_media.update_last_called` service .  This is intended to be used in scripts/automations to get the latest data.
-With no service data, it will refresh all accounts. If you want to selectively refresh an email account:
-```json
-{
-  "email" : ["email1", "email2"]
-}
-```
+
 ## Notification service (versions >= 1.2.0)
 Please see [Notification Component](https://github.com/keatontaylor/alexa_media_player/wiki/Notification-Component).
 
