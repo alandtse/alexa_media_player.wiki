@@ -11,7 +11,10 @@
       "Configuration.md",
       "Automation-examples.md",
       "FAQ.md",
-      "Changelog.md"
+      "Changelog.md",
+      "Known-Endpoints.md",
+      "Notification-Component.md",
+      "Sequence-Discovery.md"
     ]
   },
   "separator": ":-",
