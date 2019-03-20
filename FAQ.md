@@ -69,6 +69,11 @@ docker exec -it <my_container_name> /bin/bash
 source /srv/homeassistant/homeassistant_venv/bin/activate
 ```
 
+## All my media_players are 'unavailable' and the component doesn't work.
+Ensure your Alexa domain is appropriate for your region. For example, if you’re in Germany, you need to be using `amazon.de` and not `amazon.com`. If you’re logged into the wrong domain, none of the devices will show up as available.
+
+The component will only work with Alexa devices that are available.
+
 ## My question or issue isn't here!
 
 Search the [community thread](https://community.home-assistant.io/t/echo-devices-alexa-as-media-player-testers-needed/) and put the answer here or file an [issue](https://github.com/keatontaylor/custom_components/issues) if it's new.
