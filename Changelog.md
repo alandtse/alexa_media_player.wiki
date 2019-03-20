@@ -1,4 +1,8 @@
 Please see [configuration](../Configuration) for update instructions.
+# 1.2.3 03/19/2019
+- Fix bug where polling would not resume after websocket failure (resolves #128)
+- Update to alexapy 0.4.2 (resolves #127)
+
 # 1.2.2 03/17/2019
 Fixes:
 - Fix bug where emulated_hue and other smart home device routines failed. (resolves #123) 
