@@ -16,7 +16,7 @@ doorbell:
       entity_id: media_player.upstairs
       message: 'Ding-Dong. Someone is at the door.'
 ```
-```
+```yaml
 alexa_test_announce:
   sequence:
     - service: notify.alexa_media
