@@ -77,3 +77,4 @@ This is an example of how to use this service in an automation using the "announ
           #method: all
         message: "This is a weekly test of the announcing system."
 ```
+(Be sure to use 'data_template:' when templating.)
