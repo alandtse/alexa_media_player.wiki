@@ -16,6 +16,19 @@ doorbell:
       entity_id: media_player.upstairs
       message: 'Ding-Dong. Someone is at the door.'
 ```
+```
+alexa_test_announce:
+  sequence:
+    - service: notify.alexa_media
+      data:
+        target: media_player.yourecho
+        #title: My title for Echo show
+        message: "Test"
+        data:
+          type: announce
+          method: all # or speak or show
+```
+
 automation.yaml
 ```yaml
 - id: washing_machine_finished
