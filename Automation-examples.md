@@ -16,14 +16,14 @@ doorbell:
       entity_id: media_player.upstairs
       message: 'Ding-Dong. Someone is at the door.'
 ```
+New style notify example:
 ```yaml
-alexa_test_announce:
+alexa_announce_example:
   sequence:
     - service: notify.alexa_media
       data:
-        target: media_player.yourecho
-        #title: My title for Echo show
-        message: "Test"
+        target: media_player.[NameOfEcho]
+        message: "This is an example of an announcement"
         data:
           type: announce
           method: all # or speak or show
