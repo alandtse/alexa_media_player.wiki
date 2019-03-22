@@ -42,6 +42,9 @@ alexa_media:
 
 Please note that for version 1.0.0 and greater, all other instructions should use the alexa_media domain and not the media_player domain.
 
+### Enable Notify Component (Versions > 1.2.0)
+To use notification features, [enable it](https://github.com/keatontaylor/alexa_media_player/wiki/Notification-Component#configuration).
+
 ## (Versions < 1.0.0)
 **WARNING:** This version is for historical reference only. This will only work for HA < 0.89.0 and is unsupported.
 
