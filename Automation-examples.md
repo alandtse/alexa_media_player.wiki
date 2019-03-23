@@ -2,21 +2,25 @@
 Send TTS message after a sensor change:
 _(Be sure to use 'data_template:' when templating.)_
 
-scripts.yaml
+scripts.yaml - 
+_type: announce (Will make a "ding" sound before speech), type: tts (Alexa will speak right away)_
 ```yaml
 doorbell:
-  alias: Doorbell
   sequence:
-  - service: media_player.alexa_tts
-    data_template:
-      entity_id: media_player.downstairs
-      message: 'Ding-Dong. Someone is at the door.'
-  - service: media_player.alexa_tts
-    data_template:
-      entity_id: media_player.upstairs
-      message: 'Ding-Dong. Someone is at the door.'
+  - service: media_player.volume_set
+    entity_id: media_player.downstairs
+    data:
+      volume_level: '1.0'
+  - service: notify.alexa_media
+    data:
+      data:
+        type: tts
+      target: 
+        - media_player.downstairs
+        - media_player.upstairs
+      message: 'Ding-dong. Someone is at the door.'
 ```
-New style notify example:
+
 ```yaml
 alexa_announce_example:
   sequence:
@@ -32,19 +36,23 @@ alexa_announce_example:
 automation.yaml
 ```yaml
 - id: washing_machine_finished
-  alias: Washing machine klaar
+  alias: Washing machine
   trigger:
   - entity_id: sensor.washing_machine
     platform: state
     from: Washing
     to: Not washing
   action:
-  - service: media_player.alexa_tts
-    data_template:
-      entity_id: media_player.downstairs
-      message: 'Yo.. The washing machine is finished. Get off the couch.'
+  - service: notify.alexa_media
+    data:
+      data:
+        type: announce
+      target: 
+        - media_player.downstairs
+        - media_player.upstairs
+      message: 'Yo Remco.. The washing machine is finished. Get off the couch.'
 ```
-Templating also works in script/automation:
+Templating also works in script/automation: _(Be sure to use 'data_template:' when templating.)_
 ```yaml
 remco_home:
   alias: Remco comes home
@@ -52,20 +60,26 @@ remco_home:
   - wait_template: '{{ is_state(''sensor.broadlink_s1c_sliding_door'', ''open'') }}'
     timeout: 00:08:00
   - delay: 00:00:12
-  - data_template:
-      entity_id: media_player.downstairs
+  - service: notify.alexa_media
+    data_template:
+      data:
+        type: announce
+      target: media_player.downstairs
       message: 'Hello Remco. Welcome home. Cherry is {% if is_state("device_tracker.cherry",
         "home") -%} also at home. {%- else -%} not at home. {%- endif %} The temperature
         inside is {{ states("sensor.broadlink_sensor_temperature") }} degrees. And
         outside it is {{ states("sensor.weather_temperature") }} degrees.'
-    service: media_player.alexa_tts
 ```
 
 ```yaml
 remco_woke_up:
   sequence:
-  - data_template:
-      entity_id: media_player.upstairs
+  - service: notify.alexa_media
+    data_template:
+      data:
+        type: tts
+      target: 
+        - media_player.upstairs
       message: 'Hello Remco. Goodmorning. The temperature outside is {{ states("sensor.weather_temperature")
         }} degrees. There will be {% if states("sensor.weather_precipitation") ==   '0.0'  -%}
         no rain today. {%- else -%} {{states("sensor.weather_precipitation")}} milimeter
