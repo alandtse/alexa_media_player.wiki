@@ -1,6 +1,11 @@
 Please see [configuration](../Configuration) for update instructions.
 # 1.2.4 DEV
-- Update online/active based on DOPLER_STATE_CHANGE from websockets (resolves #133)
+Fixes:
+- Fix bug where existing media_players would be added on reconnect 
+Changes:
+- Update online/active based on DOPPLER_STATE_CHANGE from websockets (resolves #133)
+- Update new devices based on websockets
+
 
 # 1.2.3 03/19/2019
 - Fix bug where polling would not resume after websocket failure (resolves #128)
