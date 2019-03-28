@@ -1,5 +1,5 @@
   * [Home](./Home)
-  * [Configuration](./Configuration)
+  * [Installation and Configuration](./Configuration)
   * [Automation examples](./Automation-examples)
   * [FAQ](./FAQ)
   * [Changelog](./Changelog)
