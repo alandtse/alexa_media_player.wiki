@@ -47,6 +47,14 @@ Playlist named "Duets"
   "media_content_type": "APPLE_MUSIC"
 }
 ```
+### Deezer
+```
+{
+  "entity_id": "media_player.guest_room",
+  "media_content_id": "Falco",
+  "media_content_type": "DEEZER"
+}
+```
 ### Tunein
 ```json
 {
