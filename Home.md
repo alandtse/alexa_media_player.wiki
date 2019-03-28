@@ -172,7 +172,7 @@ Add this to your configuration:
 custom_updater:
   component_urls:
 # Dev build (unstable)
-    - https://raw.githubusercontent.com/keatontaylor/alexa_media_player/next/custom_components.json
+    - https://raw.githubusercontent.com/keatontaylor/alexa_media_player/dev/custom_components.json
 # Released build
     - https://raw.githubusercontent.com/keatontaylor/alexa_media_player/master/custom_components.json
 ```
@@ -181,4 +181,4 @@ custom_updater:
 Please see [Notification Component](https://github.com/keatontaylor/alexa_media_player/wiki/Notification-Component).
 
 ## In development
-**PLEASE NOTE: These features are not in the main release and are for testing only. Check the [`next` branch](https://github.com/keatontaylor/custom_components/tree/next) if you want to try it.  We may not be able to help you with configuration questions as we'll be focusing on getting it ready for release, but appreciate bug reports.**
+**PLEASE NOTE: These features are not in the main release and are for testing only. Check the [`dev` branch](https://github.com/keatontaylor/custom_components/tree/dev) if you want to try it.  We may not be able to help you with configuration questions as we'll be focusing on getting it ready for release, but appreciate bug reports.**
