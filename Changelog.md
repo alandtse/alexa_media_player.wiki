@@ -1,10 +1,19 @@
 Please see [configuration](../Configuration) for update instructions.
 # 1.2.4 DEV
+Features:
+- Add automatic target generation for notify component service
+
 Fixes:
-- Fix bug where existing media_players would be added on reconnect 
+- Fix bug where existing media players would be added again on reconnect (resolves #136)
+- Fix bug where routines would not be found when many routines exist (resolves #145)
+
 Changes:
 - Update online/active based on DOPPLER_STATE_CHANGE from websockets (resolves #133)
+- Update bluetooth state based on websockets (resolves #135)
 - Update new devices based on websockets
+- Change notify component to autoload - **You may have to remove existing notify configuration to avoid _2 service**
+- Add dev branch to custom_updater (resolves # 143)
+- Update to alexapy 0.4.3 (resolves #145)
 
 
 # 1.2.3 03/19/2019
