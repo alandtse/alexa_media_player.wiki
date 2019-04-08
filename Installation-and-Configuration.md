@@ -5,7 +5,7 @@
 The latest build will only work on **HA >= 0.88.0**. We are targeting that release now. If you need something for older versions of HA, see the [0.x.y branch](#versions--100-1).
 
 ### Download python files
-Reproduce the directory structure of the [master branch](https://github.com/keatontaylor/custom_components) in your config/custom_components directory to create the folder `alexa_media`. After copying all files from the `alexa_media` directory, your configuration should look like:
+Reproduce the directory structure of the [master branch](https://github.com/keatontaylor/custom_components) in your config/custom_components directory to create the folder `alexa_media`. **Please ensure you are using raw mode from GitHub**.  After copying all files from the `alexa_media` directory, your configuration should look like:
 ```
 config
   custom_components
