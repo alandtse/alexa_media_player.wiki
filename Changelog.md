@@ -1,5 +1,5 @@
 Please see [configuration](../Configuration) for update instructions.
-# 1.2.4 DEV
+# 1.2.4 04/08/2019
 Features:
 - Add automatic target generation for notify component service
 
