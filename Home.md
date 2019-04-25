@@ -22,6 +22,15 @@ Allows for control of Amazon Echo products as home assistant media devices with 
 We can basically do anything a Alexa [Routine](https://www.amazon.com/gp/help/customer/display.html?nodeId=G202200080) can do.  You'll have to [discover specifics](../wiki/Sequence-Discovery), but here are some examples (and please help add them below!).
 To play music using the `media_player.play_media` service, you have to define the media_content_type appropriately. Search the [forum](https://community.home-assistant.io/t/echo-devices-alexa-as-media-player-testers-needed/58639/2055) for other examples.
 
+### Spotify
+```json
+{
+  "entity_id": "media_player.guest_room",
+  "media_content_id": "Release Radar",
+  "media_content_type": "SPOTIFY"
+}
+```
+
 ### Amazon
 ```json
 {
