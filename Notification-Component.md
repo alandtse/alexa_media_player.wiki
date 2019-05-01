@@ -3,6 +3,9 @@ Minimum Version: **1.2.0**
 The notify component deprecates `media_player.alexa_tts` and conforms to Home Assistant notifications.
 
 # Configuration
+**No configuration is required!** 
+
+However, you may choose to change the name by modifying the name variable.
 ```yaml
 notify:
   - platform: alexa_media
