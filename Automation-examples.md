@@ -161,7 +161,7 @@ This is the automation
 ```
 
 You need to then expose the "light.alexa_virtual" to your alexas.  This is the same as exposing any HA device to your alexa's and not directly related to this component.
-You can do this with emulated_hue, haaska, or the HA cloud.
+You can do this with [emulated_hue](https://www.home-assistant.io/components/emulated_hue/), haaska, or the HA cloud.
 
 Once the light is exposed and you can turn it on/off, etc with your voice start the next steps
 
