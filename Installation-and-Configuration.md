@@ -15,7 +15,6 @@ config
       media_player.py
       notify.py
 ```
-
 ### Configure HA
 Once there you’ll need to **update your config** to include the following under the **alexa_media domain**:
 
@@ -37,6 +36,9 @@ alexa_media:
     - email: your second email
       password: your amazon password
       url: amazon.com
+```
+Once you have rebooted you need to complete the Captcha challenge. You will be prompted with a notification alert on your dashboard.  Complete the Captcha and reboot again. Once this is complete you should now see the notify.alexa_media service.
+
 ```
 **WARNING:** When you update to 1.0.0 from 0.x.y, you may have your entities added as `entity_id_2`. [Rename those entities in Home Assistant](https://www.home-assistant.io/docs/configuration/customizing-devices/) and restart to get your old entity names again. This way you don’t have to change your automations.
 
