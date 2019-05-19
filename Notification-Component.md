@@ -29,6 +29,16 @@ The following args are supported in the Service Data:
 * "target:" - The target Alexa devices. This can be the Friendly Name, Serial Number, entity_id, or Home Assistant Group.  (Required) 
 **Warning:** Mobile Push using groups will result in a push from every Echo device to every Alexa App.
 
+Use the `notify.alexa_media + alexa_id` service.
+
+The following args are supported in the Service Data:
+* "message:" - The message to send. (Required)
+* "title:" - The title to display. Only works for Announce and Mobile Push. (Optional)
+* "data:type:" - The type of notification. [tts, announce, push] (Required)
+* "data:method:" - For Announce only, controls whether the announcement should be spoken, displayed, or both. [speak, show, all] (Optional)
+
+the `notify.alexa_media + alexa_id` service. automatically fills in the target.
+
 ## TTS
 ```json
 {
