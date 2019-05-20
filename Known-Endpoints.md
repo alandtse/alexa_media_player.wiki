@@ -8,7 +8,6 @@ This is a list of known endpoints.  This can be discovered by debugging https://
 * https://alexa.amazon.com/api/activities?startTime=&size=10&offset=1
 * https://alexa.amazon.com/api/behaviors/automations
 * https://alexa.amazon.com/api/dnd/device-status-list
-* https://alexa.amazon.com/api/notifications
 * https://alexa.amazon.com/api/cards?limit=50
 * https://alexa.amazon.com/api/amazon-music-benefits?customerId=XXX&deviceSerialNumber=XXX&deviceType=XXX
 * https://alexa.amazon.com/api/featureaccess-v3 (post)
@@ -16,6 +15,9 @@ This is a list of known endpoints.  This can be discovered by debugging https://
 * https://alexa.amazon.com/api/device-wifi-details?deviceSerialNumber=XXX&deviceType=XXX
 * https://alexa.amazon.com/api/wake-words-locale?deviceSerialNumber=XXX&deviceType=XXX&softwareVersion=XXX
 * https://alexa.amazon.com/api/dnd/schedule?deviceType=XXX&deviceSerialNumber=XXX
+
+Alarms/Notifications
+* https://alexa.amazon.com/api/notifications
 
 Player
 * https://alexa.amazon.com/api/np/queue?deviceSerialNumber=XXX&deviceType=XXX&size=25
