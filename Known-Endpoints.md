@@ -25,6 +25,7 @@ Player
 Lists (brackets means replace with value)
 * https://alexa.amazon.com/api/namedLists
 * https://alexa.amazon.com/api/namedLists/[itemId]/items?startTime=&endTime=&completed=&listIds=[itemId]
+
 Smarthome
 * https://alexa.amazon.com/api/phoenix/group (Alexa Whole-House Audio Groups)
 
