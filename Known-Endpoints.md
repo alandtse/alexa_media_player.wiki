@@ -26,7 +26,10 @@ Lists (brackets means replace with value)
 * https://alexa.amazon.com/api/namedLists
 * https://alexa.amazon.com/api/namedLists/[itemId]/items?startTime=&endTime=&completed=&listIds=[itemId]
 Smarthome
-* https://alexa.amazon.com/api/phoenix/group
+* https://alexa.amazon.com/api/phoenix/group (Alexa Whole-House Audio Groups)
 
 Whole Home Audio (lemur)
 * https://alexa.amazon.com/api/lemur
+
+Alexa Guard (phoenix) (appear to be POST only for get and set) ([issue](https://github.com/keatontaylor/alexa_media_player/issues/186))
+* https://alexa.amazon.com/api/phoenix/state
