@@ -56,6 +56,19 @@ the `notify.alexa_media + alexa_id` service. automatically fills in the target.
 "target":["Guest Room", "media_player.kitchen", "serialNumber"]
 }
 ```
+
+When using Announce [SSML markup](https://developer.amazon.com/docs/custom-skills/speech-synthesis-markup-language-ssml-reference.html) is also supported (with the exception of the **audio** tag), for example:
+
+```json
+{
+"message":"<amazon:effect name='whispered'>I am whispering this.</amazon:effect>",
+"data":{"type":"announce", "method":"speak"},
+"target":["Guest Room", "media_player.kitchen", "serialNumber"]
+}
+```
+
+Note: When using SSML it is best to have **method** as "speak", rather than "show" or "all", as otherwise the SSML markup will be displayed on devices with a screen.
+
 ## Mobile Push
 ```json
 {
@@ -65,6 +78,8 @@ the `notify.alexa_media + alexa_id` service. automatically fills in the target.
 "target":["Guest Room", "media_player.kitchen", "serialNumber"]
 }
 ```
+
+
 
 This is an example of how to use this service in an automation using the "announce" type (script usage would be similar):
 
