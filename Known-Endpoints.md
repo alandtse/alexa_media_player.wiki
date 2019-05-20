@@ -34,5 +34,5 @@ Smarthome
 Whole Home Audio (lemur)
 * https://alexa.amazon.com/api/lemur
 
-Alexa Guard (phoenix) (appear to be POST only for get and set) ([issue](https://github.com/keatontaylor/alexa_media_player/issues/186))
+Alexa Guard (phoenix) (PUT for set) ([issue](https://github.com/keatontaylor/alexa_media_player/issues/186))
 * https://alexa.amazon.com/api/phoenix/state
