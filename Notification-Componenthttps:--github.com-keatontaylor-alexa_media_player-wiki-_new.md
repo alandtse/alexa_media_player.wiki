@@ -66,8 +66,9 @@ When using Announce [SSML markup](https://developer.amazon.com/docs/custom-skill
 "target":["Guest Room", "media_player.kitchen", "serialNumber"]
 }
 ```
-
-Note: When using SSML it is best to have **method** as "speak", rather than "show" or "all", as otherwise the SSML markup will be displayed on devices with a screen.
+Notes:
+1. When using SSML it is best to have **method** as "speak", rather than "show" or "all", as otherwise the SSML markup will be displayed on devices with a screen;
+2. "Announce" method works by having enabled "Communications" under Alexa app device configuration. "Drop In" is not needed, but "Communications" must be active.
 
 ## Mobile Push
 ```json
