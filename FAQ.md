@@ -7,7 +7,7 @@ You copy and pasted the configuration values with a "smart" quotation which is u
 
 Amazon may not have enabled this. Please review [this list](#known-working-languages) for known supported languages.  Does your mobile app work with the language? If not, it's probably Amazon.
 
-## Announce doens't work, while TTS does
+## Announce doesn't work, while TTS does
 
 "Announce" method works by having enabled "Communications" under Alexa app device configuration. "Drop In" is not needed, but "Communications" must be active. If "Communications" is not enabled, Home Assistant logs won't give any error while calling notify.alexa_media service, but Alexa remains quiet.
 
