@@ -181,8 +181,11 @@ Example json:
   "media_content_type": "routine"
 }
 ```
-## Custom_updater (versions >= 1.1.0)
-We now support [custom_updater](https://github.com/custom-components/custom_updater).
+
+## Automatic updates
+### Custom_updater (versions >= 1.1.0)
+We support [custom_updater](https://github.com/custom-components/custom_updater).
+Note: custom_updater is deprecated.
 
 Add this to your configuration:
 ```yaml
@@ -190,6 +193,15 @@ custom_updater:
   component_urls:
     - https://raw.githubusercontent.com/keatontaylor/alexa_media_player/master/custom_components.json
 ```
+
+### HACS - Home Assistant Community Store (versions > 1.2.5)
+We also support [HACS](https://custom-components.github.io/hacs/).
+
+In order to find Alexa Media Player, you first need to add the repository:
+1. Open HACS
+2. Go to Settings
+3. Enter `https://github.com/keatontaylor/alexa_media_player/`in **ADD CUSTOM REPOSITORY**
+
 
 ## Notification service (versions >= 1.2.0)
 Please see [Notification Component](https://github.com/keatontaylor/alexa_media_player/wiki/Notification-Component).
