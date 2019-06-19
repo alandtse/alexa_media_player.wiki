@@ -15,26 +15,26 @@ notify:
 # Functionality
 The component supports three types of notifications as supported by the Alexa App:
 1. [TTS](#tts) - This is the older `media_player.alexa_tts` functionality. Alexa will speak using Alexa's `Simon says` skill and will not sync between devices. This does not work with an Alexa Whole House Audio group (WHA). 
-2. [Announce](#announce) - This functionality will result in a beep prior to speaking. It can also allow display on Echo Shows/Spots (currently untested). Speech will sync across multiple devices and WHA groups should work.
+2. [Announce](#announce) - This functionality will result in a beep prior to speaking. It can also allow display on Echo Shows/Spots (currently untested). WHA groups are supported. Unfortunately, it does not appear to sync across devices.
 3. [Mobile Push](#mobile-push) - This will send a Mobile Push to any Alexa Apps linked to the target Alexa device.
 
 # How to Use
-Use the `notify.alexa_media` service.
+## Use the `notify.alexa_media` service.
 
 The following args are supported in the Service Data:
-* "message:" - The message to send. (Required)
+* "message:" - The message to send. **(Required)**
 * "title:" - The title to display. Only works for Announce and Mobile Push. (Optional)
-* "data:type:" - The type of notification. [tts, announce, push] (Required)
+* "data:type:" - The type of notification. [tts, announce, push] **(Required)**
 * "data:method:" - For Announce only, controls whether the announcement should be spoken, displayed, or both. [speak, show, all] (Optional)
-* "target:" - The target Alexa devices. This can be the Friendly Name, Serial Number, entity_id, or Home Assistant Group.  (Required) 
+* "target:" - The target Alexa devices. This can be the Friendly Name, Serial Number, entity_id, or Home Assistant Group.  **(Required) **
 **Warning:** Mobile Push using groups will result in a push from every Echo device to every Alexa App.
 
-Use the `notify.alexa_media + alexa_id` service.
+## Use the `notify.alexa_media + alexa_id` service.
 
 The following args are supported in the Service Data:
-* "message:" - The message to send. (Required)
+* "message:" - The message to send. **(Required)**
 * "title:" - The title to display. Only works for Announce and Mobile Push. (Optional)
-* "data:type:" - The type of notification. [tts, announce, push] (Required)
+* "data:type:" - The type of notification. [tts, announce, push] **(Required)**
 * "data:method:" - For Announce only, controls whether the announcement should be spoken, displayed, or both. [speak, show, all] (Optional)
 
 the `notify.alexa_media + alexa_id` service. automatically fills in the target.
@@ -68,7 +68,7 @@ When using Announce [SSML markup](https://developer.amazon.com/docs/custom-skill
 ```
 Notes:
 1. When using SSML it is best to have **method** as "speak", rather than "show" or "all", as otherwise the SSML markup will be displayed on devices with a screen;
-2. "Announce" method works by having enabled "Communications" under Alexa app device configuration. "Drop In" is not needed, but "Communications" must be active. If "Communications" is not enabled, Home Assistant logs won't give any error while calling notify.alexa_media service, but Alexa remains quiet.
+2. "Announce" method **requires** having "Communications" enabled under Alexa app device configuration. "Drop In" is not needed, but "Communications" must be active. If "Communications" is not enabled, Home Assistant logs won't give any error while calling notify.alexa_media service, but Alexa remains quiet.
 
 ## Mobile Push
 ```json
@@ -106,7 +106,7 @@ This is an example of how to use this service in an automation using the "announ
           #method: all
         message: "This is a weekly test of the announcing system."
 ```
-(Be sure to use 'data_template:' when templating.)
+**(Be sure to use 'data_template:' when templating.)**
 
 ## Echo Show Output Example
 ![Echo Show Notification Photo](https://github.com/brianhanifin/Home-Assistant-Config/raw/master/README-images/alexa_media_notification.jpeg)
