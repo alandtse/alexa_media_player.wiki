@@ -1,4 +1,17 @@
 Please see [configuration](../Configuration) for update instructions.
+# 1.3.0 IN-DEV
+Features:
+- Add Alexa Guard mode support as an alarm_control_panel. Use ARM_AWAY to enable. (resolves #186)
+- Add [HACS](https://custom-components.github.io/hacs/) support. We will deprecate custom_updater shortly; please migrate. Thanks @xatr0z (resolves #201)
+
+Fixes:
+- Remove async references (resolves #171)
+- Add further checks existing entity checks (resolves #180)
+
+Changes:
+- Deprecated `media_player.alexa_tts` service removed.
+- Update to alexapy 0.6.0 
+
 # 1.2.5 04/30/2019
 Features:
 - None
@@ -13,6 +26,7 @@ Changes:
 - Remove dev branch from custom_updater as this was hard to maintain (resolves # 159)
 - Update to alexapy 0.5.0 (resolves #156)
 - Update README configuration section to reference Wiki
+
 # 1.2.4 04/08/2019
 Features:
 - Add automatic target generation for notify component service
