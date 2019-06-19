@@ -206,5 +206,10 @@ In order to find Alexa Media Player, you first need to add the repository:
 ## Notification service (versions >= 1.2.0)
 Please see [Notification Component](https://github.com/keatontaylor/alexa_media_player/wiki/Notification-Component).
 
+## Guard Mode (versions >= 1.3.0)
+Arm and disarm Alexa guard mode using an Alarm Control Panel. To arm, use `ARM_AWAY`.  `ARM_HOME` is the same as `DISARM`.  Please ensure you've enabled through the [Alexa app](https://www.amazon.com/b?ie=UTF8&node=18021383011).
+
+We do not support any Guard notifications at the moment.
+
 ## In development
 **PLEASE NOTE: These features are not in the main release and are for testing only. Check the [`dev` branch](https://github.com/keatontaylor/custom_components/tree/dev) if you want to try it.  We may not be able to help you with configuration questions as we'll be focusing on getting it ready for release, but appreciate bug reports.**
