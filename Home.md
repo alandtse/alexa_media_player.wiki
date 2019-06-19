@@ -185,7 +185,7 @@ Example json:
 ## Automatic updates
 ### Custom_updater (versions >= 1.1.0)
 We support [custom_updater](https://github.com/custom-components/custom_updater).
-Note: custom_updater is deprecated.
+Note: custom_updater is deprecated but the author and we will deprecate shortly.
 
 Add this to your configuration:
 ```yaml
@@ -194,8 +194,8 @@ custom_updater:
     - https://raw.githubusercontent.com/keatontaylor/alexa_media_player/master/custom_components.json
 ```
 
-### HACS - Home Assistant Community Store (versions > 1.2.5)
-We also support [HACS](https://custom-components.github.io/hacs/).
+### HACS - Home Assistant Community Store (versions >= 1.3.0)
+We also support [HACS](https://custom-components.github.io/hacs/). **This cannot be used with custom_updater.**
 
 In order to find Alexa Media Player, you first need to add the repository:
 1. Open HACS
