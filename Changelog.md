@@ -7,6 +7,7 @@ Features:
 Fixes:
 - Remove async references (resolves #171)
 - Add further checks existing entity checks (resolves #180)
+- Add additional websocket reconnect logic (resolves #181)
 
 Changes:
 - Deprecated `media_player.alexa_tts` service removed.
