@@ -200,7 +200,7 @@ We also support [HACS](https://custom-components.github.io/hacs/). **This cannot
 In order to find Alexa Media Player, you first need to add the repository:
 1. Open HACS
 2. Go to Settings
-3. Enter `https://github.com/keatontaylor/alexa_media_player/`in **ADD CUSTOM REPOSITORY**
+3. Enter `https://github.com/keatontaylor/alexa_media_player`in **ADD CUSTOM REPOSITORY**
 
 
 ## Notification service (versions >= 1.2.0)
