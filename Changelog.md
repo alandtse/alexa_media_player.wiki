@@ -1,17 +1,18 @@
 Please see [configuration](../Configuration) for update instructions.
-# 1.3.0 IN-DEV
+# 1.3.0 06/22/2019
 Features:
 - Add Alexa Guard mode support as an alarm_control_panel. Use ARM_AWAY to enable. (resolves #186)
 - Add [HACS](https://custom-components.github.io/hacs/) support. We will deprecate custom_updater shortly; please migrate. Thanks @xatr0z (resolves #201)
 
 Fixes:
-- Remove async references (resolves #171)
-- Add further checks existing entity checks (resolves #180)
-- Add additional websocket reconnect logic (resolves #181)
+* Remove async references (resolves #171)
+* Fix bug where announce did not work for multiple accounts (resolves #210)
+* Add further existing entity checks (resolves #180)
+* Add additional websocket reconnect logic (resolves #181)
 
 Changes:
 - Deprecated `media_player.alexa_tts` service removed.
-- Update to alexapy 0.6.0 
+- Update to alexapy 0.7.0 
 
 # 1.2.5 04/30/2019
 Features:
