@@ -15,6 +15,53 @@ config
       media_player.py
       notify.py
 ```
+
+Raw files downloader and updater:
+
+```
+#!/bin/bash
+
+# Location of alexa_media
+loc="/home/homeassistant/.homeassistant/custom_components/alexa_media"
+backup_loc="/home/homeassistant/.homeassistant/custom_components/alexa_media_bk"
+
+# Location of component files
+init="https://raw.githubusercontent.com/keatontaylor/alexa_media_player/master/custom_components/alexa_media/__init__.py"
+alarm="https://raw.githubusercontent.com/keatontaylor/alexa_media_player/master/custom_components/alexa_media/alarm_control_panel.py"
+const="https://raw.githubusercontent.com/keatontaylor/alexa_media_player/master/custom_components/alexa_media/const.py"
+manifest="https://raw.githubusercontent.com/keatontaylor/alexa_media_player/master/custom_components/alexa_media/manifest.json"
+media_player="https://raw.githubusercontent.com/keatontaylor/alexa_media_player/master/custom_components/alexa_media/media_player.py"
+notify="https://raw.githubusercontent.com/keatontaylor/alexa_media_player/master/custom_components/alexa_media/notify.py"
+services="https://raw.githubusercontent.com/keatontaylor/alexa_media_player/master/custom_components/alexa_media/services.yaml"
+
+# Check if folders exist
+if [ ! -d $loc ]; then
+  mkdir $loc
+fi
+
+if [ ! -d $backup_loc ]; then
+  mkdir $backup_loc
+fi
+
+# Clean backup folder
+rm -rf $backup_loc/*
+
+# Make backup
+cp -R $loc/* $backup_loc
+
+# Clean alexa_media folder
+rm -rf $loc/*
+
+# Download files
+wget $init -P $loc
+wget $alarm -P $loc
+wget $const -P $loc
+wget $manifest -P $loc
+wget $media_player -P $loc
+wget $notify -P $loc
+wget $services -P $loc
+```
+
 ### Configure HA
 Once there you’ll need to **update your config** to include the following under the **alexa_media domain**:
 
