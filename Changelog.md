@@ -1,4 +1,12 @@
 Please see [configuration](../Configuration) for update instructions.
+# 1.3.1 06/30/2019
+Fixes:
+* Fix keyerror bug when Alexa Guard is not enabled or available (resolves #226, #230)
+
+Changes:
+- Updated readme
+- Added hacs info.md for better info in community store
+
 # 1.3.0 06/22/2019
 Features:
 - Add Alexa Guard mode support as an alarm_control_panel. Use ARM_AWAY to enable. (resolves #186)
