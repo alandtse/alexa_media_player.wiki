@@ -107,30 +107,15 @@ If you get errors, please check Alexa history to see if there's special parsing 
 Please also note that **different** services may parse text differently. [Umlaut problems](https://github.com/keatontaylor/custom_components/issues/74#issuecomment-462731989)
 
 
-## Text-to-Speech
-For version 1.2.0 and above, can be provided via the [Notification Component](https://github.com/keatontaylor/alexa_media_player/wiki/Notification-Component) using `TTS` or `Announce`.
-
-**Deprecation warning:** The following will be deprecated in the future and is only here for historical reference.
-
-For versions < 1.2.0.
-Can be invoked from the HA UI services menu. `media_player.alexa_tts` and requires a payload like this:
-
-```json
-{"entity_id": "media_player.bedroom_echo_dot", "message": "Test message"}
-```
-
-**The Media_Player UI will not work!**
-
-### Known working languages for TTS:
-* US English
-* [Italian](https://community.home-assistant.io/t/echo-devices-alexa-as-media-player-testers-needed/58639/1334)
-* [Mexican Spanish](https://community.home-assistant.io/t/echo-devices-alexa-as-media-player-testers-needed/58639/1431)
+## Notification service (versions >= 1.2.0)
+Please see [Notification Component](https://github.com/keatontaylor/alexa_media_player/wiki/Notification-Component) for TTS, announcements, or mobile push.
+** Please note we do not support the the Media Player UI for TTS!**
 
 ## Online status of devices
 Additional attribute to tell you if the Alexa device is online (extremely useful if you want to send a TTS after one has come back online (such as one in a vehicle)
 
 ## Last called device (versions >= 0.10.0)
-Each device will report whether it is the `last_called` or not. This allows us to identify the device that was called according to the Alexa Activities API.
+Each device will report whether it is the `last_called` for a specific Alexa account. This allows us to identify the device that was called according to the Alexa Activities API.
 
 ### `update_last_called` service (versions >= 1.1.0)
 You can now force a last_called update with the `alexa_media.update_last_called` service .  This is intended to be used in scripts/automations to get the latest data.
@@ -183,28 +168,13 @@ Example json:
 ```
 
 ## Automatic updates
-### Custom_updater (versions >= 1.1.0)
-We support [custom_updater](https://github.com/custom-components/custom_updater).
-Note: custom_updater is deprecated but the author and we will deprecate shortly.
-
-Add this to your configuration:
-```yaml
-custom_updater:
-  component_urls:
-    - https://raw.githubusercontent.com/keatontaylor/alexa_media_player/master/custom_components.json
-```
-
 ### HACS - Home Assistant Community Store (versions >= 1.3.0)
-We also support [HACS](https://custom-components.github.io/hacs/). **This cannot be used with custom_updater.**
+We support [HACS](https://custom-components.github.io/hacs/). **This cannot be used with custom_updater.**
 
 In order to find Alexa Media Player, you first need to add the repository:
 1. Open HACS
 2. Go to Settings
 3. Enter `https://github.com/keatontaylor/alexa_media_player`in **ADD CUSTOM REPOSITORY**. Select type `integration`.
-
-
-## Notification service (versions >= 1.2.0)
-Please see [Notification Component](https://github.com/keatontaylor/alexa_media_player/wiki/Notification-Component).
 
 ## Guard Mode (versions >= 1.3.0)
 Arm and disarm Alexa guard mode using an Alarm Control Panel. To arm, use `ARM_AWAY`.  `ARM_HOME` is the same as `DISARM`.  Please ensure you've enabled through the [Alexa app](https://www.amazon.com/b?ie=UTF8&node=18021383011).
