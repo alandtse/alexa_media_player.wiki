@@ -16,8 +16,7 @@ config
       notify.py
 ```
 ### Installer and Updater
-Installer and updater (need curl and jq installed - `apt get install curl jq` ):
-[Download](https://github.com/Dielee/alexa_media_updater)
+[Link](https://github.com/Dielee/alexa_media_updater)
 
 ### Configure HA
 Once there you’ll need to **update your config** to include the following under the **alexa_media domain**:
