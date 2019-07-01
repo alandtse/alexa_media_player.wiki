@@ -16,7 +16,7 @@ config
       notify.py
 ```
 
-Raw files downloader and updater:
+Raw files downloader and updater (need curl and jq installed - `apt get install curl jq` ):
 
 ```
 #!/bin/bash
@@ -25,14 +25,17 @@ Raw files downloader and updater:
 loc="/home/homeassistant/.homeassistant/custom_components/alexa_media"
 backup_loc="/home/homeassistant/.homeassistant/custom_components/alexa_media_bk"
 
+#Get raw links
+links=$(curl -s  "https://raw.githubusercontent.com/keatontaylor/alexa_media_player/master/custom_components.json" | jq .alexa_media.resources[])
+
 # Location of component files
-init="https://raw.githubusercontent.com/keatontaylor/alexa_media_player/master/custom_components/alexa_media/__init__.py"
-alarm="https://raw.githubusercontent.com/keatontaylor/alexa_media_player/master/custom_components/alexa_media/alarm_control_panel.py"
-const="https://raw.githubusercontent.com/keatontaylor/alexa_media_player/master/custom_components/alexa_media/const.py"
-manifest="https://raw.githubusercontent.com/keatontaylor/alexa_media_player/master/custom_components/alexa_media/manifest.json"
-media_player="https://raw.githubusercontent.com/keatontaylor/alexa_media_player/master/custom_components/alexa_media/media_player.py"
-notify="https://raw.githubusercontent.com/keatontaylor/alexa_media_player/master/custom_components/alexa_media/notify.py"
-services="https://raw.githubusercontent.com/keatontaylor/alexa_media_player/master/custom_components/alexa_media/services.yaml"
+init=$(curl -s  "https://raw.githubusercontent.com/keatontaylor/alexa_media_player/master/custom_components.json" | jq .alexa_media.remote_location)
+const=$(echo $links | cut -d " " -f 1)
+media_player=$(echo $links | cut -d " " -f 2)
+notify=$(echo $links | cut -d " " -f 3)
+alarm=$(echo $links | cut -d " " -f 4)
+manifest=$(echo $links | cut -d " " -f 5)
+services=$(echo $links | cut -d " " -f 6)
 
 # Check if folders exist
 if [ ! -d $loc ]; then
@@ -60,6 +63,7 @@ wget $manifest -P $loc
 wget $media_player -P $loc
 wget $notify -P $loc
 wget $services -P $loc
+
 ```
 
 ### Configure HA
