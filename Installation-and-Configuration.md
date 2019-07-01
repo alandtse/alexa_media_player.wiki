@@ -15,8 +15,8 @@ config
       media_player.py
       notify.py
 ```
-### Updater and Downloader
-Raw files downloader and updater (need curl and jq installed - `apt get install curl jq` ):
+### Installer and Updater
+Installer and updater (need curl and jq installed - `apt get install curl jq` ):
 [Download](https://github.com/Dielee/alexa_media_updater)
 
 ### Configure HA
