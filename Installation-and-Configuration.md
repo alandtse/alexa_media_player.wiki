@@ -17,7 +17,7 @@ config
 ```
 ### Updater and Downloader
 Raw files downloader and updater (need curl and jq installed - `apt get install curl jq` ):
-[Download](https://raw.githubusercontent.com/Dielee/alexa_media_updater/master/alexa_media_updater.sh)
+[Download](https://github.com/Dielee/alexa_media_updater)
 
 ### Configure HA
 Once there you’ll need to **update your config** to include the following under the **alexa_media domain**:
