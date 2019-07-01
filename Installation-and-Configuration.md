@@ -15,56 +15,9 @@ config
       media_player.py
       notify.py
 ```
-
+### Updater and Downloader
 Raw files downloader and updater (need curl and jq installed - `apt get install curl jq` ):
-
-```
-#!/bin/bash
-
-# Location of alexa_media
-loc="/home/homeassistant/.homeassistant/custom_components/alexa_media"
-backup_loc="/home/homeassistant/.homeassistant/custom_components/alexa_media_bk"
-
-#Get raw links
-links=$(curl -s  "https://raw.githubusercontent.com/keatontaylor/alexa_media_player/master/custom_components.json" | jq -r .alexa_media.resources[])
-
-# Location of component files
-init=$(curl -s  "https://raw.githubusercontent.com/keatontaylor/alexa_media_player/master/custom_components.json" | jq -r .alexa_media.remote_location)
-const=$(echo $links | cut -d " " -f 1)
-media_player=$(echo $links | cut -d " " -f 2)
-notify=$(echo $links | cut -d " " -f 3)
-alarm=$(echo $links | cut -d " " -f 4)
-manifest=$(echo $links | cut -d " " -f 5)
-services=$(echo $links | cut -d " " -f 6)
-
-# Check if folders exist
-if [ ! -d $loc ]; then
-  mkdir $loc
-fi
-
-if [ ! -d $backup_loc ]; then
-  mkdir $backup_loc
-fi
-
-# Clean backup folder
-rm -rf $backup_loc/*
-
-# Make backup
-cp -R $loc/* $backup_loc
-
-# Clean alexa_media folder
-rm -rf $loc/*
-
-# Download files
-wget $init -P $loc
-wget $alarm -P $loc
-wget $const -P $loc
-wget $manifest -P $loc
-wget $media_player -P $loc
-wget $notify -P $loc
-wget $services -P $loc
-
-```
+[Download](https://raw.githubusercontent.com/Dielee/alexa_media_updater/master/alexa_media_updater.sh)
 
 ### Configure HA
 Once there you’ll need to **update your config** to include the following under the **alexa_media domain**:
