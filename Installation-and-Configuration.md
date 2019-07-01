@@ -26,10 +26,10 @@ loc="/home/homeassistant/.homeassistant/custom_components/alexa_media"
 backup_loc="/home/homeassistant/.homeassistant/custom_components/alexa_media_bk"
 
 #Get raw links
-links=$(curl -s  "https://raw.githubusercontent.com/keatontaylor/alexa_media_player/master/custom_components.json" | jq .alexa_media.resources[])
+links=$(curl -s  "https://raw.githubusercontent.com/keatontaylor/alexa_media_player/master/custom_components.json" | jq -r .alexa_media.resources[])
 
 # Location of component files
-init=$(curl -s  "https://raw.githubusercontent.com/keatontaylor/alexa_media_player/master/custom_components.json" | jq .alexa_media.remote_location)
+init=$(curl -s  "https://raw.githubusercontent.com/keatontaylor/alexa_media_player/master/custom_components.json" | jq -r .alexa_media.remote_location)
 const=$(echo $links | cut -d " " -f 1)
 media_player=$(echo $links | cut -d " " -f 2)
 notify=$(echo $links | cut -d " " -f 3)
