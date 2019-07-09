@@ -11,9 +11,12 @@ config
   custom_components
     alexa_media
       __init__.py
+      alarm_control_panel.py
+      manifest.json
       const.py
       media_player.py
       notify.py
+      services.yaml
 ```
 ### Installer and Updater
 [Link](https://github.com/Dielee/alexa_media_updater)
