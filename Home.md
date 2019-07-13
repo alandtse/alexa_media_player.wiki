@@ -109,7 +109,7 @@ Please also note that **different** services may parse text differently. [Umlaut
 
 ## Notification service (versions >= 1.2.0)
 Please see [Notification Component](https://github.com/keatontaylor/alexa_media_player/wiki/Notification-Component) for TTS, announcements, or mobile push.
-** Please note we do not support the the Media Player UI for TTS!**
+** Please note we do not support the Media Player UI for TTS!**
 
 ## Online status of devices
 Additional attribute to tell you if the Alexa device is online (extremely useful if you want to send a TTS after one has come back online (such as one in a vehicle)
