@@ -14,7 +14,7 @@ notify:
 
 # Functionality
 The component supports three types of notifications as supported by the Alexa App:
-1. [TTS](#tts) - This is the older `media_player.alexa_tts` functionality. Alexa will speak using Alexa's `Simon says` skill and will not sync between devices. This does not work with an Alexa Whole House Audio group (WHA). 
+1. [TTS](#tts) - This is the older `media_player.alexa_tts` functionality. Alexa will speak using Alexa's `Simon says` skill and will not sync between devices. This does not work with an Alexa Whole House Audio group (WHA). This does allow messages to phone apps which the Announce function does not.
 2. [Announce](#announce) - This functionality will result in a beep prior to speaking. It can also allow display on Echo Shows/Spots (currently untested). WHA groups are supported. Unfortunately, it does not appear to sync across devices.
 3. [Mobile Push](#mobile-push) - This will send a Mobile Push to any Alexa Apps linked to the target Alexa device.
 
@@ -25,7 +25,7 @@ The following args are supported in the Service Data:
 * "message:" - The message to send. **(Required)**
 * "title:" - The title to display. Only works for Announce and Mobile Push. (Optional)
 * "data:type:" - The type of notification. [tts, announce, push] **(Required)**
-* "data:method:" - For Announce only, controls whether the announcement should be spoken, displayed, or both. [speak, show, all] (Optional)
+* "data:method:" - For Announce only, controls whether the announcement should be (1) spoken or (2) spoken and shown. [speak, all] (Optional).  NOTE: The show option [appears to have been removed by Amazon](https://github.com/keatontaylor/alexa_media_player/issues/231).
 * "target:" - The target Alexa devices. This can be the Friendly Name, Serial Number, entity_id, or Home Assistant Group.  **(Required) **
 **Warning:** Mobile Push using groups will result in a push from every Echo device to every Alexa App.
 
@@ -35,7 +35,7 @@ The following args are supported in the Service Data:
 * "message:" - The message to send. **(Required)**
 * "title:" - The title to display. Only works for Announce and Mobile Push. (Optional)
 * "data:type:" - The type of notification. [tts, announce, push] **(Required)**
-* "data:method:" - For Announce only, controls whether the announcement should be spoken, displayed, or both. [speak, show, all] (Optional)
+* "data:method:" - For Announce only, controls whether the announcement should be (1) spoken or (2) spoken and shown. [speak, all] (Optional).  NOTE: The show option [appears to have been removed by Amazon](https://github.com/keatontaylor/alexa_media_player/issues/231).
 
 the `notify.alexa_media + alexa_id` service. automatically fills in the target.
 
