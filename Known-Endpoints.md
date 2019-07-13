@@ -36,3 +36,6 @@ Whole Home Audio (lemur)
 
 Alexa Guard (phoenix) (PUT for set) ([issue](https://github.com/keatontaylor/alexa_media_player/issues/186))
 * https://alexa.amazon.com/api/phoenix/state
+
+Amazon Devices (for viewing registered apps, etc.) see https://www.amazon.com/hz/mycd/myx#/home/devices/1
+* https://www.amazon.com/hz/mycd/ajax (POST)
