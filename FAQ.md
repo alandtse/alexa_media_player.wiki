@@ -79,7 +79,7 @@ Ensure your Alexa domain is appropriate for your region. For example, if you’r
 The component will only work with Alexa devices that are available.
 
 ## I've just upgraded, now TTS isn't working
-The `media_player.alexa_tts` service has been removed in favor of the new Notification Component. If you're still using alexa_tts, you'll need to update your automations.
+The `media_player.alexa_tts` service has been removed in favor of the new [[Notification Component]]. If you're still using alexa_tts, you'll need to update your automations.
 
 ## My question or issue isn't here!
 
