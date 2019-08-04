@@ -78,6 +78,9 @@ Ensure your Alexa domain is appropriate for your region. For example, if you’r
 
 The component will only work with Alexa devices that are available.
 
+## I've just upgraded now TTS isn't working
+The media_player.alexa_tts service has been removed in favor of the new notify component. If you're still using alexa_tts, you'll need to update your automations.
+
 ## My question or issue isn't here!
 
 Search the [community thread](https://community.home-assistant.io/t/echo-devices-alexa-as-media-player-testers-needed/) and put the answer here or file an [issue](https://github.com/keatontaylor/custom_components/issues) if it's new.
