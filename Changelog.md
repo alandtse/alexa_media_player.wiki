@@ -1,4 +1,8 @@
 Please see [configuration](../Configuration) for update instructions.
+# 1.4.1 08/08/2019
+Fixes:
+* fix(mediaplayer): fix dnd keyerror (fixes #270)
+
 # 1.4.0 08/07/2019
 Features:
 * feat(switch): add basic switch support (do not disturb, repeat, shuffle) (resolves #195, resolves #203)
