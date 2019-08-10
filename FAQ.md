@@ -3,9 +3,9 @@
 
 You copy and pasted the configuration values with a "smart" quotation which is unsupported.  Remove or change the quotations in the configuration.
 
-## TTS doesn't support my language. (e.g., Spanish).
+## TTS doesn't support my language. 
 
-Amazon may not have enabled this. Please review [this list](#known-working-languages) for known supported languages.  Does your mobile app work with the language? If not, it's probably Amazon.
+Amazon may not have enabled this. Does your mobile app work with the language? If not, it's probably Amazon.
 
 ## Announce doesn't work, while TTS does
 
@@ -18,11 +18,12 @@ You can of course use the Lovelace custom-card, [Mini Media Player](https://gith
 
 ## Alexa suddenly stopped working. It was working for a few months.
 
-The login cookie may have expired.  Delete your alexa_media.(email).pickle from your configuration directory and restart HA. If you're uncomfortable deleting it, rename it to alexa_media.pickle.old so you can restore it.
+The login cookie may have expired.  Delete your `alexa_media.(email).pickle` from your configuration directory and restart HA. If you're uncomfortable deleting it, rename it to `alexa_media.pickle.old` so you can restore it.
 
-## urllib3.exceptions.NewConnectionError: <urllib3.connection.VerifiedHTTPSConnection object at 0x7010b490>: Failed to establish a new connection: [Errno -3] Try again
-## urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='alexa.amazon.com', port=443): Max retries exceeded with url: /api/devices-v2/device (Caused by NewConnectionError('<urllib3.connection.VerifiedHTTPSConnection object at 0x7010b490>: Failed to establish a new connection: [Errno -3] Try again',))
-##  requests.exceptions.ConnectionError: HTTPSConnectionPool(host='alexa.amazon.com', port=443): Max retries exceeded with url: /api/devices-v2/device (Caused by NewConnectionError('<urllib3.connection.VerifiedHTTPSConnection object at 0x7010b490>: Failed to establish a new connection: [Errno -3] Try again',))
+## Connection errors
+* urllib3.exceptions.NewConnectionError: <urllib3.connection.VerifiedHTTPSConnection object at 0x7010b490>: Failed to establish a new connection: [Errno -3] Try again
+* urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='alexa.amazon.com', port=443): Max retries exceeded with url: /api/devices-v2/device (Caused by NewConnectionError('<urllib3.connection.VerifiedHTTPSConnection object at 0x7010b490>: Failed to establish a new connection: [Errno -3] Try again',))
+*  requests.exceptions.ConnectionError: HTTPSConnectionPool(host='alexa.amazon.com', port=443): Max retries exceeded with url: /api/devices-v2/device (Caused by NewConnectionError('<urllib3.connection.VerifiedHTTPSConnection object at 0x7010b490>: Failed to establish a new connection: [Errno -3] Try again',))
 
 Reboot. Connection pool issues are deeper issues for HA.
 
@@ -31,6 +32,7 @@ Reboot. Connection pool issues are deeper issues for HA.
 To turn on DEBUG mode, you’d need to edit your configuration.yaml.  **Before publicly posting logs, please scrub emails, cookies, serialNumbers, etc.**
 ```yaml
 logger:
+  default: critical
   logs:
 # for v 1.0.0
     custom_components.alexa_media: debug  
@@ -40,7 +42,7 @@ logger:
     alexapy: debug
 ```
 
-## How do I enable advanced debugging?
+## How do I enable advanced debugging to debug login issues?
 
 The component can also capture the various Amazon webpages it is processing. This may be helpful to debug issues logging in as it will provide the raw html of the webpages.  This is done by enabling debug in the component configuration. 
 **Please note, Amazon pages may store login credentials in the html, so be careful sharing these files without scrubbing. Also, this debug functionality may change between versions depending on the last issue debugged.**
@@ -72,6 +74,15 @@ docker exec -it <my_container_name> /bin/bash
 ```bash
 source /srv/homeassistant/homeassistant_venv/bin/activate
 ```
+### hass.io
+1. Go to the "Configurator" 
+2. Click on settings 
+3. Click on "Execute shell Command"
+4. Paste the command: `pip3 install alexapy`
+
+Alternatively, you can try a configuration directory install but you will need to remember to delete old versions. `pip3 install --target /config --no-dependencies alexapy`
+ 
+
 
 ## All my media_players are 'unavailable' and the component doesn't work.
 Ensure your Alexa domain is appropriate for your region. For example, if you’re in Germany, you need to be using `amazon.de` and not `amazon.com`. If you’re logged into the wrong domain, none of the devices will show up as available.
