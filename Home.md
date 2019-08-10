@@ -1,9 +1,9 @@
-Welcome to the alexa media player wiki!
+Welcome to the alexa media player wiki! Please help us update this if you see errors or things to add.
 
 # What This Is:
-This topic and this post is a place I hope to use to collaborate with enthusiastic Home Assistant users that want to see this component become the best it possibly can be. What I hope for is that we can each test and debug features within our skill set to make sure that once submitted for code review to be integrated into an official home assistant component that it will be a seamless experience for all users that wish to enable it.
+This is a custom component to allow control of Amazon Alexa devices in Homeassistant using the unofficial Alexa API. 
 
-For anyone who wishes to install the custom component be aware that this component is absolutely still a work in progress and may have currently unforeseen issues. With that said
+**Please note this mimics the Alexa app but Amazon may cut off access at anytime.**
 
 # What It Does:
 Allows for control of Amazon Echo products as home assistant media devices with the following features:
@@ -16,11 +16,16 @@ Allows for control of Amazon Echo products as home assistant media devices with 
   * Artists Name
   * Album Name
   * Album Image
+* Shuffle
+* Repeat
 
 # Notable Additional Features
 ## Play Music
 We can basically do anything a Alexa [Routine](https://www.amazon.com/gp/help/customer/display.html?nodeId=G202200080) can do.  You'll have to [discover specifics](../wiki/Sequence-Discovery), but here are some examples (and please help add them below!).
 To play music using the `media_player.play_media` service, you have to define the media_content_type appropriately. Search the [forum](https://community.home-assistant.io/t/echo-devices-alexa-as-media-player-testers-needed/58639/2055) for other examples.
+
+<details>
+<summary>Service examples</summary>
 
 ### Spotify
 ```json
@@ -72,6 +77,7 @@ Playlist named "Duets"
   "media_content_type": "TUNEIN"
 }
 ```
+</details>
 
 ### Play in Alexa groups
 It is currently not possible to play to an Alexa group using routines.  However, there is currently a hack that may or may not work where you can play to an Alexa group using any Alexa entity on that account.  For example, to play to the "everywhere group".  **NOTE: We are sending to `media_player.guest_room` instead of  `media_player.everywhere`**
@@ -104,18 +110,104 @@ If you get errors, please check Alexa history to see if there's special parsing 
 > 4. “n. p. r.” now works properly. I found out by verbally asking Alexa to play N P R and checking history.
 
 
-Please also note that **different** services may parse text differently. [Umlaut problems](https://github.com/keatontaylor/custom_components/issues/74#issuecomment-462731989)
+Please also note that **different** services may parse text differently. 
+* [Umlaut problems](https://github.com/keatontaylor/custom_components/issues/74#issuecomment-462731989)
 
 
 ## Notification service (versions >= 1.2.0)
 Please see [Notification Component](https://github.com/keatontaylor/alexa_media_player/wiki/Notification-Component) for TTS, announcements, or mobile push.
-** Please note we do not support the Media Player UI for TTS!**
+
+**Please note we do not support the Media Player UI for TTS!**
 
 ## Online status of devices
 Additional attribute to tell you if the Alexa device is online (extremely useful if you want to send a TTS after one has come back online (such as one in a vehicle)
 
 ## Last called device (versions >= 0.10.0)
 Each device will report whether it is the `last_called` for a specific Alexa account. This allows us to identify the device that was called according to the Alexa Activities API.
+
+
+<details>
+<summary>Here is an example to create a sensor based off the `last_called` attribute.</summary>
+
+### Creating sensor.last_alexa
+```yaml
+- platform: template
+  sensors:
+    last_alexa:
+      entity_id:
+        - media_player.YOUR_ECHO_1
+        - media_player.YOUR_ECHO_2
+      value_template: >
+        {{ states.media_player | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
+```
+
+### Setting the volume for the last called device at a certain level
+This can be useful, if you want to set up different volume levels for different echos. For example the echo dot second gen is much quieter at volume 0.3 than a echo dot third gen. So you probably want to set a higher volume for the second gen echo dot.
+
+In script.yaml
+
+```yaml
+alexa_set_volume:
+  sequence:
+    - service: media_player.volume_set
+      data_template: 
+        entity_id: '{{ states.sensor.last_alexa.state }}' 
+        volume_level: >
+          {% if is_state("sensor.last_alexa", "media_player.echo_dot_second_gen") %}
+            0.5
+          {% else %}
+            0.3
+          {% endif %} 
+```
+
+### Send a tts to the last called alexa device:
+Call this script in your automation. Turn on an input boolean or a dummy bulb with an alexa routine and use this as trigger for your automation.
+
+Note: I am not sure if the delays are necessary.
+
+In script.yaml:
+```yaml
+alexa_tts:
+  sequence:
+    - service: script.turn_on
+      entity_id: script.alexa_set_volume
+    - delay: '00:00:01'      
+    - service: media_player.alexa_tts
+      data_template:
+        target: '{{ states.sensor.last_alexa.state }}' 
+        message: "YOUR MESSAGE"
+        data:
+          type: "tts"
+```
+
+Here is an example how the automation could look like:
+
+```yaml
+- alias: Alexa Routine TTS
+  initial_state: 'on'
+  trigger:
+    platform: state
+    entity_id: light.alexa_dummy_bulb
+    to: 'on'
+  condition:
+    - condition: template
+      value_template: '{{ states.light.alexa_dummy_bulb.attributes.brightness == (1 * 255)//100 }}' # Replace 1 by the percentage you set in the alexa app
+  action:
+    - delay:
+        seconds: 0.5  
+    - service: alexa_media.update_last_called 
+    - delay:
+        seconds: 0.5  
+    - service: homeassistant.turn_on
+      data_template: 
+        entity_id: >
+          {% if is_state("binary_sensor.some_state", "on") %}
+            script.some_state_on_tts
+          {% else %}
+            script.some_state_off_tts
+          {% endif %}  
+```
+</details>
 
 ### `update_last_called` service (versions >= 1.1.0)
 You can now force a last_called update with the `alexa_media.update_last_called` service .  This is intended to be used in scripts/automations to get the latest data.
@@ -125,6 +217,8 @@ With no service data, it will refresh all accounts. If you want to selectively r
   "email" : ["email1", "email2"]
 }
 ```
+
+
 ## Sequence commands (versions >= 1.0.0)
 Alexa accepts certain pre-defined sequences and this is what provides TTS and play_media. This is now exposed through the `media_player.play_media service` when the `media_content_type` is set to `sequence` 
 
@@ -173,13 +267,20 @@ We support [HACS](https://custom-components.github.io/hacs/). **This cannot be u
 
 In order to find Alexa Media Player, you first need to add the repository:
 1. Open HACS
-2. Go to Settings
-3. Enter `https://github.com/keatontaylor/alexa_media_player`in **ADD CUSTOM REPOSITORY**. Select type `integration`.
+2. Go to the Store and search for `Alexa Media`
 
 ## Guard Mode (versions >= 1.3.0)
 Arm and disarm Alexa guard mode using an Alarm Control Panel. To arm, use `ARM_AWAY`.  `ARM_HOME` is the same as `DISARM`.  Please ensure you've enabled through the [Alexa app](https://www.amazon.com/b?ie=UTF8&node=18021383011).
 
-We do not support any Guard notifications at the moment.
+We do not support any Guard notifications at the moment as the Alexa API does not provide an effective way to monitor.
+
+## Switches (versions >= 1.4.0)
+The component will create the following switches for each online media player. Currently it is not possible to disable this.
+1. Repeat
+2. Shuffle
+3. [Do Not Disturb](https://www.amazon.com/gp/help/customer/display.html?nodeId=202101990)
+
+Repeat and Shuffle are only functional if the relevant music service supports them. Check against the Alexa App
 
 ## In development
 **PLEASE NOTE: These features are not in the main release and are for testing only. Check the [`dev` branch](https://github.com/keatontaylor/custom_components/tree/dev) if you want to try it.  We may not be able to help you with configuration questions as we'll be focusing on getting it ready for release, but appreciate bug reports.**
