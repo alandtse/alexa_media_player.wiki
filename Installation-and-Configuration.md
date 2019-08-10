@@ -4,7 +4,7 @@ The latest build will only work on **HA >= 0.88.0**. We are targeting that relea
 
 ## Get the files
 ### Easy Mode
-[Use HACS](https://github.com/keatontaylor/alexa_media_player/wiki#automatic-updates)
+[Use HACS](https://github.com/keatontaylor/alexa_media_player/wiki#automatic-updates). This will also inform you when there are new releases and you can update easily.
 
 ### Manual Mode
 
@@ -23,7 +23,7 @@ config
 ```
 
 ## Configure HA
-Once there you’ll need to **update your config** to include the following under the **alexa_media domain**:
+Once the files are downloaded, you’ll need to **update your config** to include the following under the **alexa_media domain**:
 
 ```yaml
 alexa_media:
@@ -44,10 +44,17 @@ alexa_media:
       password: your amazon password
       url: amazon.com
 ```
-Once you have rebooted you need to complete the Captcha challenge. You will be prompted with a notification alert on your dashboard.  Complete the Captcha and reboot again. Once this is complete you should now see the notify.alexa_media service.
+## Captcha challenge
+Once you have restart HA you need to complete the Captcha challenge to log in. You will be prompted with a notification alert on your dashboard.  Complete the Captcha (which may require multiple pop-ups, checking email or your phone for 2FA) and restart again. Once this is complete you should now see the notify.alexa_media service and media_players.
+
+## Alexapy Dependency
 
 **Hass.io** 
+
 If using hassio, after following the instructions restart 2x. First time will load the alexapy dependency but output an error. Second time the dependency will be enabled and the component will work as expected.
+Otherwise consider a [manual install](https://github.com/keatontaylor/alexa_media_player/wiki/FAQ#modulenotfounderror-no-module-named-alexapy).
+
+## Advanced Configuration
 
 ### Configuring Inclusions or Exclusions (versions >= 0.9.6)
 
