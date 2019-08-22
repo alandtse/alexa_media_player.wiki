@@ -1,4 +1,16 @@
 Please see [configuration](../Configuration) for update instructions.
+# 2.0.0 08/21/2019
+Features:
+* migrate to async (resolves #282)
+
+Fixes:
+* add key existence checks (resolves #293)
+* refactor to async loading into HA (resolves #268, resolves #269)
+
+Changes:
+* update to alexapy 1.0.0 (async)
+* remove deprecated custom_components support
+
 # 1.4.1 08/08/2019
 Fixes:
 * fix(mediaplayer): fix dnd keyerror (fixes #270)
