@@ -1,0 +1,51 @@
+This is the custom card:
+
+https://github.com/gadgetchnnel/lovelace-text-input-row 
+
+Create a broadcast script:
+
+````
+instant_message:
+  sequence:
+  - service: notify.alexa_media
+    data_template:
+       target: '{{ states.input_select.message_target.state }}'
+       data:
+         type: announce
+       message: '{{ states.input_text.text1.state }}'
+````
+Create an Input_Text where you can enter the text which has to be broadcasted:
+````
+input_text:
+  text1:
+    name: manual_message
+    initial: 'Enter your text here'
+````
+The input_select provides the speakers or the speaker groups:
+````
+input_select:  
+  message_target:
+    name: 'My broadcast message'
+    options:
+      - "media_player.unten" #single echo device
+      - "media_player.haus"  #echo device group
+    initial: "media_player.haus"
+    icon: mdi:speaker-wireless
+````
+The lovelace code for the input row card:
+````
+entities:
+  - entity: input_text.text1
+    name: Alexa Rundruf
+    type: 'custom:text-input-row'
+  - entity: input_select.message_target
+    name: Ziel
+  - action_name: Execute...
+    icon: 'mdi:voice'
+    name: ' '
+    service: script.instant_message
+    type: call-service
+type: entities
+````
+
+In this eample I created a speaker group in Alexa called “Haus” and added all the speakers to it, which should be used when broadcasting. U can create different groups which all appears as device in HA
