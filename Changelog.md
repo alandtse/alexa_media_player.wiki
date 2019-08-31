@@ -5,6 +5,8 @@ Please see [configuration](../Configuration) for update instructions.
 * remove await for async_schedule_update_ha_state (d801a599988fe41ec52139c6f5954bd35025fe76) (fixes #302)
 * set await for async source functions (26d3c1719222ec92fe7e92187c780a62c82bc0d2) (fixes #302)
 * update alexapy to 1.0.1 and add HA min version (2cdb25913a17c2aeaffa24f7ea77bdbf7b020ec3) (fixes #299, fixes #313)
+### Changes
+* style: update documentation for move to custom_components project (fixes #238)
 
 # 2.0.0 08/21/2019
 Features:
