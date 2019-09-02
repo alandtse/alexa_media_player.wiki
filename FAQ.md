@@ -13,8 +13,9 @@ Amazon may not have enabled this. Does your mobile app work with the language? I
 
 ## TTS in the Home Assistant Media Player UI doesn't work - "Sorry, text to speech cannot be read with the alexa tts media player service"
 
-Don't use the media player UI. You need to use media_player.alexa_tts. If you can code, you can also fix the Media player UI.
-You can of course use the Lovelace custom-card, [Mini Media Player](https://github.com/kalkih/mini-media-player) to get it working in lovelace. Or you can [use some scripting](https://github.com/keatontaylor/alexa_media_player/wiki/Broadcasting-with-a-custom-card).
+Don't use the HA media player UI. The HA media player works by assuming you can send a local MP3 file to the media player. Amazon does not allow local playback.
+
+You need to use the [[Notification Component]]. If you can code, you can also fix the HA Media player UI.  Alternatively if you need a UI you can use the Lovelace custom-card, [Mini Media Player](https://github.com/kalkih/mini-media-player) to get it working in lovelace. Or you can script it: [[Broadcasting-with-a-custom-card]].
 
 ## Alexa suddenly stopped working. It was working for a few months.
 
@@ -36,8 +37,6 @@ logger:
   logs:
 # for v 1.0.0
     custom_components.alexa_media: debug  
-# for v 0.0.0
-    custom_components.media_player.alexa: debug
 # for API debugging (verbose and intended for service debugging)
     alexapy: debug
 ```
@@ -94,4 +93,4 @@ The `media_player.alexa_tts` service has been removed in favor of the new [[Noti
 
 ## My question or issue isn't here!
 
-Search the [community thread](https://community.home-assistant.io/t/echo-devices-alexa-as-media-player-testers-needed/) and put the answer here or file an [issue](https://github.com/keatontaylor/custom_components/issues) if it's new.
+Search the [community thread](https://community.home-assistant.io/t/echo-devices-alexa-as-media-player-testers-needed/) and put the answer here or file an [issue](https://github.com/custom-components/alexa_media/issues) if it's new.
