@@ -11,7 +11,7 @@ Amazon may not have enabled this. Does your mobile app work with the language? I
 
 "Announce" method works by having enabled "Communications" under Alexa app device configuration. "Drop In" is not needed, but "Communications" must be active. If "Communications" is not enabled, Home Assistant logs won't give any error while calling notify.alexa_media service, but Alexa remains quiet.
 
-## Sorry, text to speech cannot be read with the alexa tts media player service
+## TTS in the Home Assistant Media Player UI doesn't work - "Sorry, text to speech cannot be read with the alexa tts media player service"
 
 Don't use the media player UI. You need to use media_player.alexa_tts. If you can code, you can also fix the Media player UI.
 You can of course use the Lovelace custom-card, [Mini Media Player](https://github.com/kalkih/mini-media-player) to get it working in lovelace. Or you can [use some scripting](https://github.com/keatontaylor/alexa_media_player/wiki/Broadcasting-with-a-custom-card).
