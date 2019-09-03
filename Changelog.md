@@ -1,4 +1,26 @@
 Please see [configuration](../Configuration) for update instructions.
+
+# 2.1.0 09/02/2019
+### Feature
+* allow [exclusions](https://github.com/custom-components/alexa_media_player/wiki/Installation-and-Configuration#configuring-inclusions-or-exclusions-versions--096) for alarm_control_panel and switches (169545f779d036a3c9a35dd150dafc8c657e0e12) - Use the full friendly name (e.g., "Master Bedroom repeat switch")
+
+### Fix
+* update to alexapy 1.0.2 (3e50526a14367121cbcf36b4088df8827747d6b8) (fixes #307, fixes #310?, fixes #323) 
+* change platform loading to be account specific (bcc0de791237ed3cf2ca70e454efef194b298fc9) (fixes #260?)
+* rename send_message with prefix async_ (243d485e8298f9a71be0f35ff426c1e6a61fb80c)
+* add key check for targets (fac356d34f1d23dfcd987ab4666081283aa8297f) (fixes #328)
+* avoid throttling in case of multiple accounts (e21ffc8b65d8f520004055100d46f28b43821705)
+* remove extraneous await (56eb0ea3a4e7885d8408d44bd2e8df30c8f35ac0)
+* add catch for HomeAssistantError when adding entities (43acc8bd790e4ac2082a7e8782888521b5aa6ccd) 
+* ensure source attribute is valid member of source list (4ebc313a5fa2c9e3051a4d08c2f96f8b9cdb726f)
+* cleanup remaining sync references (6f71f5044ef56f3dce174d55a3aaf7bbd91a6c9e)
+* provide updated message for use of HA tts UI (46b9d888c05a1da5203f3e9bda51b58777644aaf)
+* update HA state on bluetooth change (fb432af6856ca67ca40781eb385f9a10f647437a)
+* bug where bluetooth state not properly updated (c5da965bc4eb3b1caecd7c96d60cd351aae68901) (fixes #316)
+* add await for set_bluetooth (e62249771b6acc91eb6577d91f9a2edaa26ddcf8)(fixes #316)
+
+### Change
+* chore: add hacs.json (fixes #319)
 # 2.0.1 08/30/2019
 ### Fix
 * check for valid response from get_bluetooth (b1422c43378713aee1eb31ddd708de1330633429) (fixes #309)
