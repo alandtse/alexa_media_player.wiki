@@ -78,6 +78,7 @@ alexa_media:
       - "Alan's Alexa Apps"
       - Stairs
       - Garage
+      - "Master Bedroom repeat switch"
 ```
 
 Alternatively, you can only include specific devices using the `include_devices` key. If you have both `include_devices` and `exclude_devices`, the exclude will only remove devices already included. So in the example below, only "Master Bedroom" will be picked up.
