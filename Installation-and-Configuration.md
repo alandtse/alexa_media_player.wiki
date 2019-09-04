@@ -58,13 +58,27 @@ Otherwise consider a [manual install](https://github.com/keatontaylor/alexa_medi
 
 ### Configuring Inclusions or Exclusions (versions >= 0.9.6)
 
-Starting with version 0.9.6 you have the ability to only include or exclude devices.  The configuration file needs the Amazon name and **not** the homeassistant entity_id.  To find the Amazon name, check the Alexa app or get it from the raw json from [here (update to your region url](https://alexa.amazon.com/api/devices-v2/device).
+Starting with version 0.9.6 you have the ability to only include or exclude devices (e.g., media_player, switch, alarm_control_panel) in Home Assistant.  
+
+#### Finding names
+The filters require a case-sensitive name and quotes if including spaces.  You can discover the name by looking at the `developer-tools/state` in Home Assistant and reviewing the `friendly_name` attribute.  If you ever want to determine if a device is being filtered (e.g., you use `include_devices` and don't see a new entity), you can discover what is being excluded by enabling debug logging on `alexa_media.helpers` and searching for the `Excluding device:` line.
+```
+2019-09-04 02:08:11 DEBUG (MainThread) [custom_components.alexa_media.helpers] a******e@g*******m: Excluding device: <Entity Guest Room shuffle switch: off>
+```
+The entity being excluded is "Guest Room shuffle switch".
+
+##### Media players
+The configuration file needs the Amazon name and **not** the homeassistant entity_id.  To find the Amazon name, check the Alexa app or get it from the raw json from [here (update to your region url](https://alexa.amazon.com/api/devices-v2/device). 
  Specifically, look for the “accountName” attribute in the json response.
 
 ```json
 {"devices":[{"accountName":"Kitchen"},  {"accountName":"Stairs"}]}
 ```
 
+###### Other devices
+The configuration file needs the HA friendly name. Alexa Guard includes the last 5 digits of the serial number and is admittedly difficult to find without using debug logs. The other switches should follow a standard naming convention, e.g. “Echo Bedroom do not disturb switch”, “Echo Bedroom repeat switch”, “Echo Bedroom shuffle switch”.
+
+#### Exclusions
 To exclude devices, you will need to exclude them with the `exclude_devices` key.  Please note it is case sensitive and you will need to use quotations for entries with spaces.
 
 ```yaml
@@ -81,7 +95,11 @@ alexa_media:
       - "Master Bedroom repeat switch"
 ```
 
-Alternatively, you can only include specific devices using the `include_devices` key. If you have both `include_devices` and `exclude_devices`, the exclude will only remove devices already included. So in the example below, only "Master Bedroom" will be picked up.
+#### Inclusions
+Alternatively, you can only include specific devices using the `include_devices` key. **NOTE:** `include_devices` only loads devices that have been listed and functions like a black list. If you don't include the Alexa guard or the switches, then you will not see them. 
+
+#### Inclusions and Exclusions at the same time
+If you have both `include_devices` and `exclude_devices`, the exclude will only remove devices already included. So in the example below, only "Master Bedroom" will be added.
 
 ```yaml
 alexa_media:
