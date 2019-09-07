@@ -94,7 +94,7 @@ remco_woke_up:
 ## Using the Last Alexa Sensor and Alexa routines to have Alexa provide information about your HA sensors
 
 In your sensors.yaml
-```
+```yaml
 - platform: template
   sensors:
       last_alexa:
@@ -107,7 +107,7 @@ In your sensors.yaml
           {{ states.media_player | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
 ```
 Put this in your configuration.yaml. If you have a lights.yaml, put this there.
-```
+```yaml
 light:
   - platform: template
     lights:
@@ -118,7 +118,7 @@ light:
         set_level:
 ```
 This is the automation
-```	
+```yaml
 - alias: "Alexa Report"
   trigger:
   - platform: state
