@@ -219,7 +219,7 @@ automation.yaml
   condition: []
 ```
 
-## Room Aware Routines with `sensor.last_alexa`
+## Room Aware Routines with Last Alexa Sensor
 You can use the `sensor.last_alexa` to turn lights or switches on or off in the current room you are in (as long as there is an Echo in the room).
 
 ### Alexa Routines
