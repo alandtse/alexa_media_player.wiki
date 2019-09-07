@@ -1,5 +1,6 @@
 ## Guides
 * [Text to Speech (TTS)](https://github.com/custom-components/alexa_media_player/wiki/Automation-examples#text-to-speech-tts)
+* [Last Alexa Sensor](https://github.com/custom-components/alexa_media_player/wiki/Automation-examples#last-alexa-sensor)
 * [Live Sensor Reports](https://github.com/custom-components/alexa_media_player/wiki/Automation-examples#live-sensor-reports)
 * [Activating Alexa Routines](https://github.com/custom-components/alexa_media_player/wiki/Automation-examples#activating-alexa-routines)
 * [Activating Alexa Sequence Commands](https://github.com/custom-components/alexa_media_player/wiki/Automation-examples#activating-alexa-sequence-commands)
@@ -100,9 +101,7 @@ remco_woke_up:
 ```
 
 ---
-## Live Sensor Reports
-Using the Last Alexa Sensor and Alexa routines to have Alexa provide information about your HA sensors.
-
+## Last Alexa Sensor
 In your sensors.yaml
 ```yaml
 - platform: template
@@ -116,6 +115,11 @@ In your sensors.yaml
         value_template: >
           {{ states.media_player | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
 ```
+
+---
+## Live Sensor Reports
+Using the [Last Alexa Sensor](https://github.com/custom-components/alexa_media_player/wiki/Automation-examples#last-alexa-sensor) and Alexa routines to have Alexa provide information about your HA sensors.
+
 Put this in your configuration.yaml. If you have a lights.yaml, put this there.
 ```yaml
 light:
