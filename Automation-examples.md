@@ -1,4 +1,4 @@
-## TTS:
+## Text to Speech (TTS)
 Send TTS message after a sensor change:
 _(Be sure to use 'data_template:' when templating.)_
 
@@ -91,7 +91,9 @@ remco_woke_up:
     service: media_player.alexa_tts
 ```
 
-## Using the Last Alexa Sensor and Alexa routines to have Alexa provide information about your HA sensors
+---
+## Live Sensor Reports
+Using the Last Alexa Sensor and Alexa routines to have Alexa provide information about your HA sensors.
 
 In your sensors.yaml
 ```yaml
@@ -177,7 +179,9 @@ Select a value from 1 to 100, the number will correlate to the automation above
 Click Save, give it a few minutes, and try it out.
 
 Good uses of this would be to get temp info of a sensor, distance/time to a location using a waze/google sensor, tides, doors open/closed, etc.
-## Routines:
+
+---
+## Activating Alexa Routines
 First make a routine in the Alexa App. Make the invocation, the same phrase you want to use in the _media_content_id:_.
 You can let Alexa read your flash briefing, news, traffic, the weather, your next calendar event, random/custom phrases and all other features available in the Alexa App under Routines. With the _entity_id_ , you can set wich echo will carry out the routine.
 
@@ -198,7 +202,9 @@ remco_awake:
       media_content_type: routine
     service: media_player.play_media
 ```
-## Sequence commands:
+
+---
+## Activating Alexa Sequence Commands
 Look for available sequences in [Sequence commands](https://github.com/keatontaylor/custom_components/wiki#sequence-commands-versions--100)
 This is case sensitive, so copy it exactly as it is in the list.
 
@@ -219,7 +225,8 @@ automation.yaml
   condition: []
 ```
 
-## Room Aware Routines with Last Alexa Sensor
+---
+## Room Aware Alexa Routines
 If you have an echo in every room you can use the `sensor.last_alexa` to turn lights or switches on or off in the room you are currently in.
 
 ### Alexa Routines
