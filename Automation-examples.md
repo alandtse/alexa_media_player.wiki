@@ -233,7 +233,7 @@ Here are four variations of `turn on the lights` routines you may like to setup.
 Don't forget to add the "off" Alexa Routines as well. You could setup more routines for on/off, open/close, raise/lower... you get the idea.
 
 ### Home Assistant Scripts
-In your Alexa app match your Alexa Routines to following scripts. (Using `homeassistant.turn_on` allows you to turn on both `light.` and `switch.` entities.)
+In your Alexa app match your Alexa Routines to following scripts. (Using `homeassistant.turn_on` allows you to turn on both `light.`, `switch.`, and `group.` entities.)
 
 scripts.yaml
 ```yaml
