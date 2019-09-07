@@ -218,3 +218,62 @@ automation.yaml
     service: media_player.play_media
   condition: []
 ```
+
+## Room Aware Routines with `sensor.last_alexa`
+You can use the `sensor.last_alexa` to turn lights or switches on or off in the current room you are in (as long as there is an Echo in the room).
+
+### Alexa Routines
+Here are four variations of `turn on the lights` routines you may like to setup.
+
+- "turn on the lights"
+- "turn on the light"
+- "turn on lights"
+- "turn on light"
+
+Don't forget to add the "off" Alexa Routines as well. You could setup more routines for on/off, open/close, raise/lower... you get the idea.
+
+### Home Assistant Scripts
+In your Alexa app match your Alexa Routines to following scripts. (Using `homeassistant.turn_on` allows you to turn on both `light.` and `switch.` entities.)
+
+scripts.yaml
+```yaml
+# "Alexa, turn on the lights"
+alexa_turn_on_the_lights:
+  sequence:
+    - service: homeassistant.turn_on
+      data_template:
+        entity_id: >-
+          {# Use the name of each Echo to determine which room the command likely came from. #}
+          {%- set room = states("sensor.last_alexa")|replace('media_player.','') -%}
+
+          {%- if room == "kitchen" -%}
+            group.kitchen_lights
+          {%- elif room == "family_room" -%}
+            light.family_room
+          {%- elif room == "master_bedroom" -%}
+            light.bedroom
+          {%- elif room == "play_room" -%}
+            light.play_room
+          {%- endif -%}
+
+# "Alexa, turn off the lights"
+alexa_turn_off_the_lights:
+  sequence:
+    - service: homeassistant.turn_off
+      data_template:
+        entity_id: >-
+          {# Use the name of each Echo to determine which room the command likely came from. #}
+          {%- set room = states("sensor.last_alexa")|replace('media_player.','') -%}
+
+          {%- if room == "kitchen" -%}
+            group.kitchen_lights
+          {%- elif room == "family_room" -%}
+            light.family_room
+          {%- elif room == "master_bedroom" -%}
+            light.bedroom
+          {%- elif room == "play_room" -%}
+            light.play_room
+          {%- endif -%}
+```
+
+*Bonus Tip*: Do you have an echo in one room which overrides the Echo in another room? This limitation can be circumvented by changing the wake word to something different on one of the Echos (ie. change one to "Computer").
