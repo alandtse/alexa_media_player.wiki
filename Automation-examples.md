@@ -1,3 +1,11 @@
+## Automation Examples
+* [Text to Speech (TTS)](https://github.com/custom-components/alexa_media_player/wiki/Automation-examples#text-to-speech-tts)
+* [Live Sensor Reports](https://github.com/custom-components/alexa_media_player/wiki/Automation-examples#live-sensor-reports)
+* [Activating Alexa Routines](https://github.com/custom-components/alexa_media_player/wiki/Automation-examples#activating-alexa-routines)
+* [Activating Alexa Sequence Commands](https://github.com/custom-components/alexa_media_player/wiki/Automation-examples#activating-alexa-sequence-commands)
+* [Room Aware Alexa Routines](https://github.com/custom-components/alexa_media_player/wiki/Automation-examples#room-aware-alexa-routines)
+
+---
 ## Text to Speech (TTS)
 Send TTS message after a sensor change:
 _(Be sure to use 'data_template:' when templating.)_
