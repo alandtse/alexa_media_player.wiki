@@ -220,7 +220,7 @@ automation.yaml
 ```
 
 ## Room Aware Routines with Last Alexa Sensor
-You can use the `sensor.last_alexa` to turn lights or switches on or off in the current room you are in (as long as there is an Echo in the room).
+If you have an echo in every room you can use the `sensor.last_alexa` to turn lights or switches on or off in the room you are currently in.
 
 ### Alexa Routines
 Here are four variations of `turn on the lights` routines you may like to setup.
