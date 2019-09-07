@@ -1,4 +1,4 @@
-## Automation Examples
+## Guides
 * [Text to Speech (TTS)](https://github.com/custom-components/alexa_media_player/wiki/Automation-examples#text-to-speech-tts)
 * [Live Sensor Reports](https://github.com/custom-components/alexa_media_player/wiki/Automation-examples#live-sensor-reports)
 * [Activating Alexa Routines](https://github.com/custom-components/alexa_media_player/wiki/Automation-examples#activating-alexa-routines)
