@@ -1,5 +1,12 @@
 Please see [configuration](../Configuration) for update instructions.
 
+# 2.1.1 09/08/2019
+### Fix
+* update alexapy to 1.1.1 (33f32470f31c36e2a32caecf3e3f80291ff15dd9) (fixes #346; fixes #344)
+* add enable retry for media_player and alarm_control_panel setup (2f2f7a029bb88525a48d5a7ad50005af21dc4981)
+* add retry_async wrapper to automatically retry after failures (2ce12f4d031eb1283e88b2a1f928ef1c2f91f137)
+* clean discovery_info of unneeded values prior to passing (b5e189456cb3bfcf3f12ad2de773dec048e6849c) (fixes #336)
+
 # 2.1.0 09/02/2019
 ### Feature
 * allow [exclusions](https://github.com/custom-components/alexa_media_player/wiki/Installation-and-Configuration#configuring-inclusions-or-exclusions-versions--096) for alarm_control_panel and switches (169545f779d036a3c9a35dd150dafc8c657e0e12) - Use the full friendly name (e.g., "Master Bedroom repeat switch")
