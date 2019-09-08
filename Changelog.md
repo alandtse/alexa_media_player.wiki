@@ -1,6 +1,11 @@
 Please see [configuration](../Configuration) for update instructions.
 
+# 2.1.2 09/08/2019
+### Fix
+* update to alexapy 1.1.2 (a41dc1b57bb8b571f7dcfde7cf13970e5e0fe703)
+
 # 2.1.1 09/08/2019
+**NOTE:** The cookie migration code is broken. Please create a new cookie by renaming your old pickle file for this release
 ### Fix
 * update alexapy to 1.1.1 (33f32470f31c36e2a32caecf3e3f80291ff15dd9) (fixes #346; fixes #344)
 * add enable retry for media_player and alarm_control_panel setup (2f2f7a029bb88525a48d5a7ad50005af21dc4981)
