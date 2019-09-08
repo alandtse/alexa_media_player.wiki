@@ -17,6 +17,7 @@ config
       alarm_control_panel.py
       manifest.json
       const.py
+      helpers.py
       media_player.py
       notify.py
       services.yaml
