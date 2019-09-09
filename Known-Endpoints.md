@@ -54,6 +54,8 @@ This is a list of known endpoints.  This can be discovered by debugging https://
 "value": "batteries"
 }
 ```
+### Websocket updates
+Received websocket command: PUSH_LIST_ITEM_CHANGE : {'destinationUserId': 'A**********3EG', 'listId': '[List itemId]', 'eventName': 'itemCreated', 'version': 1, 'listItemId': '[itemId]'}
 
 # Smarthome
 * https://alexa.amazon.com/api/phoenix/group (Alexa Whole-House Audio Groups)
