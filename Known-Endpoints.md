@@ -42,10 +42,18 @@ This is a list of known endpoints.  This can be discovered by debugging https://
 "version": 1
 },
 ```
-## Update items
+## Update item (put)
 * https://alexa.amazon.com/api/namedLists/[List itemId]/item/[id] PUT with json of the object with added `lastLocalUpdatedDate: 1568015674666`
 
-
+## Delete item (delete)
+* https://alexa.amazon.com/api/namedLists/[List itemId]/item/[id]
+```json
+{
+"id": "[itemId]",
+"listId": "[List itemId]",
+"value": "batteries"
+}
+```
 
 # Smarthome
 * https://alexa.amazon.com/api/phoenix/group (Alexa Whole-House Audio Groups)
