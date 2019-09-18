@@ -296,3 +296,22 @@ alexa_turn_off_the_lights:
 ```
 
 *Bonus Tip*: Do you have an echo in one room which overrides the Echo in another room? This limitation can be circumvented by changing the wake word to something different on one of the Echos (ie. change one to "Computer").
+
+### Selecting bluetooth speakers for Alexa output
+While the components source_list only lists input (bluetooth devices that can stream sound to the Alexa device), you can call the select_source service to connect to any previously paired Bluetooth Speaker. Switching it back to "Local Speaker" disconnects it again.
+
+scripts.yaml
+```yaml
+alexa_connect_kitchen_speaker:
+  sequence:
+    - service: media_player.select_source
+      data:
+        entity_id: media_player.echo_living_room
+        source: "Kitchen Speaker."
+alexa_disconnect_kitchen_speaker:
+  sequence:
+    - service: media_player.select_source
+      data:
+        entity_id: media_player.echo_living_room
+        source: "Local Speaker."
+```
