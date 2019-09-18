@@ -5,7 +5,7 @@
 * [Activating Alexa Routines](https://github.com/custom-components/alexa_media_player/wiki/Automation-examples#activating-alexa-routines)
 * [Activating Alexa Sequence Commands](https://github.com/custom-components/alexa_media_player/wiki/Automation-examples#activating-alexa-sequence-commands)
 * [Room Aware Alexa Routines](https://github.com/custom-components/alexa_media_player/wiki/Automation-examples#room-aware-alexa-routines)
-
+* [Connecting Bluetooth Speakers](https://github.com/custom-components/alexa_media_player/wiki/Automation-examples#selecting-bluetooth-speakers-for-alexa-output)
 ---
 ## Text to Speech (TTS)
 Send TTS message after a sensor change:
