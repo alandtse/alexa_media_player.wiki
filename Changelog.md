@@ -1,5 +1,30 @@
 Please see [configuration](../Configuration) for update instructions.
 
+This page will be archived once we [enable automatic builds](https://github.com/custom-components/alexa_media_player/issues/372). Current changelog can be found on the [releases page](https://github.com/custom-components/alexa_media_player/releases).
+
+# 2.2.0 09/19/2019
+### Feature
+* add de.json (48515ba7ac003587c2709e481ebc71b06e7b567f)
+* add en.json for config_flow (52b700a9aae53816e213c08345e7522f8e0ff5ee)
+* add unloading of config_entry (ea874973debf1a845d321d0cc4cc2402f1089efd)
+* add device_info for integration grouping (3c5ff3ab486fefa3f1a66171ca642e58688a57f4)
+* support unloading of entries (75a46c4b605b222cbcc01e1bfb7627491d4e9c87)
+* enable config_flow from configuration (dfe85da52471c855bdd05b6a2782598913b1fc99)
+* enable config_flow (312c9e9b6b0b31b125197b779fa09b5ae2074d26) (closes #48, closes #317 )
+
+### Fix
+* increase delay for switch load (2b865f4557952f3d6dc89428e1263d6578dcaae3) (closes #361)
+* bump alexapy to 1.2.0 (2eca9feaf6bc2d61bac1979d50a19ebf2ae3a870) (closes #353)
+* fix typo (c06c41513e4ae229abb21dbed8c408ee7262a15e)
+* fix bug where HA <98.1 would be incompatible with self.enabled check (a19de5377f76ef30c0ad85bcb1fab007f1212d77)
+* show prior values in config_flow (77020c3432e6c24bb7fbd05d8efaf29d6ee28f82)
+* fix bug where default schema not schema (1598c52fa3ed38cfcc7cd1608755fb52bcd7dac3)
+* fix device_info identifiers (b1c8213fa8d94719682a3681129a45d1189ea74a)
+* add checks for self.enabled prior to HA updates (28582a0b07d574a3cd4e29c9f5cc5412596cecdf)
+* fix bad reference to hass (3bf4ffb8de94e220a90f3455774ae42cbdc2c95c)
+* fix bug where login not closed on success (d419b6f1a7e83a41c76ffc6b1219694e6c4981d0)
+* correctly treat add_devices with empty list as non error (168101db066cc1f7d1de4551d3f5c1118a80bf94) (closes #357)
+
 # 2.1.2 09/08/2019
 ### Fix
 * update to alexapy 1.1.2 (a41dc1b57bb8b571f7dcfde7cf13970e5e0fe703)
