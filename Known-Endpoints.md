@@ -16,8 +16,51 @@ This is a list of known endpoints.  This can be discovered by debugging https://
 * https://alexa.amazon.com/api/wake-words-locale?deviceSerialNumber=XXX&deviceType=XXX&softwareVersion=XXX
 * https://alexa.amazon.com/api/dnd/schedule?deviceType=XXX&deviceSerialNumber=XXX
 
-# Alarms/Notifications
-* https://alexa.amazon.com/api/notifications
+# Notifications
+* https://alexa.amazon.com/api/notifications (list all notifications)
+* https://alexa.amazon.com/api/notifications/[id] (specific notification)
+
+Shared fields
+```
+id: f"{deviceType}-{deviceSerialNumber}-{notificationIndex}"
+status: ON|OFF
+version: appears to iterate as changes are made to the same id
+```
+
+There are three types of Notifications based on `type`
+
+## Alarm
+`originalDate` and `originalTime` are the time it will trigger displayed in local time. 
+Snooze not investigated yet.
+
+### recurringPattern
+Alarms appear to be able to repeat
+
+```python
+  {
+    None: "Never Repeat",
+    "P1D": "Every day",
+    "XXXX-WE": "Weekends",
+    "XXXX-WD": "Weekdays",
+    "XXXX-WXX-1": "Every Monday",
+    "XXXX-WXX-2": "Every Tuesday",
+    "XXXX-WXX-3": "Every Wednesday",
+    "XXXX-WXX-4": "Every Thursday",
+    "XXXX-WXX-5": "Every Friday",
+    "XXXX-WXX-6": "Every Saturday",
+    "XXXX-WXX-7": "Every Sunday"
+}
+```
+
+## Reminder
+Will speak or display and smspush `reminderLabel` on completion.
+`alarmTime` is timestamp when it will trigger.
+
+## Timer
+```
+status: ON|OFF|PAUSED
+counts down based on `remainingTime` in ms
+```
 
 # Player
 * https://alexa.amazon.com/api/np/queue?deviceSerialNumber=XXX&deviceType=XXX&size=25
@@ -66,5 +109,7 @@ Received websocket command: PUSH_LIST_ITEM_CHANGE : {'destinationUserId': 'A****
 # Alexa Guard (phoenix) (PUT for set) ([issue](https://github.com/keatontaylor/alexa_media_player/issues/186))
 * https://alexa.amazon.com/api/phoenix/state
 
-# Amazon Devices (for viewing registered apps, etc.) see https://www.amazon.com/hz/mycd/myx#/home/devices/1
+# Amazon Devices (for viewing registered apps, etc.) 
+see https://www.amazon.com/hz/mycd/myx#/home/devices/1
+
 * https://www.amazon.com/hz/mycd/ajax (POST)
