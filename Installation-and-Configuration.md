@@ -34,7 +34,7 @@ Once the files are downloaded, you’ll need to configure the component.
 As of 2.2.0, the component can be configured via the Integrations page in HA. 
 1. Goto the `Configuration` -> `Integrations` page.  
 2. On the bottom right of the page, click on the Orange `+` sign to add an integration.
-3. Search for `Alexa Media Player`.
+3. Search for `Alexa Media Player`. (If you don't see it, try refreshing your browser page to reload the cache.)
 4. Enter the required information including any captcha/2FA requirements.
 5. No reboot is required. You can relogin by deleting and re-adding on this page.
 
