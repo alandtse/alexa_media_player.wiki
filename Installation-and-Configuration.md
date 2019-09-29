@@ -15,6 +15,8 @@ After copying all files from the `alexa_media` directory, your configuration sho
 config
   custom_components
     alexa_media
+      .translations
+        *.json
       __init__.py
       alarm_control_panel.py
       manifest.json
@@ -22,10 +24,22 @@ config
       helpers.py
       media_player.py
       notify.py
+      sensor.py
       services.yaml
 ```
+Once the files are downloaded, you’ll need to configure the component.
 
 ## Configure HA
+### Integrations Page
+As of 2.2.0, the component can be configured via the Integrations page in HA. 
+1. Goto the `Configuration` -> `Integrations` page.  
+2. On the bottom right of the page, click on the Orange `+` sign to add an integration.
+3. Search for `Alexa Media Player`.
+4. Enter the required information including any captcha/2FA requirements.
+5. No reboot is required. You can relogin by deleting and re-adding on this page.
+
+### Configuration.yaml
+While this still works, it will be deprecated in the future. Please use [Integrations](#integrations-page).
 Once the files are downloaded, you’ll need to **update your config** to include the following under the **`alexa_media` domain**:
 
 ```yaml
@@ -47,7 +61,7 @@ alexa_media:
       password: your amazon password
       url: amazon.com
 ```
-## Captcha challenge
+#### Captcha challenge
 Once you restart HA you **may** need to complete the Captcha challenge to log in. If so, you will be prompted with a notification alert on your dashboard (on the left side).  Complete the Captcha (which may require multiple pop-ups, checking email or your phone for 2FA) and restart again. Once this is complete you should now see the `notify.alexa_media` service and media_players.
 
 ## Alexapy Dependency
@@ -60,6 +74,7 @@ Otherwise consider a [manual install](https://github.com/custom-components/alexa
 ## Advanced Configuration
 
 ### Configuring Inclusions or Exclusions (versions >= 0.9.6)
+HA now has the ability to use the [Entity Registry to disable items](https://www.home-assistant.io/blog/2019/08/28/release-98/#entity-management). That may be the preferred mechanism and we may deprecate this at any time.
 
 Starting with version 0.9.6 you have the ability to only include or exclude devices (e.g., media_player, switch, alarm_control_panel) in Home Assistant.  
 
@@ -81,7 +96,13 @@ The configuration file needs the Amazon name and **not** the homeassistant entit
 ###### Other devices
 The configuration file needs the HA friendly name. Alexa Guard includes the last 5 digits of the serial number and is admittedly difficult to find without using debug logs. The other switches should follow a standard naming convention, e.g. “Echo Bedroom do not disturb switch”, “Echo Bedroom repeat switch”, “Echo Bedroom shuffle switch”.
 
-#### Exclusions
+#### Integration Page
+Enter your devices during setup without spaces, comma-separated, and case-sensitive.  Quotations are **not** needed.
+```
+This Device,Alan's Alexa Apps,Stairs,Garage,Master Bedroom repeat switch
+```
+#### Configuration.yaml
+##### Exclusions
 To exclude devices, you will need to exclude them with the `exclude_devices` key.  Please note it is case sensitive and you will need to use quotations for entries with spaces.
 
 ```yaml
@@ -98,10 +119,10 @@ alexa_media:
       - "Master Bedroom repeat switch"
 ```
 
-#### Inclusions
+##### Inclusions
 Alternatively, you can only include specific devices using the `include_devices` key. **NOTE:** `include_devices` only loads devices that have been listed and functions like a black list. If you don't include the Alexa guard or the switches, then you will not see them. 
 
-#### Inclusions and Exclusions at the same time
+##### Inclusions and Exclusions at the same time
 If you have both `include_devices` and `exclude_devices`, the exclude will only remove devices already included. So in the example below, only "Master Bedroom" will be added.
 
 ```yaml
