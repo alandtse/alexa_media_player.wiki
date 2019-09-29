@@ -263,9 +263,8 @@ Example json:
 
 ## Automatic updates
 ### HACS - Home Assistant Community Store (versions >= 1.3.0)
-We support [HACS](https://custom-components.github.io/hacs/). **This cannot be used with custom_updater.**
+We support [HACS](https://custom-components.github.io/hacs/). 
 
-In order to find Alexa Media Player, you first need to add the repository:
 1. Open HACS
 2. Go to the Store and search for `Alexa Media`
 
@@ -275,12 +274,57 @@ Arm and disarm Alexa guard mode using an Alarm Control Panel. To arm, use `ARM_A
 We do not support any Guard notifications at the moment as the Alexa API does not provide an effective way to monitor.
 
 ## Switches (versions >= 1.4.0)
-The component will create the following switches for each online media player. Currently it is not possible to disable this.
+The component will create the following switches for each online media player.
 1. Repeat
 2. Shuffle
 3. [Do Not Disturb](https://www.amazon.com/gp/help/customer/display.html?nodeId=202101990)
 
-Repeat and Shuffle are only functional if the relevant music service supports them. Check against the Alexa App
+Repeat and Shuffle are only available if the relevant music service supports them. Check against the Alexa App.
+
+## Notifications (Alarms/Timers/Reminders) (versions >= 2.3.0)
+Each online media player that supports Notifications will create the following sensors:
+1. sensor.media_player_next_alarm
+2. sensor.media_player_next_timer
+3. sensor.media_player_next_reminder
+
+This will give the date time value for the very next active notification that will trigger or None if nothing will trigger for that sensor. This date time value can be used by templates to trigger actions when the time passes.
+
+Additional attributes are exposed:
+* sorted_active - Sorted list of all active alarms for templating
+* sorted_all - Sorted list of all alarms for templating
+* recurrence - How often the alarm/reminder will recur
+* reminder - For the Reminder sensor, this it the name of the reminder
+
+We currently only support reading Notifications.
+
+## `clear_history` service (versions >= 2.3.0)
+This service can clear Alexa's voice history recordings.  It cannot delete history entries without a recording. You have to still delete those manually in the Alexa app.
+
+**Warning:** Using this service will cause issues for your `last_called` sensor since it will be deleting the records and triggering devices behind the scene.  Use this service during times you don't need `last_called` to be accurate.
+
+### Delete from certain accounts
+With no service data, it will delete the last 50 entries for all accounts. If you want to selectively delete from an email account:
+```json
+{
+  "email" : ["email1", "email2"]
+}
+```
+### Delete less entries than 50
+Alexa has a hard limit of 50 per request, but you can select less.
+```json
+{
+  "entries" : 30
+}
+```
+### Automation example
+```
+- alias: Clear Alexa History
+  trigger:
+    platform: time_pattern
+    minutes: '/15'
+  action:
+    - service: alexa_media.clear_history
+```
 
 ## In development
-**PLEASE NOTE: These features are not in the main release and are for testing only. Check the [`dev` branch](https://github.com/keatontaylor/custom_components/tree/dev) if you want to try it.  We may not be able to help you with configuration questions as we'll be focusing on getting it ready for release, but appreciate bug reports.**
+**PLEASE NOTE: These features are not in the main release and are for testing only. Check the [`dev` branch](https://github.com/custom-components/custom_components/tree/dev) if you want to try it.  We may not be able to help you with configuration questions as we'll be focusing on getting it ready for release, but appreciate bug reports.**
