@@ -38,6 +38,8 @@ As of 2.2.0, the component can be configured via the Integrations page in HA.
 4. Enter the required information including any captcha/2FA requirements.
 5. No reboot is required. You can relogin by deleting and re-adding on this page.
 
+**NOTE:** If you receive an invalid credentials error and you have confirmed your credentials, check to confirm amazon didn't email you a temporary password.
+
 ### Configuration.yaml
 While this still works, it will be deprecated in the future. Please use [Integrations](#integrations-page).
 Once the files are downloaded, you’ll need to **update your config** to include the following under the **`alexa_media` domain**:
