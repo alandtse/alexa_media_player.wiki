@@ -263,7 +263,7 @@ Example json:
 
 ## Automatic updates
 ### HACS - Home Assistant Community Store (versions >= 1.3.0)
-We support [HACS](https://custom-components.github.io/hacs/). 
+We support [HACS](https://hacs.netlify.com/). 
 
 1. Open HACS
 2. Go to the Store and search for `Alexa Media`
