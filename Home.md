@@ -220,7 +220,7 @@ With no service data, it will refresh all accounts. If you want to selectively r
 
 
 ## Sequence commands (versions >= 1.0.0)
-Alexa accepts certain pre-defined sequences and this is what provides TTS and play_media. This is now exposed through the `media_player.play_media service` when the `media_content_type` is set to `sequence` 
+Alexa accepts certain pre-defined sequences and this is what provides TTS and play_media. This is now exposed through the `media_player.play_media` service when the `media_content_type` is set to `sequence` 
 
 Example json:
 ```json
