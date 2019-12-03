@@ -6,6 +6,7 @@
 * [Activating Alexa Sequence Commands](https://github.com/custom-components/alexa_media_player/wiki/Automation-examples#activating-alexa-sequence-commands)
 * [Room Aware Alexa Routines](https://github.com/custom-components/alexa_media_player/wiki/Automation-examples#room-aware-alexa-routines)
 * [Connecting Bluetooth Speakers](https://github.com/custom-components/alexa_media_player/wiki/Automation-examples#selecting-bluetooth-speakers-for-alexa-output)
+* [Time Remaining Announcements for Timers](https://github.com/custom-components/alexa_media_player/wiki/Automation-examples#time-remaining-announcements-for-timers)
 ---
 ## Text to Speech (TTS)
 Send TTS message after a sensor change:
@@ -315,3 +316,37 @@ alexa_disconnect_kitchen_speaker:
         entity_id: media_player.echo_living_room
         source: "Local Speaker."
 ```
+
+### Time remaining announcements for timers
+This automation will announce the time remaining on a timer at 5 minute intervals, if the timer is for longer than 5 minutes.
+
+```
+- id: timer_announcement
+  alias: Timer Announcement
+  trigger:
+    - platform: template
+      value_template: >
+       {%- if states.sensor.kitchen_next_timer.state != "unavailable" -%}
+       {%- set sorted_active = states.sensor.kitchen_next_timer.attributes.sorted_active | from_json -%}
+       {%- set duration = (sorted_active[0][1].remainingTime / 60000) | round(0) -%}
+       {%- set remaining = (((as_timestamp(states.sensor.kitchen_next_timer.state) - as_timestamp(states.sensor.time.last_changed)) / 60) | int) -%}
+       {{ duration > 5 and remaining != duration and remaining != 0 and remaining % 5 == 0 }}
+       {%- endif -%}
+  action:
+    - service_template: >-
+        notify.alexa_media_kitchen
+      data_template:
+        message: >-
+          {%- if states.sensor.kitchen_next_timer.state != "unavailable" -%}
+          {%- set sorted_active = states.sensor.kitchen_next_timer.attributes.sorted_active | from_json -%}
+          {%- set duration = (sorted_active[0][1].remainingTime / 60000) | round(0) -%}
+          {%- set remaining = (((as_timestamp(states.sensor.kitchen_next_timer.state) - as_timestamp(now())) / 60) | int) -%}
+          You have {{ remaining }} {{ "minutes" if duration > 1 else "minute" }} left on your {{ duration }} minute timer.
+          {%- endif -%}
+        data:
+          type: announce
+          method: all
+```
+(Replace **sensor.kitchen_next_timer** and **notify.alexa_media_kitchen** as required for your setup.)
+
+**Note:** This may have issues determining the duration of the timer if there are multiple overlapping times. If this is an issue, you may need to remove the duration from the announcement (the time remaining should still work).
