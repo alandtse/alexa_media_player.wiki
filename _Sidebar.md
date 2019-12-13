@@ -2,7 +2,7 @@
   * [Installation and Configuration](./Installation-and-Configuration)
   * [Automation examples](./Automation-examples)
   * [FAQ](./FAQ)
-  * [Changelog](./Changelog)
+  * [Changelog](../../releases)
   * [Known Endpoints](./Known-Endpoints)
   * [Notification Component](./Notification-Component)
   * [Sequence Discovery](./Sequence-Discovery)
