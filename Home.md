@@ -87,7 +87,7 @@ Playlist named "Duets"
 }
 ```
 Script sample:
-```script
+```yaml
 door_bell_alexa:
   sequence:
     - service: media_player.play_media
