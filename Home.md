@@ -23,6 +23,7 @@ Allows for control of Amazon Echo products as home assistant media devices with 
 ## Play Music
 We can basically do anything a Alexa [Routine](https://www.amazon.com/gp/help/customer/display.html?nodeId=G202200080) can do.  You'll have to [discover specifics](../wiki/Sequence-Discovery), but here are some examples (and please help add them below!).
 To play music using the `media_player.play_media` service, you have to define the media_content_type appropriately. Search the [forum](https://community.home-assistant.io/t/echo-devices-alexa-as-media-player-testers-needed/58639/2055) for other examples.
+Play sounds is also available using the `media_player.play_media` service in addition to the music providers. See `Sounds` example below
 
 <details>
 <summary>Service examples</summary>
@@ -77,6 +78,43 @@ Playlist named "Duets"
   "media_content_type": "TUNEIN"
 }
 ```
+### Sounds
+```json
+{
+  "entity_id": "media_player.guest_room",
+  "media_content_id": "amzn_sfx_doorbell_chime_01",
+  "media_content_type": "sound"      
+}
+```
+Availables sounds:
+* amzn_sfx_church_bell_1x_02	
+* bell_02
+* amzn_sfx_doorbell_01
+* amzn_sfx_doorbell_chime_01
+* amzn_sfx_doorbell_chime_02
+* buzzers_pistols_01
+* amzn_sfx_wolf_howl_02
+* amzn_sfx_rooster_crow_01
+* amzn_sfx_dog_med_bark_1x_02
+* amzn_sfx_cat_meow_1x_01
+* amzn_sfx_lion_roar_02
+* futuristic_10
+* amzn_sfx_scifi_alarm_04
+* amzn_sfx_scifi_sheilds_up_01
+* amzn_sfx_scifi_engines_on_02
+* amzn_sfx_scifi_alarm_01
+* zap_01
+* christmas_05
+* horror_10
+* amzn_sfx_large_crowd_cheer_01
+* amzn_sfx_crowd_applause_01
+* air_horn_03
+* boing_01
+* boing_03
+* camera_01
+* squeaky_12
+* clock_01
+* amzn_sfx_trumpet_bugle_04
 </details>
 
 ### Play in Alexa groups
