@@ -86,6 +86,16 @@ Playlist named "Duets"
   "media_content_type": "sound"      
 }
 ```
+Script sample:
+```script
+door_bell_alexa:
+  sequence:
+    - service: media_player.play_media
+      data:
+        entity_id: media_player.guest_room
+        media_content_type: sound
+        media_content_id: amzn_sfx_doorbell_chime_01
+```
 Availables sounds:
 * amzn_sfx_church_bell_1x_02	
 * bell_02
