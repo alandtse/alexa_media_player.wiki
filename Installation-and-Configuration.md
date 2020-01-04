@@ -4,7 +4,7 @@ The latest build will only work on **HA >= 0.88.0**. We are targeting that relea
 
 ## Get the files
 ### Easy Mode
-[Use HACS](https://github.com/custom-components/alexa_media_player/wiki#automatic-updates). This will also inform you when there are new releases and you can update easily.
+[Use HACS](https://github.com/custom-components/alexa_media_player/wiki#automatic-updates). This will also inform you when there are new releases and you can update easily. If installed this way, you can proceed to configuration either manually or using the [Integrations Page](#Integrations-Page)
 
 ### Manual Mode
 
