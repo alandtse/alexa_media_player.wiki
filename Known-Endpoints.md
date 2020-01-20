@@ -78,6 +78,15 @@ counts down based on `remainingTime` in ms
 * https://alexa.amazon.com/api/np/player?deviceSerialNumber=XXX&deviceType=XXX&screenWidth=1402&lemurId=XXX&lemurDeviceType=XXX
 * https://alexa.amazon.com/api/media/historical-queue?deviceSerialNumber=XXX&deviceType=XXX&size=50&offset=-1
 
+## Notifications settings (volume)
+* https://alexa.amazon.com/api/device-notification-state/
+* https://alexa.amazon.com/api/device-notification-state/[deviceType]/[softwareVersion]/[deviceSerialNumber]
+
+Get and Put
+```json
+{"deviceSerialNumber":"XXX","deviceType":"A3S5BH2HU6VAYF","softwareVersion":"649649820","volumeLevel":38}
+```
+
 # Lists (brackets means replace with value)
 * https://alexa.amazon.com/api/namedLists
 * https://alexa.amazon.com/api/namedLists/[List itemId]/items?startTime=&endTime=&completed=&listIds=[List itemId]
