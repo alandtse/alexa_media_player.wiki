@@ -69,6 +69,12 @@ Playlist named "Duets"
   "media_content_type": "DEEZER"
 }
 ```
+### I Heart Radio
+```yaml
+entity_id: media_player.great_room
+media_content_id: kiss
+media_content_type: I_HEART_RADIO
+```
 ### Tunein
 ```json
 {
