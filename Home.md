@@ -404,6 +404,9 @@ Alexa has a hard limit of 50 per request, but you can select less.
   action:
     - service: alexa_media.clear_history
 ```
+## Uninstalling Integration
+If you wish to uninstall this integration, you can click Uninstall on the component in HACS. You must also remove the integration from your Integrations page, under Configuration > Integrations and from your configuration.yaml. If you do not complete this last step, you will get an error message every time you restart Home Assistant that says 'error setting up alexa_media'.
+
 
 ## In development
 **PLEASE NOTE: These features are not in the main release and are for testing only. Check the [`dev` branch](https://github.com/custom-components/custom_components/tree/dev) if you want to try it.  We may not be able to help you with configuration questions as we'll be focusing on getting it ready for release, but appreciate bug reports.**
