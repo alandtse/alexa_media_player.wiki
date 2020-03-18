@@ -34,7 +34,7 @@ There are three types of Notifications based on `type`
 Snooze not investigated yet.
 
 ### recurringPattern
-Alarms appear to be able to repeat
+Alarms appear to be able to repeat. Once an alarm is triggered, Amazon's JSON is not updated to reflect the next date until midnight PST. This means the client will need to calculate the next valid date until the reset.
 
 ```python
   {
