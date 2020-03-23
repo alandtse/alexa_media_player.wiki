@@ -153,6 +153,6 @@ alexa_media:
     url: amazon.com
     scan_interval: 30
 ```
-##Uninstalling Integration
+### Uninstalling Integration
 
 If you wish to uninstall this integration, you can click Uninstall on the component in HACS. You must also remove the integration from your Integrations page, under Configuration > Integrations and from your configuration.yaml. If you do not complete this last step, you will get an error message every time you restart Home Assistant that says 'error setting up alexa_media'.
