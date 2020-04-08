@@ -8,13 +8,10 @@
     "exclude": [],
     "order": [
       "Home.md",
-      "Configuration.md",
-      "Automation-examples.md",
+      "Installation-and-Configuration.md",
       "FAQ.md",
-      "Changelog.md",
-      "Known-Endpoints.md",
-      "Notification-Component.md",
-      "Sequence-Discovery.md"
+      "Automation-examples.md",
+      "UI-Examples.md"
     ]
   },
   "separator": ":-",
