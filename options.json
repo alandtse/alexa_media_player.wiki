@@ -7,11 +7,7 @@
   "rules": {
     "exclude": [],
     "order": [
-      "Home.md",
-      "Installation-and-Configuration.md",
-      "FAQ.md",
-      "Automation-examples.md",
-      "UI-Examples.md"
+      "Home.md"
     ]
   },
   "separator": ":-",
