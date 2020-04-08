@@ -1,13 +1,15 @@
   * [Home](./Home)
   * [Changelog](./Changelog)
   * [Configuration](./Configuration)
-  * [Configuration: Notification Component](./Configuration: Notification-Component)
-  * [Developers: Known Endpoints](./Developers: Known-Endpoints)
-  * [Developers: Sequence Discovery](./Developers: Sequence-Discovery)
-  * [Examples: Automation](./Examples: Automation)
-  * [Examples: Broadcasting with a custom card](./Examples: Broadcasting-with-a-custom-card)
-  * [Examples: NodeRed](./Examples: NodeRed)
-  * [Examples: UI](./Examples: UI)
+    * [Notification Component](./Configuration%3A-Notification-Component)
+  * Developers
+    * [Known Endpoints](./Developers%3A-Known-Endpoints)
+    * [Sequence Discovery](./Developers%3A-Sequence-Discovery)
+  * Examples
+    * [Automation](./Examples%3A-Automation)
+    * [Broadcasting with a custom card](./Examples%3A-Broadcasting-with-a-custom-card)
+    * [NodeRed](./Examples%3A-NodeRed)
+    * [UI](./Examples%3A-UI)
   * [FAQ](./FAQ)
 
 
