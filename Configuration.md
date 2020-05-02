@@ -153,6 +153,11 @@ alexa_media:
     url: amazon.com
     scan_interval: 30
 ```
+## Queue Delay (versions >= 2.6.0)
+This is accessible through the Integrations -> Options.
+
+Queue delay controls how long each command will wait to queue up other commands. This will help reduce `too many requests errors` but will delay running the command. The default is 1.5 seconds. 0 seconds will result in no queuing behavior.
+
 ### Uninstalling Integration
 
 If you wish to uninstall this integration, you can click Uninstall on the component in HACS. You must also remove the integration from your Integrations page, under Configuration > Integrations and from your configuration.yaml. If you do not complete this last step, you will get an error message every time you restart Home Assistant that says 'error setting up alexa_media'.
