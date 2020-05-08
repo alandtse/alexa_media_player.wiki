@@ -23,7 +23,7 @@ Welcome to the alexa media player wiki! Please help us update this if you see er
     - [`update_last_called` service (versions >= 1.1.0)](#update_last_called-service-versions--110)
   - [Sequence commands (versions >= 1.0.0)](#sequence-commands-versions--100)
   - [Automation routines (versions >= 1.0.0)](#automation-routines-versions--100)
-  - [Activate Skill (versions >= 2.7.0)](#activate-skill-versions--270)
+  - [Triggering Skill (versions >= 2.7.0)](#triggering-a-skill-versions--270)
   - [Automatic updates](#automatic-updates)
     - [HACS - Home Assistant Community Store (versions >= 1.3.0)](#hacs---home-assistant-community-store-versions--130)
   - [Guard Mode (versions >= 1.3.0)](#guard-mode-versions--130)
