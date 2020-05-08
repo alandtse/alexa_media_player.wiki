@@ -375,6 +375,25 @@ Example json:
 }
 ```
 
+## Triggering a skill (versions >= 2.7.0)
+```yaml
+- alias: Trigging a skill.
+  initial_state: 'on'
+  trigger:
+    platform: state
+    entity_id: input_boolean.start_my_car
+    to: 'on'
+
+  action:
+    - service: media_player.play_media
+      data: 
+        entity_id: meida_player.my_echo_dot
+        media_content_id: <Skill ID>
+        media_content_type: skill 
+```
+You can find skill ID's by inspecting the JSON when navigating to https://alexa.amazon.com and clicking on skills. 
+> Note: At the moment we do not collect a list of Skill IDs. However, for common skills please feel free to add their IDs to this wiki.
+
 ## Automatic updates
 ### HACS - Home Assistant Community Store (versions >= 1.3.0)
 We support [HACS](https://hacs.xyz/). 
