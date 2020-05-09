@@ -230,7 +230,7 @@ Crowds
 </details>
 
 ## Notification service (versions >= 1.2.0)
-Please see [Notification Component](https://github.com/keatontaylor/alexa_media_player/wiki/Notification-Component) for TTS, announcements, or mobile push.
+Please see [Notification Component](https://github.com/custom-components/alexa_media_player/wiki/Configuration%3A-Notification-Component) for TTS, announcements, or mobile push.
 
 **Please note we do not support the Media Player UI for TTS!**
 
