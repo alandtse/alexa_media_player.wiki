@@ -10,6 +10,7 @@ Welcome to the alexa media player wiki! Please help us update this if you see er
     - [I Heart Radio](#i-heart-radio)
     - [Tunein](#tunein)
     - [Play in Alexa groups](#play-in-alexa-groups)
+    - [Shuffle Play](#shuffle-play)
     - [Query errors](#query-errors)
   - [`Play sounds` (versions >= 2.4.0)](#play-sounds-versions--240)
     - [Examples](#examples)
@@ -129,6 +130,16 @@ It is currently not possible to play to an Alexa group using routines.  However,
   "media_content_id": "boyz ii men in everywhere group",
   "media_content_type": "AMAZON_MUSIC"
 }
+```
+
+### Shuffle Play
+You can [shuffle](https://github.com/custom-components/alexa_media_player/issues/667
+), if supported, by mentioning shuffle at the beginning of the `media_content_id`.
+
+```yaml
+entity_id: media_player.echo_show
+media_content_id: shuffle greenday
+media_content_type: AMAZON_MUSIC
 ```
 
 ### Query errors
