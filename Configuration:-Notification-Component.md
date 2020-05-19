@@ -14,7 +14,7 @@ notify:
 
 # Functionality
 The component supports three types of notifications as supported by the Alexa App:
-1. [TTS](#tts) - This is the older `media_player.alexa_tts` functionality. Alexa will speak using Alexa's `Simon says` skill and will not sync between devices. This does not work with an Alexa Whole House Audio group (WHA). This does allow messages to phone apps which the Announce function does not.
+1. [TTS](#tts) - This is the older `media_player.alexa_tts` functionality. Alexa will speak using Alexa's `Simon says` skill and will not sync between devices. This does not work with an Alexa Whole House Audio group (WHA). This does allow messages to phone apps which the Announce function does not. Canned_TTS can be sent as of 2.8.0 (e.g., `alexa.cannedtts.speak.curatedtts-category-goodmorning/alexa.cannedtts.speak.curatedtts-random`)
 2. [Announce](#announce) - This functionality will result in a beep prior to speaking. It can also allow display on Echo Shows/Spots (currently untested). WHA groups are supported. Unfortunately, it does not appear to sync across devices.
 3. [Mobile Push](#mobile-push) - This will send a Mobile Push to any Alexa Apps linked to the target Alexa device.
 
@@ -22,7 +22,7 @@ The component supports three types of notifications as supported by the Alexa Ap
 ## Use the `notify.alexa_media` service.
 
 The following args are supported in the Service Data:
-* "message:" - The message to send. **(Required)**
+* "message:" - The message to send. **(Required)** For TTS, this can be the `cannedTtsStringId` discovered through [Sequence Discovery](https://github.com/custom-components/alexa_media_player/wiki/Developers%3A-Sequence-Discovery). 
 * "title:" - The title to display. Only works for Announce and Mobile Push. (Optional)
 * "data:type:" - The type of notification. [tts, announce, push] **(Required)**
 * "data:method:" - For Announce only, controls whether the announcement should be (1) spoken or (2) spoken and shown. [speak, all] (Optional).  NOTE: The show option [appears to have been removed by Amazon](https://github.com/keatontaylor/alexa_media_player/issues/231).
@@ -31,13 +31,7 @@ The following args are supported in the Service Data:
 
 ## Use the `notify.alexa_media + alexa_id` service.
 
-The following args are supported in the Service Data:
-* "message:" - The message to send. **(Required)**
-* "title:" - The title to display. Only works for Announce and Mobile Push. (Optional)
-* "data:type:" - The type of notification. [tts, announce, push] **(Required)**
-* "data:method:" - For Announce only, controls whether the announcement should be (1) spoken or (2) spoken and shown. [speak, all] (Optional).  NOTE: The show option [appears to have been removed by Amazon](https://github.com/keatontaylor/alexa_media_player/issues/231).
-
-the `notify.alexa_media + alexa_id` service. automatically fills in the target.
+This is used the same as the `notify.alexa_media` service but automatically fills in the target.
 
 ## TTS
 ```json
