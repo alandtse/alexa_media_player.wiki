@@ -9,10 +9,10 @@ instant_message:
   sequence:
   - service: notify.alexa_media
     data_template:
-       target: '{{ states.input_select.message_target.state }}'
+       target: "{{ state('input_select.message_target') }}"
        data:
          type: announce
-       message: '{{ states.input_text.text1.state }}'
+       message: "{{ state('input_text.text1') }}"
 ````
 Create an Input_Text where you can enter the text which has to be broadcasted:
 ````
@@ -36,10 +36,10 @@ The lovelace code for the input row card:
 ````
 entities:
   - entity: input_text.text1
-    name: Alexa Rundruf
+    name: Alexa Broadcast
     type: 'custom:text-input-row'
   - entity: input_select.message_target
-    name: Ziel
+    name: Select Alexa Device
   - action_name: Execute...
     icon: 'mdi:voice'
     name: ' '
@@ -48,4 +48,4 @@ entities:
 type: entities
 ````
 
-In this eample I created a speaker group in Alexa called “Haus” and added all the speakers to it, which should be used when broadcasting. U can create different groups which all appears as device in HA
+In this example I created a speaker group in Alexa called “Haus” and added all the speakers to it, which should be used when broadcasting. U can create different groups which all appears as device in HA
