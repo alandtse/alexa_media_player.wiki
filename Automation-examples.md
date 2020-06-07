@@ -1,1 +1,1 @@
-lavadora terminada
+This page has moved [here](https://github.com/custom-components/alexa_media_player/wiki/Examples%3A-Automation#live-sensor-reports).
