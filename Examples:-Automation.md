@@ -119,7 +119,7 @@ In your sensors.yaml
 
 ---
 ## Live Sensor Reports
-Using the [Last Alexa Sensor](https://github.com/custom-components/alexa_media_player/wiki/Automation-examples#last-alexa-sensor) and Alexa routines to have Alexa provide information about your HA sensors.
+Using the [Last Alexa Sensor](#last-alexa-sensor) and Alexa routines to have Alexa provide information about your HA sensors.
 
 Put this in your configuration.yaml. If you have a lights.yaml, put this there.
 ```yaml
@@ -218,7 +218,7 @@ remco_awake:
 
 ---
 ## Activating Alexa Sequence Commands
-Look for available sequences in [Sequence commands](https://github.com/keatontaylor/custom_components/wiki#sequence-commands-versions--100)
+Look for available sequences in [Sequence commands](https://github.com/custom-components/alexa_media_player/wiki#sequence-commands-versions--100)
 This is case sensitive, so copy it exactly as it is in the list.
 
 automation.yaml
@@ -240,7 +240,7 @@ automation.yaml
 
 ---
 ## Room Aware Alexa Routines
-If you have an echo in every room you can use the [Last Alexa Sensor](https://github.com/custom-components/alexa_media_player/wiki/Automation-examples#last-alexa-sensor) to turn lights or switches on or off in the room you are currently in.
+If you have an echo in every room you can use the [Last Alexa Sensor](#last-alexa-sensor) to turn lights or switches on or off in the room you are currently in.
 
 ### Alexa Routines
 Here are four variations of `turn on the lights` routines you may like to setup.
