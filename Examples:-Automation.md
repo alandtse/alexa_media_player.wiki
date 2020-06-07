@@ -1,12 +1,12 @@
 ## Guides
-* [Text to Speech (TTS)](https://github.com/custom-components/alexa_media_player/wiki/Automation-examples#text-to-speech-tts)
-* [Last Alexa Sensor](https://github.com/custom-components/alexa_media_player/wiki/Automation-examples#last-alexa-sensor)
-* [Live Sensor Reports](https://github.com/custom-components/alexa_media_player/wiki/Automation-examples#live-sensor-reports)
-* [Activating Alexa Routines](https://github.com/custom-components/alexa_media_player/wiki/Automation-examples#activating-alexa-routines)
-* [Activating Alexa Sequence Commands](https://github.com/custom-components/alexa_media_player/wiki/Automation-examples#activating-alexa-sequence-commands)
-* [Room Aware Alexa Routines](https://github.com/custom-components/alexa_media_player/wiki/Automation-examples#room-aware-alexa-routines)
-* [Connecting Bluetooth Speakers](https://github.com/custom-components/alexa_media_player/wiki/Automation-examples#selecting-bluetooth-speakers-for-alexa-output)
-* [Time Remaining Announcements for Timers](https://github.com/custom-components/alexa_media_player/wiki/Automation-examples#time-remaining-announcements-for-timers)
+* [Text to Speech (TTS)](#text-to-speech-tts)
+* [Last Alexa Sensor](#last-alexa-sensor)
+* [Live Sensor Reports](#live-sensor-reports)
+* [Activating Alexa Routines](#activating-alexa-routines)
+* [Activating Alexa Sequence Commands](#activating-alexa-sequence-commands)
+* [Room Aware Alexa Routines](#room-aware-alexa-routines)
+* [Connecting Bluetooth Speakers](#selecting-bluetooth-speakers-for-alexa-output)
+* [Time Remaining Announcements for Timers](#time-remaining-announcements-for-timers)
 ---
 ## Text to Speech (TTS)
 Send TTS message after a sensor change:
