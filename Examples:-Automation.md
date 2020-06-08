@@ -150,23 +150,23 @@ This is the automation
       data:
         type: tts
       message: >-
-        {% if (states.light.alexa_virtual.attributes.brightness | int / 255 * 100 ) | round  == 1  %}
+        {% if (states.light.alexa_virtual.attributes.brightness | int / 255 * 100 ) | int  == 1  %}
           Words.  What you want to say {{ states('sensor.name_of_sensor') }} follow on informtion.  For example Degreess
-        {% elif (states.light.alexa_virtual.attributes.brightness | int / 255 * 100 ) | round  == 2 %}
+        {% elif (states.light.alexa_virtual.attributes.brightness | int / 255 * 100 ) | int  == 2 %}
           Words.  What you want to say {{ states('sensor.name_of_sensor') }} follow on informtion. For example  miles
-        {% elif (states.light.alexa_virtual.attributes.brightness | int / 255 * 100 ) | round  == 3 %}
+        {% elif (states.light.alexa_virtual.attributes.brightness | int / 255 * 100 ) | int  == 3 %}
           Words.  What you want to say {{ states('sensor.name_of_sensor') }} follow on informtion For example minutes
-        {% elif (states.light.alexa_virtual.attributes.brightness | int / 255 * 100 ) | round  == 4 %}
+        {% elif (states.light.alexa_virtual.attributes.brightness | int / 255 * 100 ) | int  == 4 %}
           Words.  What you want to say {{ states('sensor.name_of_sensor') }} follow on informtion
-        {% elif (states.light.alexa_virtual.attributes.brightness | int / 255 * 100 ) | round  == 5 %}
+        {% elif (states.light.alexa_virtual.attributes.brightness | int / 255 * 100 ) | int  == 5 %}
           Words.  What you want to say {{ states('sensor.name_of_sensor') }} follow on informtion
-        {% elif (states.light.alexa_virtual.attributes.brightness | int / 255 * 100 ) | round  == 6 %}
+        {% elif (states.light.alexa_virtual.attributes.brightness | int / 255 * 100 ) | int  == 6 %}
           Words.  What you want to say {{ states('sensor.name_of_sensor') }} follow on informtion
-        {% elif (states.light.alexa_virtual.attributes.brightness | int / 255 * 100 ) | round  == 7 %}
+        {% elif (states.light.alexa_virtual.attributes.brightness | int / 255 * 100 ) | int  == 7 %}
           Words.  What you want to say {{ states('sensor.name_of_sensor') }} follow on informtion
-        {% elif (states.light.alexa_virtual.attributes.brightness | int / 255 * 100 ) | round  == 9 %}
+        {% elif (states.light.alexa_virtual.attributes.brightness | int / 255 * 100 ) | int  == 9 %}
           Words.  What you want to say {{ states('sensor.name_of_sensor') }} follow on informtion
-        {% elif (states.light.alexa_virtual.attributes.brightness | int / 255 * 100 ) | round  == 10 %}
+        {% elif (states.light.alexa_virtual.attributes.brightness | int / 255 * 100 ) | int  == 10 %}
           Words.  What you want to say {{ states('sensor.name_of_sensor') }} follow on informtion
         {% else %}
          {{ states('light.alexa_virtual.attributes.brightness') }}
