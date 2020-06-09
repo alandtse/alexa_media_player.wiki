@@ -51,6 +51,9 @@ alexa_media:
       password: !secret amazon_password
       url: amazon.com
 ```
+Us kiwi (New Zealander) and our aussie mates 
+url: amazon.com.au  restart and it works
+
 
 Multiple accounts can be added:
 ```yaml
