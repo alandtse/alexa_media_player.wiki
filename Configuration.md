@@ -52,8 +52,10 @@ alexa_media:
       url: amazon.com
 ```
 Us kiwi (New Zealander) and our aussie mates 
-url: amazon.com.au  restart and it works
-
+```yaml
+url: amazon.com.au  
+```
+restart and it works
 
 Multiple accounts can be added:
 ```yaml
