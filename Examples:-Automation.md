@@ -116,6 +116,28 @@ In your sensors.yaml
         value_template: >
           {{ states.media_player | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
 ```
+announce that the jug is boiled base on last_alexa
+
+```yaml
+  - alias: "Alexa: Jug is Hot"
+    initial_state: 'on'
+    trigger:
+    - platform: state
+      entity_id: switch.kettle_power
+      to: "off"
+    action:
+      - service: notify.alexa_media
+        data_template:
+          target: 
+            - '{{ states.sensor.last_alexa.state }}'
+          message: "Jug Boiled its Your turn to make it."
+          data:
+            type: announce
+            method: all 
+```
+
+
+
 
 ---
 ## Live Sensor Reports
