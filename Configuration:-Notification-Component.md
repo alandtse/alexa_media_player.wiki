@@ -6,6 +6,7 @@ The notify component deprecates `media_player.alexa_tts` and conforms to Home As
 **No configuration is required!** 
 
 However, you may choose to change the name by modifying the name variable.
+
 ```yaml
 notify:
   - platform: alexa_media
@@ -34,21 +35,28 @@ The following args are supported in the Service Data:
 This is used the same as the `notify.alexa_media` service but automatically fills in the target.
 
 ## TTS
-```json
-{
-"message":"test",
-"data":{"type":"tts"},
-"target":["group.alexa", "Guest Room", "media_player.kitchen", "serialNumber"]
-}
+```yaml
+message: test
+data: 
+  type: tts
+  target: 
+    - group.alexa
+    - "Guest Room"
+    - media_player.kitchen
+    - serialNumber
 ```
 ## Announce
-```json
-{
-"message":"test",
-"title":"My title for Echo show",
-"data":{"type":"announce", "method":"all"},
-"target":["Guest Room", "media_player.kitchen", "serialNumber"]
-}
+
+```yaml
+title: "My title for Echo show"
+message: test
+data: 
+  method: all
+  type: announce
+target: 
+  - "Guest Room"
+  - media_player.kitchen
+  - serialNumber
 ```
 
 When using Announce [SSML markup](https://developer.amazon.com/docs/custom-skills/speech-synthesis-markup-language-ssml-reference.html) is also supported (with the exception of the **audio** tag), for example:
@@ -65,16 +73,17 @@ Notes:
 2. "Announce" method **requires** having "Communications" enabled under Alexa app device configuration. "Drop In" is not needed, but "Communications" must be active. If "Communications" is not enabled, Home Assistant logs won't give any error while calling notify.alexa_media service, but Alexa remains quiet.
 
 ## Mobile Push
-```json
-{
-"message":"test",
-"title":"My title",
-"data":{"type":"push"},
-"target":["Guest Room", "media_player.kitchen", "serialNumber"]
-}
+
+```yaml
+title: "My title"
+message: test
+data: 
+  type: push
+target: 
+  - "Guest Room"
+  - media_player.kitchen
+  - serialNumber
 ```
-
-
 
 This is an example of how to use this service in an automation using the "announce" type (script usage would be similar):
 
