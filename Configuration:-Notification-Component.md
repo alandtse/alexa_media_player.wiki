@@ -71,6 +71,7 @@ When using Announce [SSML markup](https://developer.amazon.com/docs/custom-skill
 Notes:
 1. When using SSML it is best to have **method** as "speak", rather than "show" or "all", as otherwise the SSML markup will be displayed on devices with a screen;
 2. "Announce" method **requires** having "Communications" enabled under Alexa app device configuration. "Drop In" is not needed, but "Communications" must be active. If "Communications" is not enabled, Home Assistant logs won't give any error while calling notify.alexa_media service, but Alexa remains quiet.
+3. If "Do Not Disturb" mode is enabled, Home Assistant logs won't give any error while calling notify.alexa_media service, but Alexa remains quiet.
 
 ## Mobile Push
 
