@@ -1,6 +1,7 @@
 - [Home](./Home)
 - [Changelog](./Changelog)
 - [Configuration](./Configuration)
+  - [Events](./Configuration%3A-Events)
   - [Notification Component](./Configuration%3A-Notification-Component)
 - Developers
   - [Known Endpoints](./Developers%3A-Known-Endpoints)
