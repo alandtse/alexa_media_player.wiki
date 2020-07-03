@@ -39,11 +39,11 @@ This is used the same as the `notify.alexa_media` service but automatically fill
 message: test
 data: 
   type: tts
-  target: 
-    - group.alexa
-    - "Guest Room"
-    - media_player.kitchen
-    - serialNumber
+target: 
+  - group.alexa
+  - "Guest Room"
+  - media_player.kitchen
+  - serialNumber
 ```
 ## Announce
 
