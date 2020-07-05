@@ -9,10 +9,10 @@ instant_message:
   sequence:
   - service: notify.alexa_media
     data_template:
-       target: "{{ state('input_select.message_target') }}"
+       target: "{{ states('input_select.message_target') }}"
        data:
          type: announce
-       message: "{{ state('input_text.text1') }}"
+       message: "{{ states('input_text.text1') }}"
 ````
 Create an Input_Text where you can enter the text which has to be broadcasted:
 ````
