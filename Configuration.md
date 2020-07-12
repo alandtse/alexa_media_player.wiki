@@ -127,7 +127,7 @@ alexa_media:
 ```
 
 ##### Inclusions
-Alternatively, you can only include specific devices using the `include_devices` key. **NOTE:** `include_devices` only loads devices that have been listed and functions like a black list. If you don't include the Alexa guard or the switches, then you will not see them. 
+Alternatively, you can only include specific devices using the `include_devices` key. **NOTE:** `include_devices` only loads devices that have been listed and functions like a deny list. If you don't include the Alexa guard or the switches, then you will not see them. 
 
 ##### Inclusions and Exclusions at the same time
 If you have both `include_devices` and `exclude_devices`, the exclude will only remove devices already included. So in the example below, only "Master Bedroom" will be added.
