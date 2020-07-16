@@ -18,6 +18,7 @@ The component supports three types of notifications as supported by the Alexa Ap
 1. [TTS](#tts) - This is the older `media_player.alexa_tts` functionality. Alexa will speak using Alexa's `Simon says` skill and will not sync between devices. This does not work with an Alexa Whole House Audio group (WHA). This does allow messages to phone apps which the Announce function does not. Canned_TTS can be sent as of 2.8.0 (e.g., `alexa.cannedtts.speak.curatedtts-category-goodmorning/alexa.cannedtts.speak.curatedtts-random`)
 2. [Announce](#announce) - This functionality will result in a beep prior to speaking. It can also allow display on Echo Shows/Spots (currently untested). WHA groups are supported. Unfortunately, it does not appear to sync across devices.
 3. [Mobile Push](#mobile-push) - This will send a Mobile Push to any Alexa Apps linked to the target Alexa device.
+4. [Dropin Notification](#dropin-notification) - This will send a Mobile Push to any Alexa Apps linked to the target Alexa device where clicking will take you to the drop in menu.
 
 # How to Use
 ## Use the `notify.alexa_media` service.
@@ -75,6 +76,7 @@ Notes:
 
 ## Mobile Push
 
+This sends a mobile push to any Alexa apps associated with the target device.
 ```yaml
 title: "My title"
 message: test
@@ -82,10 +84,22 @@ data:
   type: push
 target: 
   - "Guest Room"
-  - media_player.kitchen
-  - serialNumber
 ```
 
+## Dropin Notification 
+Minimum Version: **2.10.0**
+
+This sends a mobile push notification that will open the Drop In menu when clicked. This is the same as the Drop In Notification option in the routines builder. **NOTE: Title is hardcoded as `Routines`.**
+
+```yaml
+message: test
+data: 
+  type: dropin_notification
+target: 
+  - "Guest Room"
+```
+
+# Automation Example
 This is an example of how to use this service in an automation using the "announce" type (script usage would be similar):
 
 ```
