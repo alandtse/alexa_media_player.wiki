@@ -1,6 +1,7 @@
 Welcome to the alexa media player wiki! Please help us update this if you see errors or things to add.
-- [What This Is:](#what-this-is)
-- [What It Does:](#what-it-does)
+
+- [What This Is:](#what-this-is-)
+- [What It Does:](#what-it-does-)
 - [Notable Additional Features](#notable-additional-features)
   - [Play Music](#play-music)
     - [Spotify](#spotify)
@@ -12,59 +13,68 @@ Welcome to the alexa media player wiki! Please help us update this if you see er
     - [Play in Alexa groups](#play-in-alexa-groups)
     - [Shuffle Play](#shuffle-play)
     - [Query errors](#query-errors)
-  - [`Play sounds` (versions >= 2.4.0)](#play-sounds-versions--240)
+  - [`Play sounds` (versions >= 2.4.0)](#-play-sounds---versions----240-)
     - [Examples](#examples)
-    - [Known available sounds:](#known-available-sounds)
-  - [Notification service (versions >= 1.2.0)](#notification-service-versions--120)
+    - [Known available sounds:](#known-available-sounds-)
+  - [`Set Echo Show background` (versions >= 2.10.0)](#-set-echo-show-background---versions----2100-)
+    - [Examples](#examples-1)
+  - [Notification service (versions >= 1.2.0)](#notification-service--versions----120-)
   - [Online status of devices](#online-status-of-devices)
-  - [Last called device (versions >= 0.10.0)](#last-called-device-versions--0100)
-    - [Creating sensor.last_alexa](#creating-sensorlast_alexa)
+  - [Last called device (versions >= 0.10.0)](#last-called-device--versions----0100-)
+    - [Creating sensor.last_alexa](#creating-sensorlast-alexa)
     - [Setting the volume for the last called device at a certain level](#setting-the-volume-for-the-last-called-device-at-a-certain-level)
-    - [Send a tts to the last called alexa device:](#send-a-tts-to-the-last-called-alexa-device)
-    - [`update_last_called` service (versions >= 1.1.0)](#update_last_called-service-versions--110)
-  - [Sequence commands (versions >= 1.0.0)](#sequence-commands-versions--100)
-  - [Automation routines (versions >= 1.0.0)](#automation-routines-versions--100)
-  - [Triggering Skill (versions >= 2.7.0)](#triggering-a-skill-versions--270)
+    - [Send a tts to the last called alexa device:](#send-a-tts-to-the-last-called-alexa-device-)
+    - [`update_last_called` service (versions >= 1.1.0)](#-update-last-called--service--versions----110-)
+  - [Sequence commands (versions >= 1.0.0)](#sequence-commands--versions----100-)
+  - [Automation routines (versions >= 1.0.0)](#automation-routines--versions----100-)
+  - [Triggering a skill (versions >= 2.7.0)](#triggering-a-skill--versions----270-)
   - [Automatic updates](#automatic-updates)
-    - [HACS - Home Assistant Community Store (versions >= 1.3.0)](#hacs---home-assistant-community-store-versions--130)
-  - [Guard Mode (versions >= 1.3.0)](#guard-mode-versions--130)
-  - [Switches (versions >= 1.4.0)](#switches-versions--140)
-  - [Notifications (Alarms/Timers/Reminders) (versions >= 2.3.0)](#notifications-alarmstimersreminders-versions--230)
-  - [`clear_history` service (versions >= 2.3.0)](#clear_history-service-versions--230)
+    - [HACS - Home Assistant Community Store (versions >= 1.3.0)](#hacs---home-assistant-community-store--versions----130-)
+  - [Guard Mode (versions >= 1.3.0)](#guard-mode--versions----130-)
+  - [Switches (versions >= 1.4.0)](#switches--versions----140-)
+  - [Notifications (Alarms/Timers/Reminders) (versions >= 2.3.0)](#notifications--alarms-timers-reminders---versions----230-)
+  - [`clear_history` service (versions >= 2.3.0)](#-clear-history--service--versions----230-)
     - [Delete from certain accounts](#delete-from-certain-accounts)
     - [Delete less entries than 50](#delete-less-entries-than-50)
     - [Automation example](#automation-example)
   - [Uninstalling Integration](#uninstalling-integration)
   - [In development](#in-development)
 
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
 # What This Is:
-This is a custom component to allow control of Amazon Alexa devices in Homeassistant using the unofficial Alexa API. 
+
+This is a custom component to allow control of Amazon Alexa devices in Homeassistant using the unofficial Alexa API.
 
 **Please note this mimics the Alexa app but Amazon may cut off access at anytime.**
 
 # What It Does:
+
 Allows for control of Amazon Echo products as home assistant media devices with the following features:
 
-* Play/Pause/Stop
-* Next/Previous (Track)
-* Volume
-* Retrieval for displaying in home assistant of:
-  * Song Title
-  * Artists Name
-  * Album Name
-  * Album Image
-* Shuffle
-* Repeat
+- Play/Pause/Stop
+- Next/Previous (Track)
+- Volume
+- Retrieval for displaying in home assistant of:
+  - Song Title
+  - Artists Name
+  - Album Name
+  - Album Image
+- Shuffle
+- Repeat
 
 # Notable Additional Features
+
 ## Play Music
-We can basically do anything a Alexa [Routine](https://www.amazon.com/gp/help/customer/display.html?nodeId=G202200080) can do.  You'll have to [discover specifics](../wiki/Sequence-Discovery), but here are some examples (and please help add them below!).
+
+We can basically do anything a Alexa [Routine](https://www.amazon.com/gp/help/customer/display.html?nodeId=G202200080) can do. You'll have to [discover specifics](../wiki/Sequence-Discovery), but here are some examples (and please help add them below!).
 To play music using the `media_player.play_media` service, you have to define the media_content_type appropriately. Search the [forum](https://community.home-assistant.io/t/echo-devices-alexa-as-media-player-testers-needed/58639/2055) for other examples.
 
 <details>
 <summary>Service examples</summary>
 
 ### Spotify
+
 ```json
 {
   "entity_id": "media_player.guest_room",
@@ -74,6 +84,7 @@ To play music using the `media_player.play_media` service, you have to define th
 ```
 
 ### Amazon
+
 ```json
 {
   "entity_id": "media_player.guest_room",
@@ -81,7 +92,9 @@ To play music using the `media_player.play_media` service, you have to define th
   "media_content_type": "AMAZON_MUSIC"
 }
 ```
+
 Playlist named "Duets"
+
 ```json
 {
   "entity_id": "media_player.guest_room",
@@ -91,6 +104,7 @@ Playlist named "Duets"
 ```
 
 ### Apple Music
+
 ```
 {
   "entity_id": "media_player.guest_room",
@@ -98,7 +112,9 @@ Playlist named "Duets"
   "media_content_type": "APPLE_MUSIC"
 }
 ```
+
 ### Deezer
+
 ```
 {
   "entity_id": "media_player.guest_room",
@@ -106,13 +122,17 @@ Playlist named "Duets"
   "media_content_type": "DEEZER"
 }
 ```
+
 ### I Heart Radio
+
 ```yaml
 entity_id: media_player.great_room
 media_content_id: kiss
 media_content_type: I_HEART_RADIO
 ```
+
 ### Tunein
+
 ```json
 {
   "entity_id": "media_player.guest_room",
@@ -120,10 +140,13 @@ media_content_type: I_HEART_RADIO
   "media_content_type": "TUNEIN"
 }
 ```
+
 </details>
 
 ### Play in Alexa groups
-It is currently not possible to play to an Alexa group using routines.  However, there is currently a hack that may or may not work where you can play to an Alexa group using any Alexa entity on that account.  For example, to play to the "everywhere group".  **NOTE: We are sending to `media_player.guest_room` instead of  `media_player.everywhere`**
+
+It is currently not possible to play to an Alexa group using routines. However, there is currently a hack that may or may not work where you can play to an Alexa group using any Alexa entity on that account. For example, to play to the "everywhere group". **NOTE: We are sending to `media_player.guest_room` instead of `media_player.everywhere`**
+
 ```json
 {
   "entity_id": "media_player.guest_room",
@@ -133,8 +156,8 @@ It is currently not possible to play to an Alexa group using routines.  However,
 ```
 
 ### Shuffle Play
-You can [shuffle](https://github.com/custom-components/alexa_media_player/issues/667
-), if supported, by mentioning shuffle at the beginning of the `media_content_id`.
+
+You can [shuffle](https://github.com/custom-components/alexa_media_player/issues/667), if supported, by mentioning shuffle at the beginning of the `media_content_id`.
 
 ```yaml
 entity_id: media_player.echo_show
@@ -143,11 +166,13 @@ media_content_type: AMAZON_MUSIC
 ```
 
 ### Query errors
+
 If you get errors, please check Alexa history to see if there's special parsing happening. There have been multiple reports of inconsistent behavior.
 
 **Acronym issues**
 
 [ESPN](https://community.home-assistant.io/t/echo-devices-alexa-as-media-player-testers-needed/58639/2086)
+
 ```json
 {
   "entity_id": "media_player.guest_room",
@@ -157,28 +182,32 @@ If you get errors, please check Alexa history to see if there's special parsing 
 ```
 
 [NPR](https://community.home-assistant.io/t/echo-devices-alexa-as-media-player-testers-needed/58639/2092)
+
 > 1. “BBC one” This works.
 > 2. "NPR” This has always worked but no longer…Alexa says it “can not play by artist on Tune-in”
 > 3. "N P R” sorta works but picks the incorrect media channel.
 > 4. “n. p. r.” now works properly. I found out by verbally asking Alexa to play N P R and checking history.
 
+Please also note that **different** services may parse text differently.
 
-Please also note that **different** services may parse text differently. 
-* [Umlaut problems](https://github.com/keatontaylor/custom_components/issues/74#issuecomment-462731989)
+- [Umlaut problems](https://github.com/keatontaylor/custom_components/issues/74#issuecomment-462731989)
 
 ## `Play sounds` (versions >= 2.4.0)
 
-Sounds are also available using the `media_player.play_media` service. 
+Sounds are also available using the `media_player.play_media` service.
 
 ### Examples
+
 ```json
 {
   "entity_id": "media_player.guest_room",
   "media_content_id": "amzn_sfx_doorbell_chime_01",
-  "media_content_type": "sound"      
+  "media_content_type": "sound"
 }
 ```
+
 Script sample:
+
 ```yaml
 door_bell_alexa:
   sequence:
@@ -192,70 +221,89 @@ door_bell_alexa:
 Additional potential sounds can be found [here.](https://developer.amazon.com/en-US/docs/alexa/custom-skills/ask-soundlibrary.html)
 
 ### Known available sounds:
+
 <details>
 <summary>Click to expand</summary>
 
 Bells and Buzzer
 
-* bells: “bell_02”
-* buzzer: “buzzers_pistols_01”
-* church_bell: “amzn_sfx_church_bell_1x_02”
-* doorbell1: “amzn_sfx_doorbell_01”
-* doorbell2: “amzn_sfx_doorbell_chime_01”
-* doorbell3: “amzn_sfx_doorbell_chime_02”
+- bells: “bell_02”
+- buzzer: “buzzers_pistols_01”
+- church_bell: “amzn_sfx_church_bell_1x_02”
+- doorbell1: “amzn_sfx_doorbell_01”
+- doorbell2: “amzn_sfx_doorbell_chime_01”
+- doorbell3: “amzn_sfx_doorbell_chime_02”
 
 Holidays
 
-* xmas_bells: “christmas_05”
-* halloween_door: “horror_10”
+- xmas_bells: “christmas_05”
+- halloween_door: “horror_10”
 
 Misc
-* air_horn: “air_horn_03”
-* boing1: “boing_01”
-* boing2: “boing_03”
-* camera: “camera_01”
-* squeaky_door: “squeaky_12”
-* ticking_clock: “clock_01”
-* trumpet: “amzn_sfx_trumpet_bugle_04”
+
+- air_horn: “air_horn_03”
+- boing1: “boing_01”
+- boing2: “boing_03”
+- camera: “camera_01”
+- squeaky_door: “squeaky_12”
+- ticking_clock: “clock_01”
+- trumpet: “amzn_sfx_trumpet_bugle_04”
 
 Animals
-* cat_meow: “amzn_sfx_cat_meow_1x_01”
-* dog_bark: “amzn_sfx_dog_med_bark_1x_02”
-* lion_roar: “amzn_sfx_lion_roar_02”
-* rooster: “amzn_sfx_rooster_crow_01”
-* wolf_howl: “amzn_sfx_wolf_howl_02”
+
+- cat_meow: “amzn_sfx_cat_meow_1x_01”
+- dog_bark: “amzn_sfx_dog_med_bark_1x_02”
+- lion_roar: “amzn_sfx_lion_roar_02”
+- rooster: “amzn_sfx_rooster_crow_01”
+- wolf_howl: “amzn_sfx_wolf_howl_02”
 
 Scifi
-* aircraft: “futuristic_10”
-* engines: “amzn_sfx_scifi_engines_on_02”
-* red_alert: “amzn_sfx_scifi_alarm_04”
-* shields: “amzn_sfx_scifi_sheilds_up_01”
-* sirens: “amzn_sfx_scifi_alarm_01”
-* zap: “zap_01”
+
+- aircraft: “futuristic_10”
+- engines: “amzn_sfx_scifi_engines_on_02”
+- red_alert: “amzn_sfx_scifi_alarm_04”
+- shields: “amzn_sfx_scifi_sheilds_up_01”
+- sirens: “amzn_sfx_scifi_alarm_01”
+- zap: “zap_01”
 
 Crowds
-* applause: “amzn_sfx_crowd_applause_01”
-* cheer: “amzn_sfx_large_crowd_cheer_01”
 
+- applause: “amzn_sfx_crowd_applause_01”
+- cheer: “amzn_sfx_large_crowd_cheer_01”
 
 </details>
 
+## `Set Echo Show background` (versions >= 2.10.0)
+
+You can set the background of an Echo Show using the `media_player.play_media` service with `media_content_type` set to `image`. The url must be a valid https image to be accepted. To undo, follow these [instructions](https://www.amazon.com/gp/help/customer/display.html?nodeId=GEGMQEVETYTEQK3S).
+
+### Examples
+
+```yaml
+entity_id: media_player.echo_show
+media_content_id: "http://home-assistant.io/images/cast/splash.png"
+media_content_type: image
+```
+
 ## Notification service (versions >= 1.2.0)
+
 Please see [Notification Component](https://github.com/custom-components/alexa_media_player/wiki/Configuration%3A-Notification-Component) for TTS, announcements, or mobile push.
 
 **Please note we do not support the Media Player UI for TTS!**
 
 ## Online status of devices
+
 Additional attribute to tell you if the Alexa device is online (extremely useful if you want to send a TTS after one has come back online (such as one in a vehicle)
 
 ## Last called device (versions >= 0.10.0)
-Each device will report whether it is the `last_called` for a specific Alexa account. This allows us to identify the device that was called according to the Alexa Activities API.
 
+Each device will report whether it is the `last_called` for a specific Alexa account. This allows us to identify the device that was called according to the Alexa Activities API.
 
 <details>
 <summary>Here is an example to create a sensor based off the `last_called` attribute.</summary>
 
 ### Creating sensor.last_alexa
+
 ```yaml
 - platform: template
   sensors:
@@ -268,6 +316,7 @@ Each device will report whether it is the `last_called` for a specific Alexa acc
 ```
 
 ### Setting the volume for the last called device at a certain level
+
 This can be useful, if you want to set up different volume levels for different echos. For example the echo dot second gen is much quieter at volume 0.3 than a echo dot third gen. So you probably want to set a higher volume for the second gen echo dot.
 
 In script.yaml
@@ -276,31 +325,33 @@ In script.yaml
 alexa_set_volume:
   sequence:
     - service: media_player.volume_set
-      data_template: 
-        entity_id: '{{ states.sensor.last_alexa.state }}' 
+      data_template:
+        entity_id: "{{ states.sensor.last_alexa.state }}"
         volume_level: >
           {% if is_state("sensor.last_alexa", "media_player.echo_dot_second_gen") %}
             0.5
           {% else %}
             0.3
-          {% endif %} 
+          {% endif %}
 ```
 
 ### Send a tts to the last called alexa device:
+
 Call this script in your automation. Turn on an input boolean or a dummy bulb with an alexa routine and use this as trigger for your automation.
 
 Note: I am not sure if the delays are necessary.
 
 In script.yaml:
+
 ```yaml
 alexa_tts:
   sequence:
     - service: script.turn_on
       entity_id: script.alexa_set_volume
-    - delay: '00:00:01'      
+    - delay: "00:00:01"
     - service: media_player.alexa_tts
       data_template:
-        target: '{{ states.sensor.last_alexa.state }}' 
+        target: "{{ states.sensor.last_alexa.state }}"
         message: "YOUR MESSAGE"
         data:
           type: "tts"
@@ -310,45 +361,49 @@ Here is an example how the automation could look like:
 
 ```yaml
 - alias: Alexa Routine TTS
-  initial_state: 'on'
+  initial_state: "on"
   trigger:
     platform: state
     entity_id: light.alexa_dummy_bulb
-    to: 'on'
+    to: "on"
   condition:
     - condition: template
-      value_template: '{{ states.light.alexa_dummy_bulb.attributes.brightness == (1 * 255)//100 }}' # Replace 1 by the percentage you set in the alexa app
+      value_template: "{{ states.light.alexa_dummy_bulb.attributes.brightness == (1 * 255)//100 }}" # Replace 1 by the percentage you set in the alexa app
   action:
     - delay:
-        seconds: 0.5  
-    - service: alexa_media.update_last_called 
+        seconds: 0.5
+    - service: alexa_media.update_last_called
     - delay:
-        seconds: 0.5  
+        seconds: 0.5
     - service: homeassistant.turn_on
-      data_template: 
+      data_template:
         entity_id: >
           {% if is_state("binary_sensor.some_state", "on") %}
             script.some_state_on_tts
           {% else %}
             script.some_state_off_tts
-          {% endif %}  
+          {% endif %}
 ```
+
 </details>
 
 ### `update_last_called` service (versions >= 1.1.0)
-You can now force a last_called update with the `alexa_media.update_last_called` service .  This is intended to be used in scripts/automations to get the latest data.
+
+You can now force a last_called update with the `alexa_media.update_last_called` service . This is intended to be used in scripts/automations to get the latest data.
 With no service data, it will refresh all accounts. If you want to selectively refresh an email account:
+
 ```json
 {
-  "email" : ["email1", "email2"]
+  "email": ["email1", "email2"]
 }
 ```
 
-
 ## Sequence commands (versions >= 1.0.0)
-Alexa accepts certain pre-defined sequences and this is what provides TTS and play_media. This is now exposed through the `media_player.play_media` service when the `media_content_type` is set to `sequence` 
+
+Alexa accepts certain pre-defined sequences and this is what provides TTS and play_media. This is now exposed through the `media_player.play_media` service when the `media_content_type` is set to `sequence`
 
 Example json:
+
 ```json
 {
   "entity_id": "media_player.alexa",
@@ -356,29 +411,33 @@ Example json:
   "media_content_type": "sequence"
 }
 ```
+
 Supported sequences (may be region specific):
-* Alexa.Weather.Play
-* Alexa.Traffic.Play
-* Alexa.FlashBriefing.Play
-* Alexa.GoodMorning.Play
-* Alexa.GoodNight.Play
-* Alexa.SingASong.Play
-* Alexa.TellStory.Play
-* Alexa.FunFact.Play
-* Alexa.Joke.Play
-* Alexa.Music.PlaySearchPhrase
-* Alexa.Calendar.PlayTomorrow
-* Alexa.Calendar.PlayToday
-* Alexa.Calendar.PlayNext
-* Alexa.CleanUp.Play
-* Alexa.ImHome.Play
+
+- Alexa.Weather.Play
+- Alexa.Traffic.Play
+- Alexa.FlashBriefing.Play
+- Alexa.GoodMorning.Play
+- Alexa.GoodNight.Play
+- Alexa.SingASong.Play
+- Alexa.TellStory.Play
+- Alexa.FunFact.Play
+- Alexa.Joke.Play
+- Alexa.Music.PlaySearchPhrase
+- Alexa.Calendar.PlayTomorrow
+- Alexa.Calendar.PlayToday
+- Alexa.Calendar.PlayNext
+- Alexa.CleanUp.Play
+- Alexa.ImHome.Play
 
 Follow these [instructions](../wiki/Sequence-Discovery) to discover more sequences and please update this list!
 
 ## Automation routines (versions >= 1.0.0)
-Running Alexa automation routines is now supported.  Routines are tasks you can trigger through the Alexa App. 
- Please create them using the Alexa [app](https://www.amazon.com/gp/help/customer/display.html?nodeId=G202200080) and ensure they are **enabled**.  This is now exposed through the media_player.play_media service when the `media_content_type` is set to `routine` 
+
+Running Alexa automation routines is now supported. Routines are tasks you can trigger through the Alexa App.
+Please create them using the Alexa [app](https://www.amazon.com/gp/help/customer/display.html?nodeId=G202200080) and ensure they are **enabled**. This is now exposed through the media_player.play_media service when the `media_content_type` is set to `routine`
 Example json:
+
 ```json
 {
   "entity_id": "media_player.alexa",
@@ -388,40 +447,48 @@ Example json:
 ```
 
 ## Triggering a skill (versions >= 2.7.0)
+
 ```yaml
 - alias: Trigging a skill.
-  initial_state: 'on'
+  initial_state: "on"
   trigger:
     platform: state
     entity_id: input_boolean.start_my_car
-    to: 'on'
+    to: "on"
 
   action:
     - service: media_player.play_media
-      data: 
+      data:
         entity_id: meida_player.my_echo_dot
         media_content_id: <Skill ID>
-        media_content_type: skill 
+        media_content_type: skill
 ```
-You can find skill ID's by inspecting the JSON when navigating to https://alexa.amazon.com and clicking on skills. 
+
+You can find skill ID's by inspecting the JSON when navigating to https://alexa.amazon.com and clicking on skills.
+
 > Note: At the moment we do not collect a list of Skill IDs. However, for common skills please feel free to add their IDs to this wiki.
 
-This functionality is intended to be used with [Alexa Actions](https://github.com/keatontaylor/alexa-actions), a guide a custom skill designed to allow for actionable notifications from Home Assistant to your Alexa devices. 
+This functionality is intended to be used with [Alexa Actions](https://github.com/keatontaylor/alexa-actions), a guide a custom skill designed to allow for actionable notifications from Home Assistant to your Alexa devices.
 
 ## Automatic updates
+
 ### HACS - Home Assistant Community Store (versions >= 1.3.0)
-We support [HACS](https://hacs.xyz/). 
+
+We support [HACS](https://hacs.xyz/).
 
 1. Open HACS
 2. Go to the Store and search for `Alexa Media`
 
 ## Guard Mode (versions >= 1.3.0)
-Arm and disarm Alexa guard mode using an Alarm Control Panel. To arm, use `ARM_AWAY`.  `ARM_HOME` is the same as `DISARM`.  Please ensure you've enabled through the [Alexa app](https://www.amazon.com/b?ie=UTF8&node=18021383011).
+
+Arm and disarm Alexa guard mode using an Alarm Control Panel. To arm, use `ARM_AWAY`. `ARM_HOME` is the same as `DISARM`. Please ensure you've enabled through the [Alexa app](https://www.amazon.com/b?ie=UTF8&node=18021383011).
 
 We do not support any Guard notifications at the moment as the Alexa API does not provide an effective way to monitor.
 
 ## Switches (versions >= 1.4.0)
+
 The component will create the following switches for each online media player.
+
 1. Repeat
 2. Shuffle
 3. [Do Not Disturb](https://www.amazon.com/gp/help/customer/display.html?nodeId=202101990)
@@ -429,7 +496,9 @@ The component will create the following switches for each online media player.
 Repeat and Shuffle are only available if the relevant music service supports them. Check against the Alexa App.
 
 ## Notifications (Alarms/Timers/Reminders) (versions >= 2.3.0)
+
 Each online media player that supports Notifications will create the following sensors:
+
 1. sensor.media_player_next_alarm
 2. sensor.media_player_next_timer
 3. sensor.media_player_next_reminder
@@ -437,33 +506,42 @@ Each online media player that supports Notifications will create the following s
 This will give the date time value for the very next active notification that will trigger or None if nothing will trigger for that sensor. This date time value can be used by templates to trigger actions when the time passes.
 
 Additional attributes are exposed:
-* sorted_active - Sorted list of all active alarms for templating
-* sorted_all - Sorted list of all alarms for templating
-* recurrence - How often the alarm/reminder will recur
-* reminder - For the Reminder sensor, this it the name of the reminder
+
+- sorted_active - Sorted list of all active alarms for templating
+- sorted_all - Sorted list of all alarms for templating
+- recurrence - How often the alarm/reminder will recur
+- reminder - For the Reminder sensor, this it the name of the reminder
 
 We currently only support reading Notifications.
 
 ## `clear_history` service (versions >= 2.3.0)
-This service can clear Alexa's voice history recordings.  It cannot delete history entries without a recording. You have to still delete those manually in the Alexa app.
 
-**Warning:** Using this service will cause issues for your `last_called` sensor since it will be deleting the records and triggering devices behind the scene.  Use this service during times you don't need `last_called` to be accurate.
+This service can clear Alexa's voice history recordings. It cannot delete history entries without a recording. You have to still delete those manually in the Alexa app.
+
+**Warning:** Using this service will cause issues for your `last_called` sensor since it will be deleting the records and triggering devices behind the scene. Use this service during times you don't need `last_called` to be accurate.
 
 ### Delete from certain accounts
+
 With no service data, it will delete the last 50 entries for all accounts. If you want to selectively delete from an email account:
+
 ```json
 {
-  "email" : ["email1", "email2"]
+  "email": ["email1", "email2"]
 }
 ```
+
 ### Delete less entries than 50
+
 Alexa has a hard limit of 50 per request, but you can select less.
+
 ```json
 {
-  "entries" : 30
+  "entries": 30
 }
 ```
+
 ### Automation example
+
 ```
 - alias: Clear Alexa History
   trigger:
@@ -472,11 +550,11 @@ Alexa has a hard limit of 50 per request, but you can select less.
   action:
     - service: alexa_media.clear_history
 ```
+
 ## Uninstalling Integration
+
 If you wish to uninstall this integration, you can click Uninstall on the component in HACS. You must also remove the integration from your Integrations page, under Configuration > Integrations and from your configuration.yaml. If you do not complete this last step, you will get an error message every time you restart Home Assistant that says 'error setting up alexa_media'.
 
-
 ## In development
-**PLEASE NOTE: These features are not in the main release and are for testing only. Check the [`dev` branch](https://github.com/custom-components/custom_components/tree/dev) if you want to try it.  We may not be able to help you with configuration questions as we'll be focusing on getting it ready for release, but appreciate bug reports.**
 
-
+**PLEASE NOTE: These features are not in the main release and are for testing only. Check the [`dev` branch](https://github.com/custom-components/custom_components/tree/dev) if you want to try it. We may not be able to help you with configuration questions as we'll be focusing on getting it ready for release, but appreciate bug reports.**
