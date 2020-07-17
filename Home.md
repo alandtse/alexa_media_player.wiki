@@ -281,7 +281,7 @@ You can set the background of an Echo Show using the `media_player.play_media` s
 
 ```yaml
 entity_id: media_player.echo_show
-media_content_id: "http://home-assistant.io/images/cast/splash.png"
+media_content_id: "https://home-assistant.io/images/cast/splash.png"
 media_content_type: image
 ```
 
