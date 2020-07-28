@@ -4,9 +4,11 @@ Minimum Version: **2.9.0**
 
 The component will provide the following events:
 
-- `alexa_media_player/relogin_required` - The component has detected a need to relogin. This may be useful to detect when services will stop working because the cookies have expired. It will return two values:
+- `alexa_media_player_relogin_required` - The component has detected a need to relogin. This may be useful to detect when services will stop working because the cookies have expired. It will return two values:
   1. `email` - The account
   2. `url` - The Amazon url
+
+  **DEPRECATION WARNING**: This was previously `alexa_media_player/relogin_required` but will be deprecated in the future since the HA UI does not allow testing of events with `/`.  Please switch your automations over. 
 
 # Automations
 
