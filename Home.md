@@ -481,7 +481,22 @@ We support [HACS](https://hacs.xyz/).
 
 ## Guard Mode (versions >= 1.3.0)
 
-Arm and disarm Alexa guard mode using an Alarm Control Panel. To arm, use `ARM_AWAY`. `ARM_HOME` is the same as `DISARM`. Please ensure you've enabled through the [Alexa app](https://www.amazon.com/b?ie=UTF8&node=18021383011).
+Arm and disarm Alexa guard mode using an Alarm Control Panel. To arm, use `ARM_AWAY`. `ARM_HOME` is the same as `DISARM`. Please ensure you've enabled through the [Alexa app](https://www.amazon.com/b?ie=UTF8&node=18021383011).  You can find more instructions on integrating with Home Assistant [here](https://www.vcloudinfo.com/2020/08/how-to-enable-alexa-guard-mode-via-home-assistant-using-presence-detection.html).
+
+```yaml
+# Arms Alexa Guard.  
+     - service: alarm_control_panel.alarm_arm_away
+       entity_id: alarm_control_panel.alexa_guard # (or whatever yours is called)
+```
+```yaml
+# Only Disarm if armed.  Otherwise, Exit out.
+    - condition: state
+      entity_id: alarm_control_panel.alexa_guard
+      state: armed
+
+    - service: alarm_control_panel.alarm_disarm
+      entity_id: alarm_control_panel.alexa_guard # (or whatever yours is called)
+```
 
 We do not support any Guard notifications at the moment as the Alexa API does not provide an effective way to monitor.
 
