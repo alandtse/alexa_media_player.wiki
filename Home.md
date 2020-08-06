@@ -31,7 +31,7 @@ Welcome to the alexa media player wiki! Please help us update this if you see er
   * [Automatic updates](#automatic-updates)
     + [HACS - Home Assistant Community Store (versions >= 1.3.0)](#hacs---home-assistant-community-store--versions----130-)
   * [Guard Mode (versions >= 1.3.0)](#guard-mode-versions--130)
-  * [Switches (versions >= 1.4.0)](#switches--versions----140-)
+  * [Switches (versions >= 1.4.0)](#switches-versions--140)
   * [Notifications (Alarms/Timers/Reminders) (versions >= 2.3.0)](#notifications--alarms-timers-reminders---versions----230-)
   * [`clear_history` service (versions >= 2.3.0)](#-clear-history--service--versions----230-)
     + [Delete from certain accounts](#delete-from-certain-accounts)
