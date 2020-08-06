@@ -48,4 +48,5 @@ entities:
 type: entities
 ````
 
-In this example I created a speaker group in Alexa called “Haus” and added all the speakers to it, which should be used when broadcasting. U can create different groups which all appears as device in HA
+In this example I created a speaker group in Alexa called "Haus" and added all the speakers to it, which should be used when broadcasting.
+You can create different groups in Home Assistant too, which can also be used.
