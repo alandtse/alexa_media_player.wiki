@@ -3,54 +3,55 @@ Welcome to the alexa media player wiki! Please help us update this if you see er
 - [What This Is:](#what-this-is-)
 - [What It Does:](#what-it-does-)
 - [Notable Additional Features](#notable-additional-features)
-  - [Play Music](#play-music)
-    - [Spotify](#spotify)
-    - [Amazon](#amazon)
-    - [Apple Music](#apple-music)
-    - [Deezer](#deezer)
-    - [I Heart Radio](#i-heart-radio)
-    - [Tunein](#tunein)
-    - [Play in Alexa groups](#play-in-alexa-groups)
-    - [Shuffle Play](#shuffle-play)
-    - [Query errors](#query-errors)
-  - [`Play sounds` (versions >= 2.4.0)](#-play-sounds---versions----240-)
-    - [Examples](#examples)
-    - [Known available sounds:](#known-available-sounds-)
-  - [`Set Echo Show background` (versions >= 2.10.0)](#-set-echo-show-background---versions----2100-)
-    - [Examples](#examples-1)
-  - [Notification service (versions >= 1.2.0)](#notification-service--versions----120-)
-  - [Online status of devices](#online-status-of-devices)
-  - [Last called device (versions >= 0.10.0)](#last-called-device--versions----0100-)
-    - [Creating sensor.last_alexa](#creating-sensorlast-alexa)
-    - [Setting the volume for the last called device at a certain level](#setting-the-volume-for-the-last-called-device-at-a-certain-level)
-    - [Send a tts to the last called alexa device:](#send-a-tts-to-the-last-called-alexa-device-)
-    - [`update_last_called` service (versions >= 1.1.0)](#-update-last-called--service--versions----110-)
-  - [Sequence commands (versions >= 1.0.0)](#sequence-commands--versions----100-)
-  - [Automation routines (versions >= 1.0.0)](#automation-routines--versions----100-)
-  - [Triggering a skill (versions >= 2.7.0)](#triggering-a-skill--versions----270-)
-  - [Automatic updates](#automatic-updates)
-    - [HACS - Home Assistant Community Store (versions >= 1.3.0)](#hacs---home-assistant-community-store--versions----130-)
-  - [Guard Mode (versions >= 1.3.0)](#guard-mode--versions----130-)
-  - [Switches (versions >= 1.4.0)](#switches--versions----140-)
-  - [Notifications (Alarms/Timers/Reminders) (versions >= 2.3.0)](#notifications--alarms-timers-reminders---versions----230-)
-  - [`clear_history` service (versions >= 2.3.0)](#-clear-history--service--versions----230-)
-    - [Delete from certain accounts](#delete-from-certain-accounts)
-    - [Delete less entries than 50](#delete-less-entries-than-50)
-    - [Automation example](#automation-example)
-  - [Uninstalling Integration](#uninstalling-integration)
-  - [In development](#in-development)
+  * [Play Music](#play-music)
+    + [Spotify](#spotify)
+    + [Amazon](#amazon)
+    + [Apple Music](#apple-music)
+    + [Deezer](#deezer)
+    + [I Heart Radio](#i-heart-radio)
+    + [Tunein](#tunein)
+    + [Play in Alexa groups](#play-in-alexa-groups)
+    + [Shuffle Play](#shuffle-play)
+    + [Query errors](#query-errors)
+  * [`Play sounds` (versions >= 2.4.0)](#-play-sounds---versions----240-)
+    + [Examples](#examples)
+    + [Known available sounds:](#known-available-sounds-)
+  * [`Set Echo Show background` (versions >= 2.10.0)](#-set-echo-show-background---versions----2100-)
+    + [Examples](#examples-1)
+  * [Notification service (versions >= 1.2.0)](#notification-service--versions----120-)
+  * [Online status of devices](#online-status-of-devices)
+  * [Last called device (versions >= 0.10.0)](#last-called-device--versions----0100-)
+    + [Creating sensor.last_alexa](#creating-sensorlast-alexa)
+    + [Setting the volume for the last called device at a certain level](#setting-the-volume-for-the-last-called-device-at-a-certain-level)
+    + [Send a tts to the last called alexa device:](#send-a-tts-to-the-last-called-alexa-device-)
+    + [`update_last_called` service (versions >= 1.1.0)](#-update-last-called--service--versions----110-)
+  * [Sequence commands (versions >= 1.0.0)](#sequence-commands--versions----100-)
+  * [Automation routines (versions >= 1.0.0)](#automation-routines--versions----100-)
+  * [Triggering a skill (versions >= 2.7.0)](#triggering-a-skill--versions----270-)
+  * [Automatic updates](#automatic-updates)
+    + [HACS - Home Assistant Community Store (versions >= 1.3.0)](#hacs---home-assistant-community-store--versions----130-)
+  * [Guard Mode (versions >= 1.3.0)](#guard-mode--versions----130-)
+  * [Switches (versions >= 1.4.0)](#switches--versions----140-)
+  * [Notifications (Alarms/Timers/Reminders) (versions >= 2.3.0)](#notifications--alarms-timers-reminders---versions----230-)
+  * [`clear_history` service (versions >= 2.3.0)](#-clear-history--service--versions----230-)
+    + [Delete from certain accounts](#delete-from-certain-accounts)
+    + [Delete less entries than 50](#delete-less-entries-than-50)
+    + [Automation example](#automation-example)
+  * [Uninstalling Integration](#uninstalling-integration)
+  * [In development](#in-development)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
 
 # What This Is:
 
 This is a custom component to allow control of Amazon Alexa devices in Homeassistant using the unofficial Alexa API.
 
-**Please note this mimics the Alexa app but Amazon may cut off access at anytime.**
+**Please note this mimics the Alexa app so Amazon may cut off access at anytime.**
 
 # What It Does:
 
-Allows for control of Amazon Echo products as home assistant media devices with the following features:
+Allows for control of Amazon Echo products as Home Assistant media devices with the following features:
 
 - Play/Pause/Stop
 - Next/Previous (Track)
@@ -67,7 +68,7 @@ Allows for control of Amazon Echo products as home assistant media devices with 
 
 ## Play Music
 
-We can basically do anything a Alexa [Routine](https://www.amazon.com/gp/help/customer/display.html?nodeId=G202200080) can do. You'll have to [discover specifics](../wiki/Sequence-Discovery), but here are some examples (and please help add them below!).
+We can basically do anything a Alexa [Routine](https://www.amazon.com/gp/help/customer/display.html?nodeId=G202200080) can do. You'll have to [discover specifics](../wiki/Developers%3A-Sequence-Discovery), but here are some examples (and please help add them below!).
 To play music using the `media_player.play_media` service, you have to define the media_content_type appropriately. Search the [forum](https://community.home-assistant.io/t/echo-devices-alexa-as-media-player-testers-needed/58639/2055) for other examples.
 
 <details>
