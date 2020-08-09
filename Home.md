@@ -13,10 +13,10 @@ Welcome to the alexa media player wiki! Please help us update this if you see er
     + [Play in Alexa groups](#play-in-alexa-groups)
     + [Shuffle Play](#shuffle-play)
     + [Query errors](#query-errors)
-  * [`Play sounds` (versions >= 2.4.0)](#-play-sounds---versions----240-)
+  * [Play sounds (versions >= 2.4.0)](#play-sounds--versions----240-)
     + [Examples](#examples)
     + [Known available sounds:](#known-available-sounds-)
-  * [`Set Echo Show background` (versions >= 2.10.0)](#-set-echo-show-background---versions----2100-)
+  * [Set Echo Show background (versions >= 2.10.0)](#set-echo-show-background--versions----2100-)
     + [Examples](#examples-1)
   * [Notification service (versions >= 1.2.0)](#notification-service--versions----120-)
   * [Online status of devices](#online-status-of-devices)
@@ -193,7 +193,7 @@ Please also note that **different** services may parse text differently.
 
 - [Umlaut problems](https://github.com/keatontaylor/custom_components/issues/74#issuecomment-462731989)
 
-## `Play sounds` (versions >= 2.4.0)
+## Play sounds (versions >= 2.4.0)
 
 Sounds are also available using the `media_player.play_media` service.
 
@@ -274,7 +274,7 @@ Crowds
 
 </details>
 
-## `Set Echo Show background` (versions >= 2.10.0)
+## Set Echo Show background (versions >= 2.10.0)
 
 You can set the background of an Echo Show using the `media_player.play_media` service with `media_content_type` set to `image`. The url must be a valid https image to be accepted. To undo, follow these [instructions](https://www.amazon.com/gp/help/customer/display.html?nodeId=GEGMQEVETYTEQK3S).
 
