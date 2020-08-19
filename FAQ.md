@@ -46,6 +46,7 @@ logger:
 The component can also capture the various Amazon webpages it is processing. This may be helpful to debug issues logging in as it will provide the raw html of the webpages.  This is done by enabling debug in the component configuration. 
 **Please note, Amazon pages may store login credentials in the html, so be careful sharing these files without scrubbing. Also, this debug functionality may change between versions depending on the last issue debugged.**
 
+### Configuration.yaml
 ```yaml
 alexa_media:
   accounts:
@@ -54,6 +55,10 @@ alexa_media:
       url: amazon.com
       debug: True
 ```
+### Integrations Page
+This is an option in the add integration page
+
+### Effect
 This will generate two debug files in the configuration directory.
 
 * `alexa_media.(email).get.html` - This will show the initial form where the credentials will be input.
