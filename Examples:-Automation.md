@@ -7,6 +7,7 @@
 * [Room Aware Alexa Routines](#room-aware-alexa-routines)
 * [Connecting Bluetooth Speakers](#selecting-bluetooth-speakers-for-alexa-output)
 * [Time Remaining Announcements for Timers](#time-remaining-announcements-for-timers)
+* [Notification when Amazon Login Required](#notification-when-amazon-login-required)
 ---
 ## Text to Speech (TTS)
 Send TTS message after a sensor change:
@@ -372,3 +373,28 @@ This automation will announce the time remaining on a timer at 5 minute interval
 (Replace **sensor.kitchen_next_timer** and **notify.alexa_media_kitchen** as required for your setup.)
 
 **Note:** This may have issues determining the duration of the timer if there are multiple overlapping times. If this is an issue, you may need to remove the duration from the announcement (the time remaining should still work).
+
+
+### Notification when Amazon Login Required
+This automation will notify a phone when the `alexa_media_player_relogin_required` event is fired. This happens when Amazon requires the user to answer a CAPTCHA question. The login form can be access through the Persistent Notification drawer of Home Assistant.
+
+```
+- id: alexa_media_player_authentication_required
+  alias: Alexa Media Player Authentication Required
+  trigger:
+    platform: event
+    event_type: alexa_media_player_relogin_required
+  condition: []
+  action:
+  - service: notify.mobile_app
+    data:
+      title: Alexa Media Player Integration
+      message: 🔑 Authentication Required
+      data:
+        actions:
+        - action: URI
+          title: Resolve now!
+          uri: /lovelace/home
+```
+
+**Note:** The `notify.mobile_app` includes an actionable notification in order to simply open your Lovelace dashboard and quickly access the Persistent Notification drawer. (Reported working on Android)
