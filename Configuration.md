@@ -1,4 +1,7 @@
 # Installation and Configuration 
+## Enable Two Factor Authentication for your Amazon account
+Follow Amazon's [instructions](https://www.amazon.com/gp/help/customer/display.html?nodeId=202073820). Unless you're willing to debug the login errors yourself, no help will be provided if 2FA is not enabled for login errors.
+
 ## Update HA to 0.88.0 or above.
 The latest build will only work on **HA >= 0.88.0**. We are targeting that release now. If you need something for older versions of HA, see the [0.x.y branch](#versions--100-1).
 
