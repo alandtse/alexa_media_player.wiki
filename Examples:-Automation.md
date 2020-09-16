@@ -383,7 +383,7 @@ This automation will notify a phone when the `alexa_media_player_relogin_require
   alias: Alexa Media Player Authentication Required
   trigger:
     platform: event
-    event_type: alexa_media_player_relogin_required
+    event_type: alexa_media_relogin_required
   condition: []
   action:
   - service: notify.mobile_app
