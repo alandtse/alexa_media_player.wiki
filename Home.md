@@ -314,7 +314,26 @@ Each device will report whether it is the `last_called` for a specific Alexa acc
       value_template: >
         {{ states.media_player | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
 ```
-
+Home Assistant 115.x breaking changes - "remove entity_id option from your templates, as it is now deprecated."<br>
+An easy fix is to create a group of your alexa devices and then use a template sensor to evaluate the group.
+```yaml
+group:
+  echos:
+    name: Echomania
+    entities:
+      - media_player.this_echo
+      - media_player.that_echo
+      - media_player.his_echo_show
+      - media_player.her_echo_show
+```
+In your sensors.yaml
+```yaml
+- platform: template
+  sensors:
+    last_alexa:
+      value_template: >
+        {{ expand(states.group.echos) | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
+```
 ### Setting the volume for the last called device at a certain level
 
 This can be useful, if you want to set up different volume levels for different echos. For example the echo dot second gen is much quieter at volume 0.3 than a echo dot third gen. So you probably want to set a higher volume for the second gen echo dot.
