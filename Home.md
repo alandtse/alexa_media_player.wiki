@@ -299,7 +299,7 @@ Additional attribute to tell you if the Alexa device is online (extremely useful
 
 Each device will report whether it is the `last_called` for a specific Alexa account. This allows us to identify the device that was called according to the Alexa Activities API.
 
-<details>
+
 <summary>Here is an example to create a sensor based off the `last_called` attribute.</summary>
 
 ### Creating sensor.last_alexa
@@ -326,7 +326,6 @@ group:
       - media_player.his_echo_show
       - media_player.her_echo_show
 ```
-In your sensors.yaml
 ```yaml
 - platform: template
   sensors:
