@@ -10,6 +10,7 @@ Welcome to the alexa media player wiki! Please help us update this if you see er
     + [Deezer](#deezer)
     + [I Heart Radio](#i-heart-radio)
     + [Tunein](#tunein)
+    + [SAAVN](#saavn)
     + [Play in Alexa groups](#play-in-alexa-groups)
     + [Shuffle Play](#shuffle-play)
     + [Query errors](#query-errors)
