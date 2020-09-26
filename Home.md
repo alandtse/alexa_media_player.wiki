@@ -141,6 +141,16 @@ media_content_type: I_HEART_RADIO
 }
 ```
 
+### SAAVN (JIOSAAVN)
+
+```json
+{
+  "entity_id": "media_player.guest_room",
+  "media_content_id": "Madras Melodies",
+  "media_content_type": "SAAVN"
+}
+```
+
 </details>
 
 ### Play in Alexa groups
