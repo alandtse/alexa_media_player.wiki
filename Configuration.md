@@ -50,6 +50,8 @@ As of 2.2.0, the component can be configured via the Integrations page in HA.
 
 ### Cookie import
 Requires >= 3.1.0
+> Note this is being tested. Initial tests in Chrome show more frequent relogin requirements.
+
 1. Find a tool to export cookies from your browser in a cookies.txt. [Chrome](https://chrome.google.com/webstore/detail/cookiestxt/njabckikapfpffapmjgojcnbfjonfjfg)
 2. Login to your Alexa webapp domain. [US](https://alexa.amazon.com).
 3. Export your cookies.txt. It will look like this:
