@@ -1,15 +1,15 @@
 # Installation and Configuration 
 ## Enable Two Factor Authentication for your Amazon account
-Follow Amazon's [instructions](https://www.amazon.com/gp/help/customer/display.html?nodeId=202073820). We **strongly recommend** that you use an authenticator app so you can generate your own OTP codes without relying on Amazon sending them to you.  
+> Unless you're willing to debug the login errors yourself, you should only use an account with 2FA enabled. **No help will be provided for login errors if 2FA is not enabled.**
 
-Unless you're willing to debug the login errors yourself, you should only use an account with 2FA enabled. No help will be provided for login errors if 2FA is not enabled.
+Follow Amazon's [instructions](https://www.amazon.com/gp/help/customer/display.html?nodeId=202073820). We **strongly recommend** that you use an authenticator app so you can generate your own OTP codes without relying on Amazon sending them to you.  
 
 ## Update HA to 0.88.0 or above.
 The latest build will only work on **HA >= 0.88.0**. We are targeting that release now. If you need something for older versions of HA, see the [0.x.y branch](#versions--100-1).
 
 ## Get the files
 ### Easy Mode
-[Use HACS](https://github.com/custom-components/alexa_media_player/wiki#automatic-updates). This will also inform you when there are new releases and you can update easily. If installed this way, you can proceed to configuration either using the [Integrations Page](#Integrations-Page) or manually.
+[Use HACS](https://github.com/custom-components/alexa_media_player/wiki#automatic-updates). This will also inform you when there are new releases and you can update easily. If installed this way, you can proceed to configuration either using the [Integrations Page](#Integrations-Page) or [Configuration.yaml (legacy)](#configurationyaml).
 
 ### Manual Mode
 
@@ -36,14 +36,35 @@ Once the files are downloaded, you’ll need to configure the component.
 
 ## Configure HA
 ### Integrations Page
+> This is the preferred method.
+
 As of 2.2.0, the component can be configured via the Integrations page in HA. 
 1. Goto the `Configuration` -> `Integrations` page.  
 2. On the bottom right of the page, click on the Orange `+` sign to add an integration.
 3. Search for `Alexa Media Player`. (If you don't see it, try refreshing your browser page to reload the cache.)
-4. Enter the required information including any captcha/2FA requirements.
-5. No reboot is required. You can relogin by deleting and re-adding on this page.
+4. Enter the required information. (Account/Password) 
+> You can also [import your cookies](#cookie-import) if you have logged in manually through the web-browser. This is probably the easiest method and may become the preferred method.
+5. No reboot is required. You can relogin or change the password/settings by deleting and re-adding on this page.
 
 **NOTE:** If you receive an invalid credentials error and you have confirmed your credentials, check to confirm amazon didn't email you a temporary password.
+
+### Cookie import
+Requires >= 3.1.0
+1. Find a tool to export cookies from your browser in a cookies.txt. [Chrome](https://chrome.google.com/webstore/detail/cookiestxt/njabckikapfpffapmjgojcnbfjonfjfg)
+2. Login to your Alexa webapp domain. [US](https://alexa.amazon.com).
+3. Export your cookies.txt. It will look like this:
+```
+# HTTP Cookie File for amazon.com by Genuinous @genuinous.
+# To download cookies for this tab click here, or download all cookies.
+# Usage Examples:
+#   1) wget -x --load-cookies cookies.txt "https://alexa.amazon.com/spa/index.html#cards"
+#   2) curl --cookie cookies.txt "https://alexa.amazon.com/spa/index.html#cards"
+#   3) aria2c --load-cookies cookies.txt "https://alexa.amazon.com/spa/index.html#cards"
+#
+alexa.amazon.com	FALSE	/spa	FALSE	253402300799	DISPLAY_DEPRECATION_BANNER_STATUS	false
+...
+```
+4. Copy and paste the raw text from the cookies.txt into the **Cookies.txt Data** field.
 
 ### Configuration.yaml
 While this still works, it will be deprecated in the future. Please use [Integrations](#integrations-page).
