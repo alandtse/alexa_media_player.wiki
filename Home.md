@@ -141,6 +141,8 @@ media_content_type: I_HEART_RADIO
   "media_content_type": "TUNEIN"
 }
 ```
+_Please note the BBC services are not available via TuneIn in the United Kingdom_
+
 
 ### SAAVN (JIOSAAVN)
 
