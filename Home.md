@@ -647,7 +647,11 @@ Alexa has a hard limit of 50 per request, but you can select less.
 
 ## Uninstalling Integration
 
-If you wish to uninstall this integration, you can click Uninstall on the component in HACS. You must also remove the integration from your Integrations page, under Configuration > Integrations and from your configuration.yaml. If you do not complete this last step, you will get an error message every time you restart Home Assistant that says 'error setting up alexa_media'.
+If you wish to uninstall this integration:
+1. Remove the integration from your Integrations page, under Configuration > Integrations.
+2. Remove any configuration from your configuration.yaml. If you do not, you will get an error message every time you restart Home Assistant that says 'error setting up alexa_media'.
+3. Click Uninstall on the component in HACS. This step will delete the custom_component files.  
+4. Manually delete any .pickle files from /config/.storage. 
 
 ## In development
 
