@@ -1,40 +1,42 @@
 Welcome to the alexa media player wiki! Please help us update this if you see errors or things to add.
 
-- [What This Is:](#what-this-is-)
-- [What It Does:](#what-it-does-)
+- [What This Is](#what-this-is)
+- [What It Does](#what-it-does)
 - [Notable Additional Features](#notable-additional-features)
   * [Play Music](#play-music)
-    + [Spotify](#spotify)
-    + [Amazon](#amazon)
-    + [Apple Music](#apple-music)
-    + [Deezer](#deezer)
-    + [I Heart Radio](#i-heart-radio)
-    + [Tunein](#tunein)
-    + [SAAVN](#saavn)
+    + [Examples](#examples)
+      - [Spotify](#spotify)
+      - [Amazon](#amazon)
+      - [Apple Music](#apple-music)
+      - [Deezer](#deezer)
+      - [I Heart Radio](#i-heart-radio)
+      - [Tunein](#tunein)
+      - [SAAVN (JIOSAAVN)](#saavn--jiosaavn-)
     + [Play in Alexa groups](#play-in-alexa-groups)
     + [Shuffle Play](#shuffle-play)
+    + [Timer](#timer)
     + [Query errors](#query-errors)
-  * [Play sounds (versions >= 2.4.0)](#play-sounds--versions----240-)
-    + [Examples](#examples)
-    + [Known available sounds:](#known-available-sounds-)
-  * [Set Echo Show background (versions >= 2.10.0)](#set-echo-show-background--versions----2100-)
+  * [Play sounds](#play-sounds)
     + [Examples](#examples-1)
-  * [Notification service (versions >= 1.2.0)](#notification-service--versions----120-)
+    + [Known available sounds:](#known-available-sounds-)
+  * [Set Echo Show background](#set-echo-show-background)
+    + [Examples](#examples-2)
+  * [Notification service](#notification-service)
   * [Online status of devices](#online-status-of-devices)
-  * [Last called device (versions >= 0.10.0)](#last-called-device--versions----0100-)
+  * [Last called device](#last-called-device)
     + [Creating sensor.last_alexa](#creating-sensorlast-alexa)
     + [Setting the volume for the last called device at a certain level](#setting-the-volume-for-the-last-called-device-at-a-certain-level)
     + [Send a tts to the last called alexa device:](#send-a-tts-to-the-last-called-alexa-device-)
-    + [`update_last_called` service (versions >= 1.1.0)](#-update-last-called--service--versions----110-)
-  * [Sequence commands (versions >= 1.0.0)](#sequence-commands--versions----100-)
-  * [Automation routines (versions >= 1.0.0)](#automation-routines--versions----100-)
-  * [Triggering a skill (versions >= 2.7.0)](#triggering-a-skill--versions----270-)
+    + [update_last_called service](#update-last-called-service)
+  * [Sequence commands](#sequence-commands)
+  * [Automation routines](#automation-routines)
+  * [Triggering a skill](#triggering-a-skill)
   * [Automatic updates](#automatic-updates)
-    + [HACS - Home Assistant Community Store (versions >= 1.3.0)](#hacs---home-assistant-community-store--versions----130-)
-  * [Guard Mode (versions >= 1.3.0)](#guard-mode--versions----130-)
-  * [Switches (versions >= 1.4.0)](#switches--versions----140-)
-  * [Notifications (Alarms/Timers/Reminders) (versions >= 2.3.0)](#notifications--alarms-timers-reminders---versions----230-)
-  * [`clear_history` service (versions >= 2.3.0)](#-clear-history--service--versions----230-)
+    + [HACS - Home Assistant Community Store](#hacs---home-assistant-community-store)
+  * [Guard Mode](#guard-mode)
+  * [Switches](#switches)
+  * [Notifications](#notifications)
+  * [clear_history service](#clear-history-service)
     + [Delete from certain accounts](#delete-from-certain-accounts)
     + [Delete less entries than 50](#delete-less-entries-than-50)
     + [Automation example](#automation-example)
@@ -43,13 +45,16 @@ Welcome to the alexa media player wiki! Please help us update this if you see er
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
-# What This Is:
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
+
+# What This Is
 
 This is a custom component to allow control of Amazon Alexa devices in Homeassistant using the unofficial Alexa API.
 
 **Please note this mimics the Alexa app so Amazon may cut off access at anytime.**
 
-# What It Does:
+# What It Does
 
 Allows for control of Amazon Echo products as Home Assistant media devices with the following features:
 
@@ -71,10 +76,12 @@ Allows for control of Amazon Echo products as Home Assistant media devices with 
 We can basically do anything a Alexa [Routine](https://www.amazon.com/gp/help/customer/display.html?nodeId=G202200080) can do. You'll have to [discover specifics](../wiki/Developers%3A-Sequence-Discovery), but here are some examples (and please help add them below!).
 To play music using the `media_player.play_media` service, you have to define the media_content_type appropriately. Search the [forum](https://community.home-assistant.io/t/echo-devices-alexa-as-media-player-testers-needed/58639/2055) for other examples.
 
+### Examples
+
 <details>
 <summary>Service examples</summary>
 
-### Spotify
+#### Spotify
 
 ```json
 {
@@ -84,7 +91,7 @@ To play music using the `media_player.play_media` service, you have to define th
 }
 ```
 
-### Amazon
+#### Amazon
 
 ```json
 {
@@ -104,7 +111,7 @@ Playlist named "Duets"
 }
 ```
 
-### Apple Music
+#### Apple Music
 
 ```
 {
@@ -114,7 +121,7 @@ Playlist named "Duets"
 }
 ```
 
-### Deezer
+#### Deezer
 
 ```
 {
@@ -124,7 +131,7 @@ Playlist named "Duets"
 }
 ```
 
-### I Heart Radio
+#### I Heart Radio
 
 ```yaml
 entity_id: media_player.great_room
@@ -132,7 +139,7 @@ media_content_id: kiss
 media_content_type: I_HEART_RADIO
 ```
 
-### Tunein
+#### Tunein
 
 ```json
 {
@@ -144,7 +151,7 @@ media_content_type: I_HEART_RADIO
 _Please note the BBC services are not available via TuneIn in the United Kingdom_
 
 
-### SAAVN (JIOSAAVN)
+#### SAAVN (JIOSAAVN)
 
 ```json
 {
@@ -178,6 +185,19 @@ media_content_id: shuffle greenday
 media_content_type: AMAZON_MUSIC
 ```
 
+### Timer
+
+(versions >= 3.2.0)
+
+You can specify the amount of seconds the music will play before stopping. **NOTE: This will only work if the target device is the playing device. If your target device will play on another device, the timer will not work.**
+
+```yaml
+entity_id: media_player.echo_show
+media_content_id: taylor swift
+media_content_type: AMAZON_MUSIC
+extra: {"timer": 30}
+```
+
 ### Query errors
 
 If you get errors, please check Alexa history to see if there's special parsing happening. There have been multiple reports of inconsistent behavior.
@@ -205,7 +225,9 @@ Please also note that **different** services may parse text differently.
 
 - [Umlaut problems](https://github.com/keatontaylor/custom_components/issues/74#issuecomment-462731989)
 
-## Play sounds (versions >= 2.4.0)
+## Play sounds 
+
+(versions >= 2.4.0)
 
 Sounds are also available using the `media_player.play_media` service.
 
@@ -286,7 +308,9 @@ Crowds
 
 </details>
 
-## Set Echo Show background (versions >= 2.10.0)
+## Set Echo Show background 
+
+(versions >= 2.10.0)
 
 You can set the background of an Echo Show using the `media_player.play_media` service with `media_content_type` set to `image`. The url must be a valid https image to be accepted. To undo, follow these [instructions](https://www.amazon.com/gp/help/customer/display.html?nodeId=GEGMQEVETYTEQK3S).
 
@@ -298,7 +322,9 @@ media_content_id: "https://home-assistant.io/images/cast/splash.png"
 media_content_type: image
 ```
 
-## Notification service (versions >= 1.2.0)
+## Notification service 
+
+(versions >= 1.2.0)
 
 Please see [Notification Component](https://github.com/custom-components/alexa_media_player/wiki/Configuration%3A-Notification-Component) for TTS, announcements, or mobile push.
 
@@ -308,7 +334,9 @@ Please see [Notification Component](https://github.com/custom-components/alexa_m
 
 Additional attribute to tell you if the Alexa device is online (extremely useful if you want to send a TTS after one has come back online (such as one in a vehicle)
 
-## Last called device (versions >= 0.10.0)
+## Last called device 
+
+(versions >= 0.10.0)
 
 Each device will report whether it is the `last_called` for a specific Alexa account. This allows us to identify the device that was called according to the Alexa Activities API.
 
@@ -418,7 +446,9 @@ Here is an example how the automation could look like:
 
 </details>
 
-### `update_last_called` service (versions >= 1.1.0)
+### update_last_called service 
+
+(versions >= 1.1.0)
 
 You can now force a last_called update with the `alexa_media.update_last_called` service . This is intended to be used in scripts/automations to get the latest data.
 With no service data, it will refresh all accounts. If you want to selectively refresh an email account:
@@ -429,7 +459,9 @@ With no service data, it will refresh all accounts. If you want to selectively r
 }
 ```
 
-## Sequence commands (versions >= 1.0.0)
+## Sequence commands 
+
+(versions >= 1.0.0)
 
 Alexa accepts certain pre-defined sequences and this is what provides TTS and play_media. This is now exposed through the `media_player.play_media` service when the `media_content_type` is set to `sequence`
 
@@ -463,7 +495,9 @@ Supported sequences (may be region specific):
 
 Follow these [instructions](../wiki/Sequence-Discovery) to discover more sequences and please update this list!
 
-## Automation routines (versions >= 1.0.0)
+## Automation routines 
+
+(versions >= 1.0.0)
 
 Running Alexa automation routines is now supported. Routines are tasks you can trigger through the Alexa App.
 Please create them using the Alexa [app](https://www.amazon.com/gp/help/customer/display.html?nodeId=G202200080) and ensure they are **enabled**. This is now exposed through the media_player.play_media service when the `media_content_type` is set to `routine`
@@ -477,7 +511,9 @@ Example json:
 }
 ```
 
-## Triggering a skill (versions >= 2.7.0)
+## Triggering a skill 
+
+(versions >= 2.7.0)
 
 ```yaml
 - alias: Trigging a skill.
@@ -490,7 +526,7 @@ Example json:
   action:
     - service: media_player.play_media
       data:
-        entity_id: meida_player.my_echo_dot
+        entity_id: media_player.my_echo_dot
         media_content_id: <Skill ID>
         media_content_type: skill
 ```
@@ -503,14 +539,18 @@ This functionality is intended to be used with [Alexa Actions](https://github.co
 
 ## Automatic updates
 
-### HACS - Home Assistant Community Store (versions >= 1.3.0)
+### HACS - Home Assistant Community Store 
+
+(versions >= 1.3.0)
 
 We support [HACS](https://hacs.xyz/).
 
 1. Open HACS
 2. Go to the Store and search for `Alexa Media`
 
-## Guard Mode (versions >= 1.3.0)
+## Guard Mode 
+
+(versions >= 1.3.0)
 
 Arm and disarm Alexa guard mode using an Alarm Control Panel. To arm, use `ARM_AWAY`. `ARM_HOME` is the same as `DISARM`. Please ensure you've enabled through the [Alexa app](https://www.amazon.com/b?ie=UTF8&node=18021383011).  You can find more instructions on integrating with Home Assistant [here](https://www.vcloudinfo.com/2020/08/how-to-enable-alexa-guard-mode-via-home-assistant-using-presence-detection.html).
 
@@ -531,7 +571,9 @@ Arm and disarm Alexa guard mode using an Alarm Control Panel. To arm, use `ARM_A
 
 We do not support any Guard notifications at the moment as the Alexa API does not provide an effective way to monitor.
 
-## Switches (versions >= 1.4.0)
+## Switches 
+
+(versions >= 1.4.0)
 
 The component will create the following switches for each online media player.
 
@@ -541,7 +583,11 @@ The component will create the following switches for each online media player.
 
 Repeat and Shuffle are only available if the relevant music service supports them. Check against the Alexa App.
 
-## Notifications (Alarms/Timers/Reminders) (versions >= 2.3.0)
+## Notifications 
+
+(Alarms/Timers/Reminders)
+
+(versions >= 2.3.0)
 
 Each online media player that supports Notifications will create the following sensors:
 
@@ -560,7 +606,9 @@ Additional attributes are exposed:
 
 We currently only support reading Notifications.
 
-## `clear_history` service (versions >= 2.3.0)
+## clear_history service 
+
+(versions >= 2.3.0)
 
 This service can clear Alexa's voice history recordings. It cannot delete history entries without a recording. You have to still delete those manually in the Alexa app.
 
