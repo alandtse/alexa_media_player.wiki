@@ -4,7 +4,7 @@ To help out with the translation you need an account on Lokalise, the easiest wa
 
 When you have created your account [click here to join the alexa_media_player project on Lokalise.](https://lokalise.com/public/465185555eee18dd537ca6.39714580/)
 
-If you are unsure on how to proceed their documentation is really good, and you can [find that here.](https://docs.lokalise.com/en/).
+If you are unsure on how to proceed their documentation is really good, and you can [find that here](https://docs.lokalise.com/en/).
 
 If you want to add translations for a language that is not listed please [open a FR here](https://github.com/custom-components/alexa_media_player/issues/new?assignees=&labels=&template=feature_request.md&title=)
 
