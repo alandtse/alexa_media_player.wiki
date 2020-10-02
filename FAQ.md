@@ -15,7 +15,7 @@ Amazon may not have enabled this. Does your mobile app work with the language? I
 
 Don't use the HA media player UI. The HA media player works by assuming you can send a local MP3 file to the media player. Amazon does not allow local playback.
 
-You need to use the [[Notification Component]]. If you can code, you can also fix the HA Media player UI.  Alternatively if you need a UI you can use the Lovelace custom-card, [Mini Media Player](https://github.com/kalkih/mini-media-player) to get it working in lovelace. Or you can script it: [[Broadcasting-with-a-custom-card]].
+You need to use the [[Notification Component]]. If you can code, you can also fix the HA Media player UI.  Alternatively if you need a UI you can use the Lovelace custom-card, [Mini Media Player](https://github.com/kalkih/mini-media-player) to get it working in lovelace. Or you can script it: [[Examples: Broadcasting with a custom card]].
 
 ## Alexa suddenly stopped working. It was working for a few months.
 
