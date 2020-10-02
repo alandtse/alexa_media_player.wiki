@@ -4,7 +4,7 @@ https://github.com/gadgetchnnel/lovelace-text-input-row
 
 Create a broadcast script:
 
-````
+```
 instant_message:
   sequence:
   - service: notify.alexa_media
@@ -12,35 +12,35 @@ instant_message:
        target: "{{ states('input_select.message_target') }}"
        data:
          type: announce
-       message: "{{ states('input_text.text1') }}"
-````
-Create an Input_Text where you can enter the text which has to be broadcasted:
+       message: "{{ states('input_text.message_text') }}"
+```
+Create an `input_text` where you can enter the text which has to be broadcasted:
 ````
 input_text:
-  text1:
-    name: manual_message
+  message_text:
+    name: Alexa message text
     initial: 'Enter your text here'
 ````
-The input_select provides the speakers or the speaker groups:
+And make another `input_select` for the target:
 ````
 input_select:  
   message_target:
-    name: 'My broadcast message'
+    name: Alexa message target
     options:
-      - "media_player.unten" #single echo device
-      - "media_player.haus"  #echo device group
-    initial: "media_player.haus"
+      - "media_player.kitchen" # Echo device
+      - "media_player.all_alexa_devices"  # Device group
+    initial: "media_player.all_alexa_devices"
     icon: mdi:speaker-wireless
 ````
 The lovelace code for the input row card:
 ````
 entities:
-  - entity: input_text.text1
-    name: Alexa Broadcast
+  - entity: input_text.message_text
+    name: Alexa message text
     type: 'custom:text-input-row'
   - entity: input_select.message_target
-    name: Select Alexa Device
-  - action_name: Execute...
+    name: Alexa message device
+  - action_name: Send
     icon: 'mdi:voice'
     name: ' '
     service: script.instant_message
@@ -48,5 +48,5 @@ entities:
 type: entities
 ````
 
-In this example I created a speaker group in Alexa called "Haus" and added all the speakers to it, which should be used when broadcasting.
+In this example I created a speaker group in Alexa called "All Alexa devices" and added all the speakers to it, which should be used when broadcasting.
 You can create different groups in Home Assistant too, which can also be used.
