@@ -66,7 +66,7 @@ Requires >= 3.1.0
 alexa.amazon.com	FALSE	/spa	FALSE	253402300799	DISPLAY_DEPRECATION_BANNER_STATUS	false
 ...
 ```
-4. Copy and paste the raw text from the cookies.txt into the **Cookies.txt Data** field during Integration setup.
+4. Copy and paste the raw text (i.e. not the commented out lines) from the cookies.txt into the **Cookies.txt Data** field during Integration setup.
 
 > Alternatively, you can copy the cookies.txt to `/config/.storage/alexa_media.{account}.txt` before adding the component.
 
