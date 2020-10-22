@@ -511,6 +511,44 @@ Example json:
 }
 ```
 
+Example script to use a Routine called Radio Paradise that is set to play the radio station Radio Paradise from TuneIn on All Speakers
+
+```yaml
+
+#this needs to go in the customize.yaml
+customize:
+  script.radioparadise:
+    friendly_name: Start Playing
+    icon: mdi:play
+
+script:
+  radioparadise:
+    alias: Play Radio Paradise
+    icon: "mdi:play"
+    sequence:
+    - service: media_player.play_media
+      data:
+        media_content_id: Radio Paradise # Routine name in Alexa app, this is set to play on All Speakers
+        media_content_type: routine
+      entity_id: media_player.den_echo_dot # need to select a default player
+    mode: single
+```
+
+Lovelace card
+
+```yaml
+type: entities
+entities:
+  - action_name: Play
+    entity: script.radioparadise
+  - action_name: Stop
+    entity: script.stopmusic
+show_header_toggle: false
+title: Radio Paradise
+
+```
+
+
 ## Triggering a skill 
 
 (versions >= 2.7.0)
