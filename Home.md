@@ -617,6 +617,19 @@ Arm and disarm Alexa guard mode using an Alarm Control Panel. To arm, use `ARM_A
       entity_id: alarm_control_panel.alexa_guard # (or whatever yours is called)
 ```
 
+I found that I needed to use my unique name plus use state: armed_away to detect if Guard was active. You can find your unique number by just reviewing your Entities in Developer Tools.
+
+```yaml
+# Only Disarm if armed.  Otherwise, Exit out.
+    - condition: state
+      entity_id: alarm_control_panel.alexa_guard_ # (or whatever yours is called)
+      state: armed_away
+
+    - service: alarm_control_panel.alarm_disarm
+      entity_id: alarm_control_panel.alexa_guard_ # (or whatever yours is called)
+```
+
+
 We do not support any Guard notifications at the moment as the Alexa API does not provide an effective way to monitor.
 
 ## Switches 
