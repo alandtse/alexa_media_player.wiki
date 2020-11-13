@@ -582,6 +582,7 @@ You can find skill ID's by inspecting the JSON when navigating to https://alexa.
 
 ### Common Skill IDs
 BBC: amzn1.ask.skill.d0f09984-4805-4275-a118-d7f63f45fa55
+NPR: amzn1.ask.skill.8e0fbda3-b70c-481d-878f-a2e5e17158c9
 
 This functionality is intended to be used with [Alexa Actions](https://github.com/keatontaylor/alexa-actions), a guide a custom skill designed to allow for actionable notifications from Home Assistant to your Alexa devices.
 
