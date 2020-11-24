@@ -22,6 +22,8 @@ config
     alexa_media
       .translations
         *.json
+      translations
+        *.json
       __init__.py
       alarm_control_panel.py
       manifest.json
