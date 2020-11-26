@@ -1,11 +1,49 @@
+- [Installation and Configuration](#installation-and-configuration)
+  * [Enable Two Factor Authentication for your Amazon account](#enable-two-factor-authentication-for-your-amazon-account)
+    + [Built-in 2FA App](#built-in-2fa-app)
+  * [Update HA to 0.88.0 or above.](#update-ha-to-0880-or-above)
+  * [Get the files](#get-the-files)
+    + [Easy Mode](#easy-mode)
+    + [Manual Mode](#manual-mode)
+  * [Configure HA](#configure-ha)
+    + [Integrations Page](#integrations-page)
+    + [Cookie import](#cookie-import)
+    + [Configuration.yaml](#configurationyaml)
+      - [Captcha challenge](#captcha-challenge)
+  * [Alexapy Dependency](#alexapy-dependency)
+  * [Advanced Configuration](#advanced-configuration)
+    + [Configuring Inclusions or Exclusions (versions >= 0.9.6)](#configuring-inclusions-or-exclusions)
+      - [Finding names](#finding-names)
+        * [Media players](#media-players)
+          + [Other devices](#other-devices)
+      - [Integration Page](#integration-page)
+      - [Configuration.yaml](#configurationyaml-1)
+        * [Exclusions](#exclusions)
+        * [Inclusions](#inclusions)
+        * [Inclusions and Exclusions at the same time](#inclusions-and-exclusions-at-the-same-time)
+  * [Scan interval (versions >= 1.0.0)](#scan-interval)
+  * [Queue Delay (versions >= 2.6.0)](#queue-delay)
+- [Uninstalling Integration](#uninstalling-integration)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
 # Installation and Configuration 
 ## Enable Two Factor Authentication for your Amazon account
 > Unless you're willing to debug the login errors yourself, you should only use an account with 2FA enabled. **No help will be provided for login errors if 2FA is not enabled.**
 
 Follow Amazon's [instructions](https://www.amazon.com/gp/help/customer/display.html?nodeId=202073820). We **strongly recommend** that you use an authenticator app so you can generate your own OTP codes without relying on Amazon sending them to you.  
 
+### Built-in 2FA App
+Requires >= 3.3.0
+> WARNING: By using this, your configuration files in Home Assistant will have **all information to log into your Amazon account** since it will have your password and the key to generate 2FA codes. Anyone who gets a copy of your `core.config_entries` file will be able to log in as you.
+Instead of using a separate 2FA code, you can also register a 2FA app with Alexa Media Player.
+1. Go to [Amazon.com's 2FA page](https://www.amazon.com/a/settings/approval) and `Add new App`.
+2. Instead of scanning the QR code, select `Can't scan the barcode`.
+3. Select the bolded value under `Enter your Key` (e.g., **35T5 LQSY I5IO 3EFQ LGAJ I6YB JWBY JJPR PYT7 XPPW IDAK SQBJ CVXA**)
+4. Enter the value from 3 under the `TOTP App Key` when adding the integration. 2FA should be automatically generated from now on and can be left blank.
+
 ## Update HA to 0.88.0 or above.
-The latest build will only work on **HA >= 0.88.0**. We are targeting that release now. If you need something for older versions of HA, see the [0.x.y branch](#versions--100-1).
+The latest build will only work on **HA >= 0.88.0**. If you need something for older versions of HA, see the [0.x.y branch](#versions--100-1).
 
 ## Get the files
 ### Easy Mode
@@ -13,7 +51,9 @@ The latest build will only work on **HA >= 0.88.0**. We are targeting that relea
 
 ### Manual Mode
 
-Reproduce the directory structure of the [master branch](https://github.com/custom-components/custom_components) in your `config/custom_components directory` to create the folder `alexa_media`. **Please ensure you are using raw mode from GitHub if you are saving files from the webpage**.  Alternatively, it may be easiest to just copy the `custom_components` directory from a [release](https://github.com/custom-components/alexa_media_player/releases).
+Copy the `custom_components/alexa_media` directory from the latest [release](https://github.com/custom-components/alexa_media_player/releases) to your `customer_components` directory.  
+
+Alternatively, you can reproduce the directory structure of the [master branch](https://github.com/custom-components/custom_components) in your `config/custom_components` directory to create the folder `alexa_media`. **Please ensure you are using raw mode from GitHub if you are saving files from the webpage**.  
 
 After copying all files from the `alexa_media` directory, your configuration should look like:
 ```
@@ -44,15 +84,14 @@ As of 2.2.0, the component can be configured via the Integrations page in HA.
 1. Goto the `Configuration` -> `Integrations` page.  
 2. On the bottom right of the page, click on the Orange `+` sign to add an integration.
 3. Search for `Alexa Media Player`. (If you don't see it, try refreshing your browser page to reload the cache.)
-4. Enter the required information. (Account/Password) 
+4. Enter the required information. (Account/Password/[2FA](#built-in-2fa-app)) 
 > You can also [import your cookies](#cookie-import) if you have logged in manually through the web-browser. This is probably the easiest method and may become the preferred method.
-5. No reboot is required. You can relogin or change the password/settings by deleting and re-adding on this page.
+5. No reboot is required. You can relogin or change the password/settings by deleting and re-adding on this page without impacting any automations/scripts.
 
 **NOTE:** If you receive an invalid credentials error and you have confirmed your credentials, check to confirm amazon didn't email you a temporary password.
 
 ### Cookie import
 Requires >= 3.1.0
-> Note this is being tested. Initial tests in Chrome show more frequent relogin requirements.
 
 1. Find a tool to export cookies from your browser in a cookies.txt. 
     * Chrome
@@ -71,7 +110,7 @@ Requires >= 3.1.0
 alexa.amazon.com	FALSE	/spa	FALSE	253402300799	DISPLAY_DEPRECATION_BANNER_STATUS	false
 ...
 ```
-4. Copy and paste the raw text (i.e. not the commented out lines) from the cookies.txt into the **Cookies.txt Data** field during Integration setup.
+4. Copy and paste the raw text (i.e. not the commented out lines) from the cookies.txt into the `Cookies.txt Data` field during Integration setup.
 
 > Alternatively, you can copy the cookies.txt to `/config/.storage/alexa_media.{account}.txt` before adding the component.
 
@@ -115,7 +154,8 @@ Otherwise consider a [manual install](https://github.com/custom-components/alexa
 
 ## Advanced Configuration
 
-### Configuring Inclusions or Exclusions (versions >= 0.9.6)
+### Configuring Inclusions or Exclusions 
+Requires >= 0.9.6
 HA now has the ability to use the [Entity Registry to disable items](https://www.home-assistant.io/blog/2019/08/28/release-98/#entity-management). That may be the preferred mechanism and we may deprecate this at any time.
 
 Starting with version 0.9.6 you have the ability to only include or exclude devices (e.g., media_player, switch, alarm_control_panel) in Home Assistant.  
@@ -180,7 +220,8 @@ alexa_media:
       - Stairs
       - Garage
 ```
-## Scan interval (versions >= 1.0.0)
+## Scan interval 
+Requires  >= 1.0.0
 The default scan_interval has been increased from 30 seconds to 60 seconds and is now configurable. There is still a non-user configurable hard limiter at 15 seconds.
 
 **Please be careful as each additional Alexa device on your network will contact Amazon and excessive flooding may result in Amazon throttling your account.**  As of 1.0.0, we have implemented countermeasures so media players will stop polling when idle. Polling will resume automatically if controlled via voice or through HA. 
@@ -193,11 +234,12 @@ alexa_media:
     url: amazon.com
     scan_interval: 30
 ```
-## Queue Delay (versions >= 2.6.0)
+## Queue Delay 
+Requires >= 2.6.0
 This is accessible through the Integrations -> Options.
 
 Queue delay controls how long each command will wait to queue up other commands. This will help reduce `too many requests errors` but will delay running the command. The default is 1.5 seconds. 0 seconds will result in no queuing behavior.
 
-### Uninstalling Integration
+# Uninstalling Integration
 
 If you wish to uninstall this integration, you can click Uninstall on the component in HACS. You must also remove the integration from your Integrations page, under Configuration > Integrations and from your configuration.yaml. If you do not complete this last step, you will get an error message every time you restart Home Assistant that says 'error setting up alexa_media'.
