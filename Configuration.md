@@ -40,7 +40,7 @@ Instead of using a separate 2FA code, you can also register a 2FA app with Alexa
 1. Go to [Amazon.com's 2FA page](https://www.amazon.com/a/settings/approval) and `Add new App`.
 2. Instead of scanning the QR code, select `Can't scan the barcode`.
 3. Select the bolded value under `Enter your Key` (e.g., **35T5 LQSY I5IO 3EFQ LGAJ I6YB JWBY JJPR PYT7 XPPW IDAK SQBJ CVXA**)
-4. Enter the value from 3 under the `TOTP App Key` when adding the integration. 2FA should be automatically generated from now on and can be left blank.
+4. Enter the value from 3 under the `Built-in 2FA App Key` when adding the integration. 2FA should be automatically generated from now on and can be left blank.
 
 ## Update HA to 0.88.0 or above.
 The latest build will only work on **HA >= 0.88.0**. If you need something for older versions of HA, see the [0.x.y branch](#versions--100-1).
