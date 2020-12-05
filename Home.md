@@ -73,6 +73,9 @@ Allows for control of Amazon Echo products as Home Assistant media devices with 
 (versions >= 3.4.0)
 
 You can now issue a voice command directly to a device as if you're speaking to it.
+
+Use `media_player.play_media`
+
 ```yaml
 entity_id: media_player.kitchen
 media_content_id: 'what time is it'
