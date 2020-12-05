@@ -3,6 +3,7 @@ Welcome to the alexa media player wiki! Please help us update this if you see er
 - [What This Is](#what-this-is)
 - [What It Does](#what-it-does)
 - [Notable Additional Features](#notable-additional-features)
+  * [Run Custom Command](#run-custom-command)
   * [Play Music](#play-music)
     + [Examples](#examples)
       - [Spotify](#spotify)
@@ -45,8 +46,6 @@ Welcome to the alexa media player wiki! Please help us update this if you see er
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
-<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
-
 
 # What This Is
 
@@ -57,7 +56,7 @@ This is a custom component to allow control of Amazon Alexa devices in Homeassis
 # What It Does
 
 Allows for control of Amazon Echo products as Home Assistant media devices with the following features:
-
+- Run Custom command
 - Play/Pause/Stop
 - Next/Previous (Track)
 - Volume
@@ -70,6 +69,15 @@ Allows for control of Amazon Echo products as Home Assistant media devices with 
 - Repeat
 
 # Notable Additional Features
+## Run Custom Command
+(versions >= 3.4.0)
+
+You can now issue a voice command directly to a device as if you're speaking to it.
+```yaml
+entity_id: media_player.kitchen
+media_content_id: 'what time is it'
+media_content_type: custom
+```
 
 ## Play Music
 
