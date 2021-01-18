@@ -53,7 +53,7 @@ The latest build will only work on **HA >= 0.88.0**. If you need something for o
 
 Copy the `custom_components/alexa_media` directory from the latest [release](https://github.com/custom-components/alexa_media_player/releases) to your `customer_components` directory.  
 
-Alternatively, you can reproduce the directory structure of the [master branch](https://github.com/custom-components/custom_components) in your `config/custom_components` directory to create the folder `alexa_media`. **Please ensure you are using raw mode from GitHub if you are saving files from the webpage**.  
+Alternatively, you can reproduce the directory structure of the [master branch](https://github.com/custom-components/custom_components) in your `config/custom_components` directory to create the folder `alexa_media`. **Please ensure you are using raw mode from GitHub if you are saving files from the webpage. Please also ensure the `translations` directories are copied and you hard refresh your browser to avoid blanks on the form.**
 
 After copying all files from the `alexa_media` directory, your configuration should look like:
 ```
@@ -61,6 +61,8 @@ config
   custom_components
     alexa_media
       .translations
+        *.json
+      translations
         *.json
       __init__.py
       alarm_control_panel.py
@@ -72,7 +74,7 @@ config
       sensor.py
       services.yaml
 ```
-Once the files are downloaded, you’ll need to configure the component.
+Once the files are installed, you’ll need to configure the component.
 
 ## Configure HA
 ### Integrations Page
@@ -83,13 +85,15 @@ As of 2.2.0, the component can be configured via the Integrations page in HA.
 2. On the bottom right of the page, click on the Orange `+` sign to add an integration.
 3. Search for `Alexa Media Player`. (If you don't see it, try refreshing your browser page to reload the cache.)
 4. Enter the required information. (Account/Password/[2FA](#built-in-2fa-app)) 
-> You can also [import your cookies](#cookie-import) if you have logged in manually through the web-browser. This is probably the easiest method and may become the preferred method.
+   1. As of 3.5.0, the default login mode is by using the login proxy method which will allow a login through Amazon's UI. Disable if you prefer the legacy method.
+   2. As of 3.5.0, you can also use the non oauth-token login method by disabling the option. This is the default method from 3.4.1 and below which imitated the webapp but also reported reauth problems. Oauth token is how the mobile apps login and in theory will not have that problem.
 5. No reboot is required. You can relogin or change the password/settings by deleting and re-adding on this page without impacting any automations/scripts.
 
 **NOTE:** If you receive an invalid credentials error and you have confirmed your credentials, check to confirm amazon didn't email you a temporary password.
 
 ### Cookie import
 Requires >= 3.1.0
+> Warning: Cookie method will not allow an oauth token which could result in frequent reauths.
 
 1. Find a tool to export cookies from your browser in a cookies.txt. 
     * Chrome
