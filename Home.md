@@ -159,7 +159,7 @@ media_content_type: I_HEART_RADIO
   "media_content_type": "TUNEIN"
 }
 
-_Please note the BBC services are not available via TuneIn in the United Kingdom_
+_Please note the BBC services are not available via TuneIn in the United Kingdom - You can now make use of the custom command feature (see top of page) to trigger BBC services_
 
 {
   "entity_id": "media_player.guest_room",
