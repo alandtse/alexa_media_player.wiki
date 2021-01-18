@@ -356,7 +356,7 @@ Additional attribute to tell you if the Alexa device is online (extremely useful
 
 (versions >= 0.10.0)
 
-Each device will report whether it is the `last_called` for a specific Alexa account. This allows us to identify the device that was called according to the Alexa Activities API.
+Each device will report whether it is the `last_called` for a specific Alexa account with the attribute `last_called`, the timestamp `last_called_timestamp`, and command `last_called_summary` (summary in versions >= 3.5.0). This allows us to identify the device that was called according to the Alexa Activities API.
 
 
 <summary>Here is an example to create a sensor based off the `last_called` attribute.</summary>
