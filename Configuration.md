@@ -77,6 +77,9 @@ config
 Once the files are installed, you’ll need to configure the component.
 
 ## Configure HA
+
+**Mobile Account Notice:** If you usually sign in to Amazon using a mobile number instead of an email address. It is recommended that you [add an email address](https://www.amazon.com/gp/help/customer/display.html?nodeId=G3JHAKLM2QKM6NXS) to your account and sign in using that email address.
+
 ### Integrations Page
 > This is the preferred method.
 
