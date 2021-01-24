@@ -356,6 +356,8 @@ Additional attribute to tell you if the Alexa device is online (extremely useful
 
 (versions >= 0.10.0)
 
+**As of >= 3.6.0, a notify target will be created automatically `notify.alexa_media_last_called`.**
+
 Each device will report whether it is the `last_called` for a specific Alexa account with the attribute `last_called`, the timestamp `last_called_timestamp`, and command `last_called_summary` (summary in versions >= 3.5.0). This allows us to identify the device that was called according to the Alexa Activities API.
 
 
