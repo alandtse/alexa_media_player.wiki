@@ -6,7 +6,7 @@ This is a list of known endpoints.  This can be discovered by debugging https://
 * https://alexa.amazon.com/api/device-preferences
 * https://alexa.amazon.com/api/get-languages
 * https://alexa.amazon.com/api/activities?startTime=&size=10&offset=1
-* https://alexa.amazon.com/api/behaviors/automations
+* https://alexa.amazon.com/api/behaviors/automations (deprecated) use https://alexa.amazon.com/api/behaviors/v2/automations
 * https://alexa.amazon.com/api/dnd/device-status-list
 * https://alexa.amazon.com/api/cards?limit=50
 * https://alexa.amazon.com/api/amazon-music-benefits?customerId=XXX&deviceSerialNumber=XXX&deviceType=XXX
