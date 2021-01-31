@@ -27,7 +27,7 @@ Welcome to the alexa media player wiki! Please help us update this if you see er
   * [Last called device](#last-called-device)
     + [Creating sensor.last_alexa](#creating-sensorlast-alexa)
     + [Setting the volume for the last called device at a certain level](#setting-the-volume-for-the-last-called-device-at-a-certain-level)
-    + [Send a tts to the last called alexa device:](#send-a-tts-to-the-last-called-alexa-device-)
+    + [Send a tts to the last called alexa device:](#send-a-tts-to-the-last-called-alexa-device)
     + [update_last_called service](#update-last-called-service)
   * [Sequence commands](#sequence-commands)
   * [Automation routines](#automation-routines)
