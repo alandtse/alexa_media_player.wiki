@@ -421,14 +421,13 @@ Call this script in your automation. Turn on an input boolean or a dummy bulb wi
 Note: I am not sure if the delays are necessary.
 
 In script.yaml:
-
 ```yaml
 alexa_tts:
   sequence:
     - service: script.turn_on
       entity_id: script.alexa_set_volume
     - delay: "00:00:01"
-    - service: media_player.alexa_tts
+    - service: notify.alexa_media
       data_template:
         target: "{{ states.sensor.last_alexa.state }}"
         message: "YOUR MESSAGE"
