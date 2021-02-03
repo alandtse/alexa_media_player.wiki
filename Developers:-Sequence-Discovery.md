@@ -7,7 +7,7 @@ As of version 1.0.0 we now support Alexa sequences. To discover more sequences, 
 
 ## Web browser:
 4. Login to [alexa.amazon.com](https://alexa.amazon.com) (or your region specific url). You only need to generate a cookie.
-5. Change the url to [https://alexa.amazon.com/api/behaviors/automations](https://alexa.amazon.com/api/behaviors/automations) (or region specific url). This is the page showing your automations.
+5. Change the url to [https://alexa.amazon.com/api/behaviors/v2/automations](https://alexa.amazon.com/api/behaviors/v2/automations) (or region specific url). This is the page showing your automations.
 6. Load into your favorite JSON browser or just search for the trigger you selected in 1. The utterance you selected in 1 should be the value of the `utterance` variable under the key structure: `[triggers][0][payload][utterance]`. The newest routines should also be at the end.
 7. All your actions will be found in the `[sequence][startNode][nodesToExecute]` list. Specifically you should see some values like the below.
 ```json
