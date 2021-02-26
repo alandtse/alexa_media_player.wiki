@@ -731,3 +731,8 @@ If you wish to uninstall this integration:
 ## In development
 
 **PLEASE NOTE: These features are not in the main release and are for testing only. Check the [`dev` branch](https://github.com/custom-components/custom_components/tree/dev) if you want to try it. We may not be able to help you with configuration questions as we'll be focusing on getting it ready for release, but appreciate bug reports.**
+
+# Guides
+
+## In German
+There is a video tutorial how to install and configure this component available in german at youtube: https://youtu.be/giyo6Pv3GLo
