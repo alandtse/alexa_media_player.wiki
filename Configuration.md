@@ -36,6 +36,7 @@ Follow Amazon's [instructions](https://www.amazon.com/gp/help/customer/display.h
 ### Built-in 2FA App
 Requires >= 3.3.0
 > WARNING: By using this, your configuration files in Home Assistant will have **all information to log into your Amazon account** since it will have your password and the key to generate 2FA codes. Anyone who gets a copy of your `core.config_entries` file will be able to log in as you.
+
 Instead of using a separate 2FA code, you can also register a 2FA app with Alexa Media Player.
 1. Go to [Amazon.com's 2FA page](https://www.amazon.com/a/settings/approval) and `Add new App`. You should save this key so you can reuse it if you reinstall.
 2. Instead of scanning the QR code, select `Can't scan the barcode`.
