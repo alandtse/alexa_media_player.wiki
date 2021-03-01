@@ -39,7 +39,7 @@ Welcome to the alexa media player wiki! Please help us update this if you see er
   * [Notifications](#notifications)
   * [clear_history service](#clear_history-service)
     + [Delete from certain accounts](#delete-from-certain-accounts)
-    + [Delete less entries than 50](#delete-less-entries-than-50)
+    + [Delete fewer entries than 50](#delete-fewer-entries-than-50)
     + [Automation example](#automation-example)
   * [Uninstalling Integration](#uninstalling-integration)
   * [In development](#in-development)
@@ -698,9 +698,9 @@ With no service data, it will delete the last 50 entries for all accounts. If yo
 }
 ```
 
-### Delete less entries than 50
+### Delete fewer entries than 50
 
-Alexa has a hard limit of 50 per request, but you can select less.
+Alexa has a hard limit of 50 per request, but you can select fewer.
 
 ```json
 {
