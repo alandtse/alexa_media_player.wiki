@@ -1,7 +1,4 @@
 # FAQ and common errors
-## idna.core.InvalidCodepoint: Codepoint U+201C at position 1 of '“amazon' not allowed
-
-You copy and pasted the configuration values with a "smart" quotation which is unsupported.  Remove or change the quotations in the configuration.
 
 ## TTS doesn't support my language. 
 
@@ -16,17 +13,6 @@ Amazon may not have enabled this. Does your mobile app work with the language? I
 Don't use the HA media player UI. The HA media player works by assuming you can send a local MP3 file to the media player. Amazon does not allow local playback.
 
 You need to use the [[Notification Component]]. If you can code, you can also fix the HA Media player UI.  Alternatively if you need a UI you can use the Lovelace custom-card, [Mini Media Player](https://github.com/kalkih/mini-media-player) to get it working in lovelace. Or you can script it: [[Examples: Broadcasting with a custom card]].
-
-## Alexa suddenly stopped working. It was working for a few months.
-
-The login cookie may have expired.  Delete your `alexa_media.(email).pickle` from your configuration directory and restart HA. If you're uncomfortable deleting it, rename it to `alexa_media.pickle.old` so you can restore it.
-
-## Connection errors
-* urllib3.exceptions.NewConnectionError: <urllib3.connection.VerifiedHTTPSConnection object at 0x7010b490>: Failed to establish a new connection: [Errno -3] Try again
-* urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='alexa.amazon.com', port=443): Max retries exceeded with url: /api/devices-v2/device (Caused by NewConnectionError('<urllib3.connection.VerifiedHTTPSConnection object at 0x7010b490>: Failed to establish a new connection: [Errno -3] Try again',))
-*  requests.exceptions.ConnectionError: HTTPSConnectionPool(host='alexa.amazon.com', port=443): Max retries exceeded with url: /api/devices-v2/device (Caused by NewConnectionError('<urllib3.connection.VerifiedHTTPSConnection object at 0x7010b490>: Failed to establish a new connection: [Errno -3] Try again',))
-
-Reboot. Connection pool issues are deeper issues for HA.
 
 ## How do I enable debug logging for the component?
 
@@ -87,6 +73,9 @@ source /srv/homeassistant/homeassistant_venv/bin/activate
 
 Alternatively, you can try a configuration directory install but you will need to remember to delete old versions. `pip3 install --target /config --no-dependencies alexapy`
  
+## Alexa suddenly stopped working. It was working for a few months.
+
+The login cookie may have expired.  Delete your `alexa_media.(email).pickle` from your configuration directory and restart HA. If you're uncomfortable deleting it, rename it to `alexa_media.pickle.old` so you can restore it.
 
 
 ## All my media_players are 'unavailable' and the component doesn't work.
@@ -96,6 +85,19 @@ The component will only work with Alexa devices that are available.
 
 ## I've just upgraded, now TTS isn't working
 The `media_player.alexa_tts` service has been removed in favor of the new [[Notification Component]]. If you're still using alexa_tts, you'll need to update your automations.
+
+## idna.core.InvalidCodepoint: Codepoint U+201C at position 1 of '“amazon' not allowed
+
+You copy and pasted the configuration values with a "smart" quotation which is unsupported.  Remove or change the quotations in the configuration.
+
+## Connection errors
+* urllib3.exceptions.NewConnectionError: <urllib3.connection.VerifiedHTTPSConnection object at 0x7010b490>: Failed to establish a new connection: [Errno -3] Try again
+* urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='alexa.amazon.com', port=443): Max retries exceeded with url: /api/devices-v2/device (Caused by NewConnectionError('<urllib3.connection.VerifiedHTTPSConnection object at 0x7010b490>: Failed to establish a new connection: [Errno -3] Try again',))
+*  requests.exceptions.ConnectionError: HTTPSConnectionPool(host='alexa.amazon.com', port=443): Max retries exceeded with url: /api/devices-v2/device (Caused by NewConnectionError('<urllib3.connection.VerifiedHTTPSConnection object at 0x7010b490>: Failed to establish a new connection: [Errno -3] Try again',))
+
+Reboot. Connection pool issues are deeper issues for HA.
+
+
 
 ## My question or issue isn't here!
 
