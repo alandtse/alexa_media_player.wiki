@@ -16,7 +16,7 @@ You need to use the [[Notification Component]]. If you can code, you can also fi
 
 ## How do I enable debug logging for the component?
 
-To turn on DEBUG mode, you’d need to edit your configuration.yaml.  **Before publicly posting logs, please scrub emails, passwords, cookies, serialNumbers, etc.**
+To turn on DEBUG logs, you’d need to edit your configuration.yaml. This will output the logs to `/config/homeassistant.log`.  **Before publicly posting logs, please scrub emails, passwords, cookies, serialNumbers, etc.**
 ```yaml
 logger:
   default: critical
