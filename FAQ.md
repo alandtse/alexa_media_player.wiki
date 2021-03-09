@@ -30,15 +30,16 @@ Reboot. Connection pool issues are deeper issues for HA.
 
 ## How do I enable debug logging for the component?
 
-To turn on DEBUG mode, you’d need to edit your configuration.yaml.  **Before publicly posting logs, please scrub emails, cookies, serialNumbers, etc.**
+To turn on DEBUG mode, you’d need to edit your configuration.yaml.  **Before publicly posting logs, please scrub emails, passwords, cookies, serialNumbers, etc.**
 ```yaml
 logger:
   default: critical
   logs:
-# for v 1.0.0
     custom_components.alexa_media: debug  
 # for API debugging (verbose and intended for service debugging)
     alexapy: debug
+# for proxy debugging
+    authcaptureproxy: debug
 ```
 
 ## How do I enable advanced debugging to debug login issues?
