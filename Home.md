@@ -183,7 +183,7 @@ _Try using a custom command instead :)_
 
 ### Play in Alexa groups
 
-It is currently not possible to play to an Alexa group using routines. However, there is currently a hack that may or may not work where you can play to an Alexa group using any Alexa entity on that account. For example, to play to the "everywhere group". **NOTE: We are sending to `media_player.guest_room` instead of `media_player.everywhere`**
+It is currently not possible to play to an Alexa group using routines. However, there is currently a hack that may or may not work where you can play to an Alexa group using any Alexa entity on that account. For example, to play "boyz ii men" to the "everywhere group", you can set the "media_content_id" like the following. **NOTE: The "entity_id" is set to `media_player.guest_room`(this could be any alexa device) instead of `media_player.everywhere`**
 
 ```json
 {
