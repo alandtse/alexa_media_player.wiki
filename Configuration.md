@@ -52,7 +52,7 @@ The latest build will only work on **HA >= 0.88.0**. If you need something for o
 
 ### Manual Mode
 
-Copy the `custom_components/alexa_media` directory from the latest [release](https://github.com/custom-components/alexa_media_player/releases) to your `customer_components` directory.  
+Copy the `custom_components/alexa_media` directory from the latest [release](https://github.com/custom-components/alexa_media_player/releases) to your `custom_components` directory.  
 
 Alternatively, you can reproduce the directory structure of the [master branch](https://github.com/custom-components/custom_components) in your `config/custom_components` directory to create the folder `alexa_media`. **Please ensure you are using raw mode from GitHub if you are saving files from the webpage. Please also ensure the `translations` directories are copied and you hard refresh your browser to avoid blanks on the form.**
 
