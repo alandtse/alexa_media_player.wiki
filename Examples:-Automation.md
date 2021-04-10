@@ -135,9 +135,8 @@ In your sensors.yaml
   sensors:
     last_alexa:
       value_template: >
-        {{ expand(states.group.echos) | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
+        {{ expand(states.group.echos) | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first | default }}
 ```
-
 announce that the jug is boiled base on last_alexa
 
 ```yaml
