@@ -1,5 +1,4 @@
 Welcome to the alexa media player wiki! Please help us update this if you see errors or things to add.
-
 - [What This Is](#what-this-is)
 - [What It Does](#what-it-does)
 - [Notable Additional Features](#notable-additional-features)
@@ -27,25 +26,30 @@ Welcome to the alexa media player wiki! Please help us update this if you see er
   * [Last called device](#last-called-device)
     + [Creating sensor.last_alexa](#creating-sensorlast-alexa)
     + [Setting the volume for the last called device at a certain level](#setting-the-volume-for-the-last-called-device-at-a-certain-level)
-    + [Send a tts to the last called alexa device:](#send-a-tts-to-the-last-called-alexa-device)
+    + [Send a tts to the last called alexa device:](#send-a-tts-to-the-last-called-alexa-device-)
     + [update_last_called service](#update-last-called-service)
   * [Sequence commands](#sequence-commands)
   * [Automation routines](#automation-routines)
   * [Triggering a skill](#triggering-a-skill)
+    + [Common Skill IDs](#common-skill-ids)
   * [Automatic updates](#automatic-updates)
     + [HACS - Home Assistant Community Store](#hacs---home-assistant-community-store)
   * [Guard Mode](#guard-mode)
   * [Switches](#switches)
   * [Notifications](#notifications)
-  * [clear_history service](#clear_history-service)
+  * [clear_history service](#clear-history-service)
     + [Delete from certain accounts](#delete-from-certain-accounts)
     + [Delete fewer entries than 50](#delete-fewer-entries-than-50)
     + [Automation example](#automation-example)
   * [Uninstalling Integration](#uninstalling-integration)
   * [In development](#in-development)
+    + [Discover and control devices connected to an Echo](#discover-and-control-devices-connected-to-an-echo)
+      - [Setup](#setup)
+      - [Limitations](#limitations)
+- [Guides](#guides)
+  * [In German](#in-german)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
-
 
 # What This Is
 
