@@ -738,12 +738,12 @@ Some recent Echo devices include an integrated temperature sensor and the abilit
 
 #### Setup
 1. Install and configure Alexa Media Player as normal
-2. Go the Integrations page in Home Assistant
-2. Press "Options" on the Alexa Media Player integration card
-3. Check the box for "Include devices connected via Echo"
-4. Press "Submit"
-5. Press the three dots on the Alexa Media Player integration card
-6. Press "Reload"
+2. Go to the Integrations page in Home Assistant
+3. Press "Options" on the Alexa Media Player integration card
+4. Check the box for "Include devices connected via Echo"
+5. Press "Submit"
+6. Press the three dots on the Alexa Media Player integration card
+7. Press "Reload"
 
 #### Limitations
 1. This will add devices connected directly to your Echo device. It will NOT add smart devices connected to Alexa via Skills.
