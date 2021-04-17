@@ -732,6 +732,25 @@ If you wish to uninstall this integration:
 
 **PLEASE NOTE: These features are not in the main release and are for testing only. Check the [`dev` branch](https://github.com/custom-components/alexa_media_player/tree/dev) if you want to try it. We may not be able to help you with configuration questions as we'll be focusing on getting it ready for release, but appreciate bug reports.**
 
+### Discover and control devices connected to an Echo
+
+Some recent Echo devices include an integrated temperature sensor and the ability to control Zigbee lights directly. Alexa Media Player can be configured to add these entities to Home Assistant.
+
+#### Setup
+1. Install and configure Alexa Media Player as normal
+2. Go the Integrations page in Home Assistant
+2. Press "Options" on the Alexa Media Player integration card
+3. Check the box for "Include devices connected via Echo"
+4. Press "Submit"
+5. Press the three dots on the Alexa Media Player integration card
+6. Press "Reload"
+
+#### Limitations
+1. This will add devices connected directly to your Echo device. It will NOT add smart devices connected to Alexa via Skills.
+2. Only the temperature sensor of an Echo device is currently supported
+3. Light control is currently limited to power and brightness. You can use a custom Alexa command to change light colors.
+4. If you change the state of lights via Alexa routines or via the Alexa app, you may notice a several minute delay before the Home Assistant entity is updated. This is a limitation of the Alexa API.
+
 # Guides
 
 ## In German
