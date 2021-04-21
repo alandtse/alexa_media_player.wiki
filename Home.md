@@ -749,9 +749,10 @@ Some recent Echo devices include an integrated temperature sensor and the abilit
 
 #### Limitations
 1. This will add devices connected directly to your Echo device. It will NOT add smart devices connected to Alexa via Skills.
-2. Only the temperature sensor of an Echo device is currently supported
-3. Light control is currently limited to power and brightness. You can use a custom Alexa command to change light colors.
-4. If you change the state of lights via Alexa routines or via the Alexa app, you may notice a several minute delay before the Home Assistant entity is updated. This is a limitation of the Alexa API.
+2. If the emulated_hue integration is enabled, older Hue lights will be ignored and not added to HA. 
+3. Only the temperature sensor of an Echo device is currently supported
+4. Light control is currently limited to power and brightness. You can use a custom Alexa command to change light colors.
+5. If you change the state of lights via Alexa routines or via the Alexa app, you may notice a several minute delay before the Home Assistant entity is updated. This is a limitation of the Alexa API.
 
 # Guides
 
