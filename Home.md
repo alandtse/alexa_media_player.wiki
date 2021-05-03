@@ -398,6 +398,20 @@ group:
       value_template: >
         {{ expand(states.group.echos) | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
 ```
+
+If you have older echo devices where "last called" returns undefined or you are using more than one Amazon account use the following template sensor to evaluate the group.
+
+```yaml
+- platform: template
+  sensors:
+    last_alexa:
+      value_template: >
+        {% for echo in (expand(states.group.echos) | selectattr('attributes.last_called_timestamp') | 
+        sort(attribute='attributes.last_called_timestamp', reverse=true)) %}
+        {% if loop.first %}
+        {{ echo.entity_id }}
+        {% endif %}{% endfor -%}
+```
 ### Setting the volume for the last called device at a certain level
 
 This can be useful, if you want to set up different volume levels for different echos. For example the echo dot second gen is much quieter at volume 0.3 than a echo dot third gen. So you probably want to set a higher volume for the second gen echo dot.
