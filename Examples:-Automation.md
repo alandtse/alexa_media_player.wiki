@@ -130,12 +130,25 @@ group:
       - media_player.her_echo_show
 ```
 In your sensors.yaml
+
+Option 1: This works for most standard use cases.
 ```yaml
 - platform: template
   sensors:
     last_alexa:
       value_template: >
         {{ expand(states.group.echos) | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first | default }}
+```
+Option 2: If you have older echo devices where "last called" is undefined or you are using more than one Amazon account use the following.
+
+```yaml
+- platform: template
+  sensors:
+    last_alexa:
+      value_template: >
+        {% for echo in (expand(states.group.echos) | selectattr('attributes.last_called_timestamp') | 
+        sort(attribute='attributes.last_called_timestamp', reverse=true)) %}
+        {% if loop.first %}{{ echo.entity_id }}{% endif %}{% endfor -%}
 ```
 announce that the jug is boiled base on last_alexa
 
