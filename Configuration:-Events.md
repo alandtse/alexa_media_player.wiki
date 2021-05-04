@@ -20,6 +20,10 @@ The component will provide the following events:
   1. `email` - The account
   2. `event` - The notification json that triggered the event. The event should be queried to determine the type.
 
+- `alexa_media_alarm_dismissal_event` - (>= 3.10) An Amazon alarm has been dismissed. It will return two values:
+  1. `device` - The serial number of the Echo device.
+  2. `event` -  The notification json that triggered the event.  The event can be queried to determine more details.
+
 # Automations
 
 Please see [Automations Page](./Examples%3A-Automation)
