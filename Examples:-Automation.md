@@ -386,7 +386,8 @@ variables:
       {%- endif %}
 ```
 
-### Selecting bluetooth speakers for Alexa output
+---
+##  Selecting bluetooth speakers for Alexa output
 While the components source_list only lists input (bluetooth devices that can stream sound to the Alexa device), you can call the select_source service to connect to any previously paired Bluetooth Speaker. Switching it back to "Local Speaker" disconnects it again.
 
 scripts.yaml
@@ -405,7 +406,8 @@ alexa_disconnect_kitchen_speaker:
         source: "Local Speaker."
 ```
 
-### Time remaining announcements for timers
+---
+##  Time remaining announcements for timers
 This automation will announce the time remaining on a timer at 5 minute intervals, if the timer is for longer than 5 minutes.
 
 ```
@@ -440,7 +442,8 @@ This automation will announce the time remaining on a timer at 5 minute interval
 **Note:** This may have issues determining the duration of the timer if there are multiple overlapping times. If this is an issue, you may need to remove the duration from the announcement (the time remaining should still work).
 
 
-### Notification when Amazon Login Required
+---
+##  Notification when Amazon Login Required
 This automation will notify a phone when the `alexa_media_player_relogin_required` event is fired. This happens when Amazon requires the user to answer a CAPTCHA question. The login form can be access through the Persistent Notification drawer of Home Assistant.
 
 ```
