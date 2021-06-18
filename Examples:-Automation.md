@@ -354,6 +354,38 @@ alexa_turn_off_the_lights:
 
 *Bonus Tip*: Do you have an echo in one room which overrides the Echo in another room? This limitation can be circumvented by changing the wake word to something different on one of the Echos (ie. change one to "Computer").
 
+Room-aware routines and scripts can be extended to get room-specific sensor values using the same trigger phrase throughout the house.
+
+scripts.yaml
+```yaml
+# "Alexa, room temperature"
+
+alias: Alexa Room-Aware Temperature
+sequence:
+  - service: notify.alexa_media
+    data:
+      target: '{{ states("sensor.last_alexa") }}'
+      data:
+        type: tts
+      message: '{{active_therm}}'
+mode: single
+variables:
+  active_therm: |-
+    {% set last = states("sensor.last_alexa") -%}  
+    {% set echo_room = dict([
+          ('media_player.living_room_dot', ['living room',states("sensor.living_room_temperature")] ),
+          ('media_player.basement_dot', ['basement', states("sensor.basement_temperature")] ),
+          ('media_player.kitchen_dot', ['kitchen', states("sensor.kitchen_temperature")] )
+      ]) %}
+      {%- if last in echo_room -%}
+        {%- set room = echo_room[last][0] -%}
+        {%- set temp = echo_room[last][1] -%}
+          The temperature in the {{ room }} is {{temp}} degrees
+      {%- else -%}
+        The average temperature in the house is {{states("sensor.average_household_temp")}} degrees
+      {%- endif %}
+```
+
 ### Selecting bluetooth speakers for Alexa output
 While the components source_list only lists input (bluetooth devices that can stream sound to the Alexa device), you can call the select_source service to connect to any previously paired Bluetooth Speaker. Switching it back to "Local Speaker" disconnects it again.
 
