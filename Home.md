@@ -201,6 +201,10 @@ It is currently not possible to play to an Alexa group using routines. However, 
 
 You can [shuffle](https://github.com/custom-components/alexa_media_player/issues/667), if supported, by mentioning shuffle at the beginning of the `media_content_id`.
 
+Please note that **Amazon seems to have removed** shuffle command as stated in the following [issue](https://github.com/custom-components/alexa_media_player/issues/1327)
+We leave the reference here as noone knows if Amazon will ever enable it again...
+A possible workaround would be to play the media, enable the shuffle entity then use the media_player.media_next_track service adding some wait in the middle.
+
 ```yaml
 entity_id: media_player.echo_show
 media_content_id: shuffle greenday
