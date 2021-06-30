@@ -372,7 +372,7 @@ variables:
   active_therm: |-
     {% set last = states("sensor.last_alexa") -%}  
     {% set echo_room = dict([
-          ('media_player.living_room_dot', ['living room',states("sensor.living_room_temperature")] ),
+          ('media_player.living_room_dot', ['living room', states("sensor.living_room_temperature")] ),
           ('media_player.basement_dot', ['basement', states("sensor.basement_temperature")] ),
           ('media_player.kitchen_dot', ['kitchen', states("sensor.kitchen_temperature")] )
       ]) %}
@@ -409,7 +409,7 @@ alexa_disconnect_kitchen_speaker:
 ##  Time remaining announcements for timers
 This automation will announce the time remaining on a timer at 5 minute intervals, if the timer is for longer than 5 minutes.
 
-```
+```yaml
 - id: timer_announcement
   alias: Timer Announcement
   trigger:
@@ -445,7 +445,7 @@ This automation will announce the time remaining on a timer at 5 minute interval
 ##  Notification when Amazon Login Required
 This automation will notify a phone when the `alexa_media_player_relogin_required` event is fired. This happens when Amazon requires the user to answer a CAPTCHA question. The login form can be access through the Persistent Notification drawer of Home Assistant.
 
-```
+```yaml
 - id: alexa_media_player_authentication_required
   alias: Alexa Media Player Authentication Required
   trigger:
