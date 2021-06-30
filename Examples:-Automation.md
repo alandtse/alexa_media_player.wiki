@@ -144,7 +144,7 @@ Option 2: If you have older echo devices where "last called" is undefined or you
 ```yaml
 - platform: template
   sensors:
-    last_alexa:
+    last_alexa_timestamp:
       value_template: >
         {% for echo in (expand(states.group.echos) | selectattr('attributes.last_called_timestamp') | 
         sort(attribute='attributes.last_called_timestamp', reverse=true)) %}
@@ -161,9 +161,8 @@ announce that the jug is boiled base on last_alexa
       to: "off"
     action:
       - service: notify.alexa_media
-        data_template:
-          target: 
-            - '{{ states.sensor.last_alexa.state }}'
+        data:
+          target: '{{ states('sensor.last_alexa') }}'
           message: "Jug Boiled its Your turn to make it."
           data:
             type: announce
