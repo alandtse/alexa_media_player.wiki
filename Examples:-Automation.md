@@ -5,6 +5,7 @@
 * [Activating Alexa Routines](#activating-alexa-routines)
 * [Activating Alexa Sequence Commands](#activating-alexa-sequence-commands)
 * [Room Aware Alexa Routines](#room-aware-alexa-routines)
+* [Room Aware Live Sensor Reports](#room-aware-live-sensor-reports)
 * [Connecting Bluetooth Speakers](#selecting-bluetooth-speakers-for-alexa-output)
 * [Time Remaining Announcements for Timers](#time-remaining-announcements-for-timers)
 * [Notification when Amazon Login Required](#notification-when-amazon-login-required)
@@ -353,7 +354,10 @@ alexa_turn_off_the_lights:
 
 *Bonus Tip*: Do you have an echo in one room which overrides the Echo in another room? This limitation can be circumvented by changing the wake word to something different on one of the Echos (ie. change one to "Computer").
 
-Room-aware routines and scripts can be extended to get room-specific sensor values using the same trigger phrase throughout the house.
+
+---
+## Room Aware Live Sensor Reports
+Using the [Last Alexa Sensor](#last-alexa-sensor) and Alexa routines, scripts can be extended to get room-specific sensor values using the same trigger phrase throughout the house.
 
 scripts.yaml
 ```yaml
