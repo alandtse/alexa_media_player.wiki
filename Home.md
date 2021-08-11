@@ -673,9 +673,11 @@ We do not support any Guard notifications at the moment as the Alexa API does no
 
 The component will create the following switches for each online media player.
 
-1. Repeat
-2. Shuffle
-3. [Do Not Disturb](https://www.amazon.com/gp/help/customer/display.html?nodeId=202101990)
+1. switch.<media_player>_repeat_switch
+2. switch.<media_player>_shuffle_switch
+3. switch.<media_player>_do_not_disturb_switch [Do Not Disturb](https://www.amazon.com/gp/help/customer/display.html?nodeId=202101990)
+
+Remark: If you are using any Includes during integration setup, you have to include the name of the switches for each switch the integration should create as well. Otherwise this switch is not created and excluded from setup.
 
 Repeat and Shuffle are only available if the relevant music service supports them. Check against the Alexa App.
 
@@ -687,9 +689,11 @@ Repeat and Shuffle are only available if the relevant music service supports the
 
 Each online media player that supports Notifications will create the following sensors:
 
-1. sensor.media_player_next_alarm
-2. sensor.media_player_next_timer
-3. sensor.media_player_next_reminder
+1. sensor.<media_player>_next_alarm
+2. sensor.<media_player>_next_timer
+3. sensor.<media_player>_next_reminder
+
+Remark: If you are using any Includes during integration setup, you have to include the name of the sensors for each sensor the integration should create as well. Otherwise this sensor is not created and excluded from setup.
 
 This will give the date time value for the very next active notification that will trigger or None if nothing will trigger for that sensor. This date time value can be used by templates to trigger actions when the time passes.
 
