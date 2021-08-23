@@ -11,11 +11,9 @@
 * [Notification when Amazon Login Required](#notification-when-amazon-login-required)
 ---
 ## Text to Speech (TTS)
-Send TTS message after a sensor change:
-_(Be sure to use 'data_template:' when templating.)_
 
-scripts.yaml - 
-_type: announce (Will make a "ding" sound before speech), type: tts (Alexa will speak right away)_
+### Basic Script Example
+_(Be aware that using "type: announce" will cause Alexa to make a "ding" sound before speaking, while using "type: tts" will cause Alexa to speak right away)_
 ```yaml
 doorbell:
   sequence:
@@ -33,19 +31,7 @@ doorbell:
       message: 'Ding-dong. Someone is at the door.'
 ```
 
-```yaml
-alexa_announce_example:
-  sequence:
-    - service: notify.alexa_media
-      data:
-        target: media_player.[NameOfEcho]
-        message: "This is an example of an announcement"
-        data:
-          type: announce
-          method: all # or speak or show
-```
-
-automation.yaml
+### Basic notification automation 
 ```yaml
 - id: washing_machine_finished
   alias: Washing machine
@@ -64,7 +50,7 @@ automation.yaml
         - media_player.upstairs
       message: 'Yo Remco.. The washing machine is finished. Get off the couch.'
 ```
-Templating also works in script/automation: _(Be sure to use 'data_template:' when templating.)_
+### Example script using templated message:
 ```yaml
 remco_home:
   alias: Remco comes home
@@ -73,7 +59,7 @@ remco_home:
     timeout: 00:08:00
   - delay: 00:00:12
   - service: notify.alexa_media
-    data_template:
+    data:
       data:
         type: announce
       target: media_player.downstairs
@@ -83,43 +69,12 @@ remco_home:
         outside it is {{ states("sensor.weather_temperature") }} degrees.'
 ```
 
-```yaml
-remco_woke_up:
-  sequence:
-  - service: notify.alexa_media
-    data_template:
-      data:
-        type: tts
-      target: 
-        - media_player.upstairs
-      message: 'Hello Remco. Goodmorning. The temperature outside is {{ states("sensor.weather_temperature")
-        }} degrees. There will be {% if states("sensor.weather_precipitation") ==   '0.0'  -%}
-        no rain today. {%- else -%} {{states("sensor.weather_precipitation")}} milimeter
-        of rain today, bring an umbrella. {%- endif %} Your first calendar item is;
-        {{ states("sensor.next_appoint_remco_message") }}, at {{ states("sensor.next_appoint_remco_tijd")
-        }}. Your Travel time to work is approximatly {{ states("sensor.waze_travel_time")
-        }} minutes if you take {{ states.sensor.waze_travel_time.attributes.route
-        }}. Have a nice day'
-    service: media_player.alexa_tts
-```
-
 ---
 ## Last Alexa Sensor
-In your sensors.yaml
-```yaml
-- platform: template
-  sensors:
-      last_alexa:
-        entity_id:
-          - media_player.your_echo_name
-          - media_player.your_echo_name_2
-          - media_player.your_echo_name_3
-          - media_player.your_echo_name_4
-        value_template: >
-          {{ states.media_player | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
-```
-Home Assistant 115.x breaking changes - "remove entity_id option from your templates, as it is now deprecated."<br>
-An easy fix is to create a group of your alexa devices and then use a template sensor to evaluate the group.
+
+By using information provided by your Alexa devices, we can create a sensor to know which device was the last one spoken to.
+First you will need to create a [group](https://www.home-assistant.io/integrations/group/) in your configuration.yaml file containing all your Alexa devices.
+
 ```yaml
 group:
   echos:
@@ -130,28 +85,30 @@ group:
       - media_player.his_echo_show
       - media_player.her_echo_show
 ```
-In your sensors.yaml
+You have two options when creating a [template sensor](https://www.home-assistant.io/integrations/template#state-based-template-sensors) in your sensors.yaml
 
 Option 1: This works for most standard use cases.
 ```yaml
-- platform: template
-  sensors:
-    last_alexa:
-      value_template: >
+template:
+  - sensor:
+      name: "Last Alexa"
+      state: >
         {{ expand(states.group.echos) | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first | default }}
 ```
 Option 2: If you have older echo devices where "last called" is undefined or you are using more than one Amazon account use the following. (When using this method it may be necessary to call the homeassistant.update_entity service on the sensor in your automation before calling the desired alexa function.)
 
 ```yaml
-- platform: template
-  sensors:
-    last_alexa_timestamp:
-      value_template: >
-        {% for echo in (expand(states.group.echos) | selectattr('attributes.last_called_timestamp') | 
-        sort(attribute='attributes.last_called_timestamp', reverse=true)) %}
-        {% if loop.first %}{{ echo.entity_id }}{% endif %}{% endfor -%}
+template:
+  sensor:
+    - name: "Last Alexa Timestamp"
+      state: >
+        {% for echo in (expand(states.group.echos) | selectattr('attributes.last_called_timestamp') | sort(attribute='attributes.last_called_timestamp', reverse=true)) %}
+        {% if loop.first %}
+        {{ echo.entity_id }}
+        {% endif %}
+        {% endfor -%}
 ```
-announce that the jug is boiled base on last_alexa
+### Example Notification Automation using Last Alexa sensor
 
 ```yaml
   - alias: "Alexa: Jug is Hot"
@@ -426,9 +383,8 @@ This automation will announce the time remaining on a timer at 5 minute interval
        {{ duration > 5 and remaining != duration and remaining != 0 and remaining % 5 == 0 }}
        {%- endif -%}
   action:
-    - service_template: >-
-        notify.alexa_media_kitchen
-      data_template:
+    - service: notify.alexa_media_kitchen
+      data:
         message: >-
           {%- if states.sensor.kitchen_next_timer.state != "unavailable" -%}
           {%- set sorted_active = states.sensor.kitchen_next_timer.attributes.sorted_active | from_json -%}
