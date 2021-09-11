@@ -346,7 +346,7 @@ variables:
       {%- endif %}
 ```
 
-The addition of Areas into Home Assistant allows the same outcome from a much compact variable template and reduces maintenance. No coding changes are needed when adding new devices, they only have to be added to their respective groups:
+The expansion of Areas into Home Assistant 2021.9 allows the same output from a more compact variable template and reduces maintenance. No coding changes are needed when adding new devices, they only have to be added to their respective groups:
 
 scripts.yaml
 ```yaml
