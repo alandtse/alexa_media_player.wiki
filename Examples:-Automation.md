@@ -369,7 +369,7 @@ alexa_turn_on_the_lights:
           {% set ns.my_lights = ns.my_lights + ['{}'.format(area_id(s)) ] -%}
         {%- endif %}
       {% endfor %}
-      {% set active = ns.my_lights| unique | join() %}
+      {% set active = ns.my_lights| unique | first %}
       {{active}}
   mode: single
 
@@ -390,7 +390,7 @@ alexa_turn_off_the_lights:
           {% set ns.my_lights = ns.my_lights + ['{}'.format(area_id(s)) ] -%}
         {%- endif %}
       {% endfor %}
-      {% set active = ns.my_lights| unique | join() %}
+      {% set active = ns.my_lights| unique | first %}
       {{active}}
   mode: single
 ```
