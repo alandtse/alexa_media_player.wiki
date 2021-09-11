@@ -6,6 +6,7 @@
 * [Activating Alexa Sequence Commands](#activating-alexa-sequence-commands)
 * [Room Aware Alexa Routines](#room-aware-alexa-routines)
 * [Room Aware Live Sensor Reports](#room-aware-live-sensor-reports)
+* [Room Aware Scripts Using Areas](#room-aware-scripts-using-areas)
 * [Connecting Bluetooth Speakers](#selecting-bluetooth-speakers-for-alexa-output)
 * [Time Remaining Announcements for Timers](#time-remaining-announcements-for-timers)
 * [Notification when Amazon Login Required](#notification-when-amazon-login-required)
@@ -308,7 +309,6 @@ alexa_turn_off_the_lights:
             light.play_room
           {%- endif -%}
 ```
-
 *Bonus Tip*: Do you have an echo in one room which overrides the Echo in another room? This limitation can be circumvented by changing the wake word to something different on one of the Echos (ie. change one to "Computer").
 
 
@@ -346,7 +346,56 @@ variables:
       {%- endif %}
 ```
 
-The expansion of Areas in Home Assistant 2021.9 allows the same output from a more compact variable template and reduces maintenance. No coding changes are needed when adding new devices, they only have to be added to their respective groups:
+---
+## Room Aware Scripts Using Areas
+The expansion of Areas in Home Assistant 2021.9 allows the same output from a more compact variable template and reduces maintenance. When adding new devices the scripts do not need to be updated manually like previous methods. You will only have to be added new entities to their respective groups and assign areas to them:
+
+### Room Aware Lights
+```yaml
+# "Alexa, turn on the lights"
+alexa_turn_off_the_lights:
+  alias: zTest Room-Aware by Area
+  sequence:
+  - service: light.turn_on
+    data: {}
+    target:
+      area_id: '{{my_area}}'
+  variables:
+    my_area: >-
+      {% set ns = namespace(my_lights = []) %}
+      {%- set echo_area = area_id(states('sensor.last_alexa')) -%}
+      {%- for s in states.light | map(attribute='entity_id') | list -%}
+        {%- if area_id(s) == echo_area -%}
+          {% set ns.my_lights = ns.my_lights + ['{}'.format(area_id(s)) ] -%}
+        {%- endif %}
+      {% endfor %}
+      {% set active = ns.my_lights| unique | join() %}
+      {{active}}
+  mode: single
+
+# "Alexa, turn off the lights"
+alexa_turn_off_the_lights:
+  alias: zTest Room-Aware by Area
+  sequence:
+  - service: light.turn_off
+    data: {}
+    target:
+      area_id: '{{my_area}}'
+  variables:
+    my_area: >-
+      {% set ns = namespace(my_lights = []) %}
+      {%- set echo_area = area_id(states('sensor.last_alexa')) -%}
+      {%- for s in states.light | map(attribute='entity_id') | list -%}
+        {%- if area_id(s) == echo_area -%}
+          {% set ns.my_lights = ns.my_lights + ['{}'.format(area_id(s)) ] -%}
+        {%- endif %}
+      {% endfor %}
+      {% set active = ns.my_lights| unique | join() %}
+      {{active}}
+  mode: single
+```
+
+### Room Aware Live Sensors
 
 scripts.yaml
 ```yaml
