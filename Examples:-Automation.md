@@ -348,13 +348,13 @@ variables:
 
 ---
 ## Room Aware Scripts Using Areas
-The expansion of Areas in Home Assistant 2021.9 allows the same output from a more compact variable template and reduces maintenance. When adding new devices the scripts do not need to be updated manually like previous methods. You will only have to be added new entities to their respective groups and assign areas to them:
+The expansion of Areas in Home Assistant 2021.9 allows templates with the same function as [Room Aware Alexa Routines](#room-aware-alexa-routines) and [Room Aware Live Sensor Reports](#room-aware-live-sensor-reports) but with reduced maintenance needs. When adding new devices the scripts do not need to be updated manually like previous methods. You will only have to add new entities to their respective groups and assign areas to them:
 
-### Room Aware Lights
+### Area Aware Lights
 ```yaml
 # "Alexa, turn on the lights"
-alexa_turn_off_the_lights:
-  alias: zTest Room-Aware by Area
+alexa_turn_on_the_lights:
+  alias: Alexa Turn On Area Lights
   sequence:
   - service: light.turn_on
     data: {}
@@ -375,7 +375,7 @@ alexa_turn_off_the_lights:
 
 # "Alexa, turn off the lights"
 alexa_turn_off_the_lights:
-  alias: zTest Room-Aware by Area
+  alias: Alexa Turn Off Area Lights
   sequence:
   - service: light.turn_off
     data: {}
@@ -395,7 +395,7 @@ alexa_turn_off_the_lights:
   mode: single
 ```
 
-### Room Aware Live Sensors
+### Area Aware Live Sensors
 
 scripts.yaml
 ```yaml
