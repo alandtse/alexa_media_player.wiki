@@ -346,6 +346,31 @@ variables:
       {%- endif %}
 ```
 
+The addition of Areas into Home Assistant allows the same outcome from a much compact variable template and reduces maintenance. No coding changes are needed when adding new devices, they only have to be added to their respective groups:
+
+scripts.yaml
+```yaml
+# "Alexa, room temperature"
+
+alias: Alexa Room-Aware Temperature
+sequence:
+  - service: notify.alexa_media
+    data:
+      target: '{{ states("sensor.last_alexa") }}'
+      data:
+        type: tts
+      message: '{{active_therm}}'
+mode: single
+variables:
+  active_therm: |-
+    {%- set echo_area = area_name(states('sensor.last_alexa')) %}
+    {%- for s in expand('group.indoor_thermometers')|map(attribute = 'entity_id') | list %}
+      {% if area_name(s) == echo_area %}
+      The temperature in the {{ area_name(s)|lower }} is {{states(s)}} degrees Farenheit
+      {% endif %}
+    {% endfor %}
+```
+
 ---
 ##  Selecting bluetooth speakers for Alexa output
 While the components source_list only lists input (bluetooth devices that can stream sound to the Alexa device), you can call the select_source service to connect to any previously paired Bluetooth Speaker. Switching it back to "Local Speaker" disconnects it again.
