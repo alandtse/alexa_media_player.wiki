@@ -756,7 +756,7 @@ Some recent Echo devices include an integrated temperature sensor and the abilit
 4. Check the box for "Include devices connected via Echo"
 5. Press "Submit"
 
-This will add new entities for each temperature sensor and light detected. Temperature sensors will be associated to the Echo device directly and should have a name of "[Echo name] Temperature". Lights entities will be not be associated with the Echo device and should have a name that matches their current name in the Alexa app.
+This will add new entities for each temperature sensor and light detected. Temperature sensors will be associated to the Echo device directly and should have a name of "[Echo name] Temperature". Light entities will _not_ be associated with the Echo device and should have a name that matches their current name in the Alexa app.
 
 ### Limitations
 1. This will add devices connected directly to your Echo device. It will NOT add smart devices connected to Alexa via Skills.
