@@ -49,7 +49,6 @@ Welcome to the alexa media player wiki! Please help us update this if you see er
 - [Guides](#guides)
   * [In German](#in-german)
   * [In English](#in-english)
-<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
 # What This Is
 
