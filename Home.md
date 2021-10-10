@@ -48,7 +48,7 @@ Welcome to the alexa media player wiki! Please help us update this if you see er
       - [Limitations](#limitations)
 - [Guides](#guides)
   * [In German](#in-german)
-
+  * [In English](#in-english)
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
 # What This Is
@@ -784,3 +784,5 @@ If you wish to uninstall this integration:
 
 ## In German
 There is a video tutorial how to install and configure this component available in german at youtube: https://youtu.be/giyo6Pv3GLo
+## In English
+Here is a YouTube Play list by 3ATIVE for: Setup (install) | Controlling devices (Node-Red) | advanced TTS and more: https://www.youtube.com/playlist?list=PLWRTMby105biP9gE08iGLab1FP6n7_mka
