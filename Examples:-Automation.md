@@ -72,6 +72,25 @@ remco_home:
 
 ---
 ## Last Alexa Sensor
+Setting up your own last_alexa sensor is no longer needed for TTS notifications. You can simply set your service to `notify.alexa_media_last_called`
+
+### Example Notification Automation using `notify.alexa_media_last_called`
+
+```yaml
+  - alias: "Alexa: Jug is Hot"
+    initial_state: 'on'
+    trigger:
+    - platform: state
+      entity_id: switch.kettle_power
+      to: "off"
+    action:
+      - service: notify.alexa_media_last_called
+        data:
+          message: "Jug Boiled. It's Your turn to make it."
+          data:
+            type: announce
+```
+
 
 By using information provided by your Alexa devices, we can create a sensor to know which device was the last one spoken to.
 First you will need to create a [group](https://www.home-assistant.io/integrations/group/) in your configuration.yaml file containing all your Alexa devices.
@@ -109,26 +128,6 @@ template:
         {% endif %}
         {% endfor -%}
 ```
-### Example Notification Automation using Last Alexa sensor
-
-```yaml
-  - alias: "Alexa: Jug is Hot"
-    initial_state: 'on'
-    trigger:
-    - platform: state
-      entity_id: switch.kettle_power
-      to: "off"
-    action:
-      - service: notify.alexa_media
-        data:
-          target: '{{ states('sensor.last_alexa') }}'
-          message: "Jug Boiled its Your turn to make it."
-          data:
-            type: announce
-            method: all 
-```
-
-
 
 
 ---
@@ -157,10 +156,8 @@ This is the automation
   action:
   - service: alexa_media.update_last_called  #this will force update the last Alexa attribute used by the sensor
   - delay: 00:00:01  # you may need to increase this value if you dont get the response on the echo you asked the question
-  - service: notify.alexa_media
-    data_template:
-      target: 
-        -  '{{ states.sensor.last_alexa.state }}' 
+  - service: notify.alexa_media_last_called
+    data:
       data:
         type: tts
       message: >-
@@ -194,16 +191,16 @@ You can do this with [emulated_hue](https://www.home-assistant.io/components/emu
 
 Once the light is exposed and you can turn it on/off, etc with your voice start the next steps
 
-Use the alexa app to create a routine
-Click + to create a new routine
-Click the + next to "when this happens"
-Click on Voice and enter what you want to say.  For example "Alexa, give me the surf report"
-Then click on add action
-I recommend you add a step for "Alexa Says" and enter a short phrase "Let me check for you" is good example
-Then add another step
-Smart Home --> Control Device --> Select your Alexa Dummy Light and then select brightness
-Select a value from 1 to 100, the number will correlate to the automation above
-Click Save, give it a few minutes, and try it out.
+1. Use the Alexa app to create a routine
+2. Click + to create a new routine
+3. Click the + next to "when this happens"
+4. Click on Voice and enter what you want to say.  For example "Alexa, give me the surf report"
+5. Then click on add action
+6. I recommend you add a step for "Alexa Says" and enter a short phrase "Let me check for you" is good example
+7. Then add another step
+8. Smart Home --> Control Device --> Select your Alexa Dummy Light and then select brightness
+9. Select a value from 1 to 100, the number will correlate to the automation above
+10. Click Save, give it a few minutes, and try it out.
 
 Good uses of this would be to get temp info of a sensor, distance/time to a location using a waze/google sensor, tides, doors open/closed, etc.
 
@@ -348,7 +345,7 @@ variables:
 
 ---
 ## Room Aware Scripts Using Areas
-The expansion of Areas in Home Assistant 2021.9 allows templates with the same function as [Room Aware Alexa Routines](#room-aware-alexa-routines) and [Room Aware Live Sensor Reports](#room-aware-live-sensor-reports) but with reduced maintenance needs. When adding new devices the scripts do not need to be updated manually like previous methods. You will only have to add new entities to their respective groups and assign areas to them:
+The expansion of the Areas integration in Home Assistant 2021.9 allows templates with the same function as [Room Aware Alexa Routines](#room-aware-alexa-routines) and [Room Aware Live Sensor Reports](#room-aware-live-sensor-reports) but with reduced maintenance needs. When adding new devices the scripts do not need to be updated manually like previous methods. You will only have to add new entities to their respective groups and assign areas to them:
 
 ### Area Aware Lights
 ```yaml
