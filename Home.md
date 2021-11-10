@@ -361,29 +361,30 @@ Additional attribute to tell you if the Alexa device is online (extremely useful
 
 ## Last called device 
 
-(versions >= 0.10.0)
-
 **As of >= 3.6.0, a notify target will be created automatically `notify.alexa_media_last_called`.**
 
 Each device will report whether it is the `last_called` for a specific Alexa account with the attribute `last_called`, the timestamp `last_called_timestamp`, and command `last_called_summary` (summary in versions >= 3.5.0). This allows us to identify the device that was called according to the Alexa Activities API.
 
 
-<summary>Here is an example to create a sensor based off the `last_called` attribute.</summary>
+<summary>For basic TTS notifications you do not need to create your own sensor, but it can be useful for other purposes.</summary>
 
-### Creating sensor.last_alexa
+### Send a TTS to the last called Alexa device:
 
+In scripts.yaml:
 ```yaml
-- platform: template
-  sensors:
-    last_alexa:
-      entity_id:
-        - media_player.YOUR_ECHO_1
-        - media_player.YOUR_ECHO_2
-      value_template: >
-        {{ states.media_player | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
+alexa_tts:
+  sequence:
+    - service: notify.alexa_media_last_called
+      data:
+        message: "YOUR MESSAGE"
+        data:
+          type: "tts"
 ```
-Home Assistant 115.x breaking changes - "remove entity_id option from your templates, as it is now deprecated."<br>
-An easy fix is to create a group of your alexa devices and then use a template sensor to evaluate the group.
+
+### Setting Up a Last Alexa Sensor
+
+First, you will need to create a group of your Alexa devices.
+
 ```yaml
 group:
   echos:
@@ -394,22 +395,25 @@ group:
       - media_player.his_echo_show
       - media_player.her_echo_show
 ```
+
+Then, use a template sensor to evaluate the group.
+
 ```yaml
-- platform: template
-  sensors:
-    last_alexa:
-      value_template: >
-        {{ expand(states.group.echos) | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
+template:
+  sensor:
+    - name: last_alexa
+      state: >
+        {{ expand('group.echos') | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
 ```
 
 If you have older echo devices where "last called" returns undefined or you are using more than one Amazon account use the following template sensor to evaluate the group.
 
 ```yaml
-- platform: template
-  sensors:
-    last_alexa:
-      value_template: >
-        {% for echo in (expand(states.group.echos) | selectattr('attributes.last_called_timestamp') | 
+template:
+  sensor:
+    - name: last_alexa
+      state: >
+        {% for echo in (expand('group.echos') | selectattr('attributes.last_called_timestamp') | 
         sort(attribute='attributes.last_called_timestamp', reverse=true)) %}
         {% if loop.first %}
         {{ echo.entity_id }}
@@ -426,34 +430,13 @@ alexa_set_volume:
   sequence:
     - service: media_player.volume_set
       data_template:
-        entity_id: "{{ states.sensor.last_alexa.state }}"
+        entity_id: "{{ states('sensor.last_alexa') }}"
         volume_level: >
           {% if is_state("sensor.last_alexa", "media_player.echo_dot_second_gen") %}
             0.5
           {% else %}
             0.3
           {% endif %}
-```
-
-### Send a tts to the last called alexa device:
-
-Call this script in your automation. Turn on an input boolean or a dummy bulb with an alexa routine and use this as trigger for your automation.
-
-Note: I am not sure if the delays are necessary.
-
-In script.yaml:
-```yaml
-alexa_tts:
-  sequence:
-    - service: script.turn_on
-      entity_id: script.alexa_set_volume
-    - delay: "00:00:01"
-    - service: notify.alexa_media
-      data_template:
-        target: "{{ states.sensor.last_alexa.state }}"
-        message: "YOUR MESSAGE"
-        data:
-          type: "tts"
 ```
 
 Here is an example how the automation could look like:
@@ -535,11 +518,11 @@ Supported sequences (may be region specific):
 
 Follow these [instructions](../wiki/Sequence-Discovery) to discover more sequences and please update this list!
 
-## Automation routines 
+## Alexa Routines 
 
 (versions >= 1.0.0)
 
-Running Alexa automation routines is now supported. Routines are tasks you can trigger through the Alexa App.
+Running Alexa Routines is now supported. Routines are automations setup inside the Alexa App.
 Please create them using the Alexa [app](https://www.amazon.com/gp/help/customer/display.html?nodeId=G202200080) and ensure they are **enabled**. This is now exposed through the media_player.play_media service when the `media_content_type` is set to `routine`
 Example json:
 
@@ -554,12 +537,6 @@ Example json:
 Example script to use a Routine called Radio Paradise that is set to play the radio station Radio Paradise from TuneIn on All Speakers
 
 ```yaml
-
-#this needs to go in the customize.yaml
-customize:
-  script.radioparadise:
-    friendly_name: Start Playing
-    icon: mdi:play
 
 script:
   radioparadise:
