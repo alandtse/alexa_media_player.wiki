@@ -269,11 +269,13 @@ Sounds are also available using the `media_player.play_media` service.
 Script sample:
 
 ```yaml
+###scripts.yaml
 door_bell_alexa:
   sequence:
     - service: media_player.play_media
-      data:
+      target:
         entity_id: media_player.guest_room
+      data:
         media_content_type: sound
         media_content_id: amzn_sfx_doorbell_chime_01
 ```
@@ -366,12 +368,13 @@ Additional attribute to tell you if the Alexa device is online (extremely useful
 Each device will report whether it is the `last_called` for a specific Alexa account with the attribute `last_called`, the timestamp `last_called_timestamp`, and command `last_called_summary` (summary in versions >= 3.5.0). This allows us to identify the device that was called according to the Alexa Activities API.
 
 
-<summary>For basic TTS notifications you do not need to create your own sensor, but it can be useful for other purposes.</summary>
+<summary>For basic TTS notifications you do not need to create your own sensor, but it can be useful for other purposes like room-aware lighting or sensor reports.</summary>
 
 ### Send a TTS to the last called Alexa device:
 
-In scripts.yaml:
 ```yaml
+###scripts.yaml
+
 alexa_tts:
   sequence:
     - service: notify.alexa_media_last_called
@@ -386,6 +389,7 @@ alexa_tts:
 First, you will need to create a group of your Alexa devices.
 
 ```yaml
+###configuration.yaml
 group:
   echos:
     name: Echomania
@@ -399,38 +403,44 @@ group:
 Then, use a template sensor to evaluate the group.
 
 ```yaml
+###configuration.yaml
+
 template:
-  sensor:
-    - name: last_alexa
-      state: >
-        {{ expand('group.echos') | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
+  - sensor:
+      - name: last_alexa
+        state: >
+          {{ expand('group.echos') | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
 ```
 
 If you have older echo devices where "last called" returns undefined or you are using more than one Amazon account use the following template sensor to evaluate the group.
 
 ```yaml
+###configuration.yaml
+
 template:
-  sensor:
-    - name: last_alexa
-      state: >
-        {% for echo in (expand('group.echos') | selectattr('attributes.last_called_timestamp') | 
-        sort(attribute='attributes.last_called_timestamp', reverse=true)) %}
-        {% if loop.first %}
-        {{ echo.entity_id }}
-        {% endif %}{% endfor -%}
+  - sensor:
+      - name: last alexa
+        state: >
+          {% for echo in (expand('group.echos') | selectattr('attributes.last_called_timestamp') | 
+          sort(attribute='attributes.last_called_timestamp', reverse=true)) %}
+          {% if loop.first %}
+          {{ echo.entity_id }}
+          {% endif %}{% endfor -%}
 ```
 ### Setting the volume for the last called device at a certain level
 
-This can be useful, if you want to set up different volume levels for different echos. For example the echo dot second gen is much quieter at volume 0.3 than a echo dot third gen. So you probably want to set a higher volume for the second gen echo dot.
+This can be useful, if you want to set up different volume levels for different echos. For example the Echo dot 2nd gen is much quieter at volume 0.3 than an Echo dot 3rd gen. So you probably want to set a higher volume for the 2nd gen Echo dot.
 
-In script.yaml
 
 ```yaml
+###scripts.yaml
+
 alexa_set_volume:
   sequence:
     - service: media_player.volume_set
-      data_template:
+      target:
         entity_id: "{{ states('sensor.last_alexa') }}"
+      data:
         volume_level: >
           {% if is_state("sensor.last_alexa", "media_player.echo_dot_second_gen") %}
             0.5
@@ -442,6 +452,8 @@ alexa_set_volume:
 Here is an example how the automation could look like:
 
 ```yaml
+###automations.yaml
+
 - alias: Alexa Routine TTS
   initial_state: "on"
   trigger:
@@ -450,7 +462,7 @@ Here is an example how the automation could look like:
     to: "on"
   condition:
     - condition: template
-      value_template: "{{ states.light.alexa_dummy_bulb.attributes.brightness == (1 * 255)//100 }}" # Replace 1 by the percentage you set in the alexa app
+      value_template: "{{ states.light.alexa_dummy_bulb.attributes.brightness == (1 * 255)//100 }}" # Replace 1 with the percentage you set in the Alexa app
   action:
     - delay:
         seconds: 0.5
@@ -458,7 +470,7 @@ Here is an example how the automation could look like:
     - delay:
         seconds: 0.5
     - service: homeassistant.turn_on
-      data_template:
+      target:
         entity_id: >
           {% if is_state("binary_sensor.some_state", "on") %}
             script.some_state_on_tts
@@ -547,7 +559,8 @@ script:
       data:
         media_content_id: Radio Paradise # Routine name in Alexa app, this is set to play on All Speakers
         media_content_type: routine
-      entity_id: media_player.den_echo_dot # need to select a default player
+      target:
+        entity_id: media_player.den_echo_dot # need to select a default player
     mode: single
 ```
 
@@ -577,13 +590,14 @@ title: Radio Paradise
     platform: state
     entity_id: input_boolean.start_my_car
     to: "on"
-
+  condition: []
   action:
     - service: media_player.play_media
       data:
-        entity_id: media_player.my_echo_dot
         media_content_id: <Skill ID>
         media_content_type: skill
+      target:
+        entity_id: media_player.my_echo_dot
 ```
 
 You can find skill ID's by inspecting the JSON when navigating to https://alexa.amazon.com and clicking on skills.
@@ -717,6 +731,7 @@ Alexa has a hard limit of 50 per request, but you can select fewer.
   trigger:
     platform: time_pattern
     minutes: '/15'
+  condition:[]
   action:
     - service: alexa_media.clear_history
 ```
