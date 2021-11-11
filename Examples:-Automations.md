@@ -1,9 +1,8 @@
 ## Guides
 * [Text to Speech (TTS)](#text-to-speech-tts)
-* [Last Alexa Sensor](#last-alexa-sensor)
-* [Live Sensor Reports](#live-sensor-reports)
 * [Activating Alexa Routines](#activating-alexa-routines)
 * [Activating Alexa Sequence Commands](#activating-alexa-sequence-commands)
+* [Live Sensor Reports](#live-sensor-reports)
 * [Room Aware Alexa Routines](#room-aware-alexa-routines)
 * [Room Aware Live Sensor Reports](#room-aware-live-sensor-reports)
 * [Room Aware Scripts Using Areas](#room-aware-scripts-using-areas)
@@ -14,7 +13,7 @@
 ## Text to Speech (TTS)
 
 ### Basic Script Example
-_(Be aware that using "type: announce" will cause Alexa to make a "ding" sound before speaking, while using "type: tts" will cause Alexa to speak right away)_
+_(Be aware that using "type: announce" will cause Alexa to make a "ding" sound before speaking, while using "type: tts" will cause Alexa to speak right away. If you use the everywhere speaker group as your target, you must use "type: announce".)_
 ```yaml
 doorbell:
   sequence:
@@ -70,67 +69,62 @@ remco_home:
         outside it is {{ states("sensor.weather_temperature") }} degrees.'
 ```
 
+
 ---
-## Last Alexa Sensor
-Setting up your own last_alexa sensor is no longer needed for TTS notifications. You can simply set your service to `notify.alexa_media_last_called`
+## Activating Alexa Routines
+Any Routines you create in the Alexa app can be triggered by Home Assistant. 
 
-### Example Notification Automation using `notify.alexa_media_last_called`
+_Make sure to use `media_content_type: routine` and that the value for `media_content_id:` matches the name of your Routine in the 
+Alexa App exactly (case, spacing, and punctuation)._
 
+scripts.yaml
 ```yaml
-  - alias: "Alexa: Jug is Hot"
-    initial_state: 'on'
-    trigger:
-    - platform: state
-      entity_id: switch.kettle_power
-      to: "off"
-    action:
-      - service: notify.alexa_media_last_called
-        data:
-          message: "Jug Boiled. It's Your turn to make it."
-          data:
-            type: announce
+remco_awake:
+  alias: Remco woke up
+  sequence:
+  - service: media_player.play_media
+    data:
+      media_content_id: remcowakeup
+      media_content_type: routine
+    target:
+      entity_id: media_player.upstairs
+  - wait_template: '{{ is_state("sensor.broadlink_s1c_living_room_door", "open") }}'
+  - service: media_player.play_media
+    data:
+      media_content_id: "I've Gone Downstairs"
+      media_content_type: routine
+    target:
+      entity_id: media_player.downstairs
+    
 ```
 
+---
+## Activating Alexa Sequence Commands
+Look for available sequences in [Sequence commands](https://github.com/custom-components/alexa_media_player/wiki#sequence-commands-versions--100)
+This is case sensitive, so copy it exactly as it is in the list.
 
-By using information provided by your Alexa devices, we can create a sensor to know which device was the last one spoken to.
-First you will need to create a [group](https://www.home-assistant.io/integrations/group/) in your configuration.yaml file containing all your Alexa devices.
-
+automation.yaml
 ```yaml
-group:
-  echos:
-    name: Echomania
-    entities:
-      - media_player.this_echo
-      - media_player.that_echo
-      - media_player.his_echo_show
-      - media_player.her_echo_show
+- id: Remco_welcome_home
+  trigger:
+  - platform: state
+    entity_id: device_tracker.remco
+    to: home
+  action:
+  - wait_template: '{{ is_state("sensor.broadlink_s1c_sliding_door", "open") }}'
+  - data:
+      entity_id: media_player.downstairs
+      media_content_id: Alexa.ImHome.Play
+      media_content_type: sequence
+    service: media_player.play_media
+  condition: []
 ```
-You have two options when creating a [template sensor](https://www.home-assistant.io/integrations/template#state-based-template-sensors).
-
-Option 1: This works for most standard use cases.
-```yaml
-template:
-  - sensor:
-      name: "Last Alexa"
-      state: >
-        {{ expand('group.echos') | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
-```
-Option 2: If you are using more than one Amazon account use the following to compare timestamps. When using this method it may be necessary to call the homeassistant.update_entity service on the sensor in your automation before calling the desired Alexa function.
-
-```yaml
-template:
-  sensor:
-    - name: "Last Alexa Timestamp"
-      state: >
-        {{ expand('group.echos') | selectattr('attributes.last_called_timestamp') | map(attribute='entity_id') | first }}
-```
-
-
 ---
 ## Live Sensor Reports
-Using the [Last Alexa Sensor](#last-alexa-sensor) and Alexa routines to have Alexa provide information about your HA sensors.
+Combine the [Last Alexa Sensor](https://github.com/custom-components/alexa_media_player/wiki#last-called-device) and Alexa Routines to have Alexa provide information about your HA sensors.
 
-Put this in your configuration.yaml. If you have a lights.yaml, put this there.
+Put this in your configuration.yaml:
+
 ```yaml
 light:
   - platform: template
@@ -141,7 +135,8 @@ light:
         turn_off:
         set_level:
 ```
-This is the automation
+
+automations.yaml
 ```yaml
 - alias: "Alexa Report"
   trigger:
@@ -182,8 +177,8 @@ This is the automation
     entity_id: light.alexa_virtual
 ```
 
-You need to then expose the "light.alexa_virtual" to your alexas.  This is the same as exposing any HA device to your alexa's and not directly related to this component.
-You can do this with [emulated_hue](https://www.home-assistant.io/components/emulated_hue/), haaska, or the HA cloud.
+You need to then expose the "light.alexa_virtual" to your Alexas.  This is the same as exposing any HA device to your Alexa's and not directly related to this component.
+You can do this with [emulated_hue](https://www.home-assistant.io/components/emulated_hue/), haaska, or Nabu Casa/Home Assistant Cloud.
 
 Once the light is exposed and you can turn it on/off, etc with your voice start the next steps
 
@@ -201,53 +196,8 @@ Once the light is exposed and you can turn it on/off, etc with your voice start 
 Good uses of this would be to get temp info of a sensor, distance/time to a location using a waze/google sensor, tides, doors open/closed, etc.
 
 ---
-## Activating Alexa Routines
-First make a routine in the Alexa App. Make the invocation, the same phrase you want to use in the _media_content_id:_.
-You can let Alexa read your flash briefing, news, traffic, the weather, your next calendar event, random/custom phrases and all other features available in the Alexa App under Routines. With the _entity_id_ , you can set wich echo will carry out the routine.
-
-scripts.yaml
-```yaml
-remco_awake:
-  alias: Remco woke up
-  sequence:
-  - data:
-      entity_id: media_player.upstairs
-      media_content_id: remcowakeup
-      media_content_type: routine
-    service: media_player.play_media
-  - wait_template: '{{ is_state("sensor.broadlink_s1c_living_room_door", "open") }}'
-  - data:
-      entity_id: media_player.downstairs
-      media_content_id: remcodownstairs
-      media_content_type: routine
-    service: media_player.play_media
-```
-
----
-## Activating Alexa Sequence Commands
-Look for available sequences in [Sequence commands](https://github.com/custom-components/alexa_media_player/wiki#sequence-commands-versions--100)
-This is case sensitive, so copy it exactly as it is in the list.
-
-automation.yaml
-```yaml
-- id: Remco_welcome_home
-  trigger:
-  - platform: state
-    entity_id: device_tracker.remco
-    to: home
-  action:
-  - wait_template: '{{ is_state("sensor.broadlink_s1c_sliding_door", "open") }}'
-  - data:
-      entity_id: media_player.downstairs
-      media_content_id: Alexa.ImHome.Play
-      media_content_type: sequence
-    service: media_player.play_media
-  condition: []
-```
-
----
 ## Room Aware Alexa Routines
-If you have an echo in every room you can use the [Last Alexa Sensor](#last-alexa-sensor) to turn lights or switches on or off in the room you are currently in.
+Use the [Last Alexa Sensor](#last-alexa-sensor) to turn lights or switches on or off in the room you are currently in.
 
 ### Alexa Routines
 Here are four variations of `turn on the lights` routines you may like to setup.
@@ -260,7 +210,7 @@ Here are four variations of `turn on the lights` routines you may like to setup.
 Don't forget to add the "off" Alexa Routines as well. You could setup more routines for on/off, open/close, raise/lower... you get the idea.
 
 ### Home Assistant Scripts
-In your Alexa app match your Alexa Routines to following scripts. (Using `homeassistant.turn_on` allows you to turn on both `light.`, `switch.`, and `group.` entities.)
+In your Alexa app match your Alexa Routines to following scripts. (Using `homeassistant.turn_on` allows you to turn on `light.`, `switch.`, `script.`, and `group.` entities.)
 
 scripts.yaml
 ```yaml
@@ -307,7 +257,7 @@ alexa_turn_off_the_lights:
 
 ---
 ## Room Aware Live Sensor Reports
-Using the [Last Alexa Sensor](#last-alexa-sensor) and Alexa routines, scripts can be extended to get room-specific sensor values using the same trigger phrase throughout the house.
+Using the [Last Alexa Sensor](#last-alexa-sensor) and Alexa Routines, scripts can be extended to get room-specific sensor values using the same trigger phrase throughout the house.
 
 scripts.yaml
 ```yaml
@@ -350,20 +300,8 @@ alexa_turn_on_the_lights:
   alias: Alexa Turn On Area Lights
   sequence:
   - service: light.turn_on
-    data: {}
-    target:
-      area_id: '{{my_area}}'
-  variables:
-    my_area: >-
-      {% set ns = namespace(my_lights = []) %}
-      {%- set echo_area = area_id(states('sensor.last_alexa')) -%}
-      {%- for s in states.light | map(attribute='entity_id') | list -%}
-        {%- if area_id(s) == echo_area -%}
-          {% set ns.my_lights = ns.my_lights + ['{}'.format(area_id(s)) ] -%}
-        {%- endif %}
-      {% endfor %}
-      {% set active = ns.my_lights| unique | first %}
-      {{active}}
+    data:
+      area_id: '{{area_id(states('sensor.last_alexa'))}}'
   mode: single
 
 # "Alexa, turn off the lights"
@@ -371,20 +309,8 @@ alexa_turn_off_the_lights:
   alias: Alexa Turn Off Area Lights
   sequence:
   - service: light.turn_off
-    data: {}
-    target:
-      area_id: '{{my_area}}'
-  variables:
-    my_area: >-
-      {% set ns = namespace(my_lights = []) %}
-      {%- set echo_area = area_id(states('sensor.last_alexa')) -%}
-      {%- for s in states.light | map(attribute='entity_id') | list -%}
-        {%- if area_id(s) == echo_area -%}
-          {% set ns.my_lights = ns.my_lights + ['{}'.format(area_id(s)) ] -%}
-        {%- endif %}
-      {% endfor %}
-      {% set active = ns.my_lights| unique | first %}
-      {{active}}
+    data:
+      area_id: '{{area_id(states('sensor.last_alexa'))}}'
   mode: single
 ```
 
@@ -423,45 +349,53 @@ alexa_connect_kitchen_speaker:
   sequence:
     - service: media_player.select_source
       data:
-        entity_id: media_player.echo_living_room
         source: "Kitchen Speaker."
+      target:
+        entity_id: media_player.echo_living_room
 alexa_disconnect_kitchen_speaker:
   sequence:
     - service: media_player.select_source
       data:
-        entity_id: media_player.echo_living_room
         source: "Local Speaker."
+      target:
+        entity_id: media_player.echo_living_room
 ```
 
 ---
 ##  Time remaining announcements for timers
-This automation will announce the time remaining on a timer at 5 minute intervals, if the timer is for longer than 5 minutes.
 
 ```yaml
 - id: timer_announcement
   alias: Timer Announcement
+  description: 'Announce the time remaining on a timer at 5 minute intervals, if the timer is for longer than 5 minutes.'
   trigger:
     - platform: template
       value_template: >
-       {%- if states.sensor.kitchen_next_timer.state != "unavailable" -%}
-       {%- set sorted_active = states.sensor.kitchen_next_timer.attributes.sorted_active | from_json -%}
-       {%- set duration = (sorted_active[0][1].remainingTime / 60000) | round(0) -%}
-       {%- set remaining = (((as_timestamp(states.sensor.kitchen_next_timer.state) - as_timestamp(states.sensor.time.last_changed)) / 60) | int) -%}
-       {{ duration > 5 and remaining != duration and remaining != 0 and remaining % 5 == 0 }}
-       {%- endif -%}
+        {% if not is_state('sensor.kitchen_next_timer', "unavailable") -%}
+        {%- set sorted_active = state_attr('sensor.kitchen_next_timer', 'sorted_active') | from_json -%}
+        {%- set duration = (sorted_active[0][1].originalDurationInMillis / 60000)|int %}
+        {% set remaining = ((as_datetime(states('sensor.kitchen_next_timer')) - states.sensor.time.last_changed|as_local).seconds // 60) -%}
+        {{ duration > 5 and remaining != duration and remaining != 0 and remaining % 5 == 0 }}
+        {% endif -%}
   action:
     - service: notify.alexa_media_kitchen
       data:
-        message: >-
-          {%- if states.sensor.kitchen_next_timer.state != "unavailable" -%}
-          {%- set sorted_active = states.sensor.kitchen_next_timer.attributes.sorted_active | from_json -%}
-          {%- set duration = (sorted_active[0][1].remainingTime / 60000) | round(0) -%}
-          {%- set remaining = (((as_timestamp(states.sensor.kitchen_next_timer.state) - as_timestamp(now())) / 60) | int) -%}
-          You have {{ remaining }} {{ "minutes" if duration > 1 else "minute" }} left on your {{ duration }} minute timer.
-          {%- endif -%}
+        message: >
+          You have {{ time_remaining }} {{ "minutes" if time_remaining > 1 else "minute" }} left on your {{ timer_duration }} minute timer.
         data:
           type: announce
           method: all
+  mode: single
+  variables:
+    timer_duration: >
+      {% if not is_state('sensor.kitchen_next_timer', "unavailable") -%}
+      {%- set sorted_active = state_attr('sensor.kitchen_next_timer', 'sorted_active') | from_json -%}
+      {{ (sorted_active[0][1].originalDurationInMillis / 60000)|int }}
+      {% endif %}
+    time_remaining: >
+      {% if not is_state('sensor.kitchen_next_timer', "unavailable")-%}
+      {{ ((as_datetime(states('sensor.kitchen_next_timer')) - states.sensor.time.last_changed|as_local).seconds // 60) }}
+      {% endif %}
 ```
 (Replace **sensor.kitchen_next_timer** and **notify.alexa_media_kitchen** as required for your setup.)
 
