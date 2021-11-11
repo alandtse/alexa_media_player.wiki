@@ -392,7 +392,7 @@ First, you will need to create a group of your Alexa devices.
 ###configuration.yaml
 group:
   echos:
-    name: Echomania
+    name: All Echos
     entities:
       - media_player.this_echo
       - media_player.that_echo
@@ -400,7 +400,7 @@ group:
       - media_player.her_echo_show
 ```
 
-Then, use a template sensor to evaluate the group.
+Then, use a [template sensor](https://www.home-assistant.io/integrations/template#state-based-template-sensors) to evaluate the group. You have two options when creating your template sensor. The first will work for most users:
 
 ```yaml
 ###configuration.yaml
@@ -412,7 +412,7 @@ template:
           {{ expand('group.echos') | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
 ```
 
-If you have older echo devices where "last called" returns undefined or you are using more than one Amazon account use the following template sensor to evaluate the group.
+If you are using more than one Amazon account use the following template sensor to evaluate the group based on timestamp data:
 
 ```yaml
 ###configuration.yaml
@@ -421,15 +421,15 @@ template:
   - sensor:
       - name: last alexa
         state: >
-          {% for echo in (expand('group.echos') | selectattr('attributes.last_called_timestamp') | 
-          sort(attribute='attributes.last_called_timestamp', reverse=true)) %}
-          {% if loop.first %}
-          {{ echo.entity_id }}
-          {% endif %}{% endfor -%}
+          {{ expand('group.echos') | selectattr('attributes.last_called_timestamp') | map(attribute='entity_id') | first }}
 ```
-### Setting the volume for the last called device at a certain level
 
-This can be useful, if you want to set up different volume levels for different echos. For example the Echo dot 2nd gen is much quieter at volume 0.3 than an Echo dot 3rd gen. So you probably want to set a higher volume for the 2nd gen Echo dot.
+<details>
+<summary>Examples</summary>
+
+#### Using a script to set the volume for the last called device
+
+This can be useful if you want to set up different default volume levels for different echos. For example the Echo dot 2nd gen. is much quieter at volume 0.3 than an Echo dot 3rd gen. So you probably want to set a higher volume for the 2nd gen. Echo dot.
 
 
 ```yaml
@@ -449,7 +449,7 @@ alexa_set_volume:
           {% endif %}
 ```
 
-Here is an example how the automation could look like:
+Automation example using a [light template](https://github.com/custom-components/alexa_media_player/wiki/Examples:-Automation#live-sensor-reports):
 
 ```yaml
 ###automations.yaml
@@ -478,6 +478,8 @@ Here is an example how the automation could look like:
             script.some_state_off_tts
           {% endif %}
 ```
+
+Further [Examples](https://github.com/custom-components/alexa_media_player/wiki/Examples:-Automation#guides)
 
 </details>
 
