@@ -367,8 +367,7 @@ Additional attribute to tell you if the Alexa device is online (extremely useful
 
 Each device will report whether it is the `last_called` for a specific Alexa account with the attribute `last_called`, the timestamp `last_called_timestamp`, and command `last_called_summary` (summary in versions >= 3.5.0). This allows us to identify the device that was called according to the Alexa Activities API.
 
-
-<summary>For basic TTS notifications you do not need to create your own sensor, but it can be useful for other purposes like room-aware lighting or sensor reports.</summary>
+For basic TTS notifications you do not need to create your own sensor, but it can be useful for other purposes like [room-aware lighting](https://github.com/custom-components/alexa_media_player/wiki/Examples:-Automations#room-aware-scripts-using-areas) or [sensor reports](https://github.com/custom-components/alexa_media_player/wiki/Examples:-Automations#room-aware-live-sensor-reports).
 
 ### Send a TTS to the last called Alexa device:
 
