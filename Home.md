@@ -527,6 +527,7 @@ Supported sequences (may be region specific):
 - Alexa.Calendar.PlayTomorrow
 - Alexa.Calendar.PlayToday
 - Alexa.Calendar.PlayNext
+- Alexa.Date.Play
 - Alexa.CleanUp.Play
 - Alexa.ImHome.Play
 
