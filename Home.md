@@ -12,6 +12,7 @@ Welcome to the alexa media player wiki! Please help us update this if you see er
       - [I Heart Radio](#i-heart-radio)
       - [Tunein](#tunein)
       - [SAAVN (JIOSAAVN)](#saavn--jiosaavn-)
+      - [SiriusXM](#siriusxm)
     + [Play in Alexa groups](#play-in-alexa-groups)
     + [Shuffle Play](#shuffle-play)
     + [Timer](#timer)
@@ -180,6 +181,16 @@ _Try using a custom command instead :)_
   "entity_id": "media_player.guest_room",
   "media_content_id": "Madras Melodies",
   "media_content_type": "SAAVN"
+}
+```
+
+#### SiriusXM
+
+```
+{
+  "entity_id": "media_player.guest_room",
+  "media_content_id": "Big 40 Countdown",
+  "media_content_type": "SIRIUSXM"
 }
 ```
 
