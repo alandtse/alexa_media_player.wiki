@@ -542,7 +542,7 @@ Supported sequences (may be region specific):
 - Alexa.CleanUp.Play
 - Alexa.ImHome.Play
 
-Follow these [instructions](../wiki/Sequence-Discovery) to discover more sequences and please update this list!
+Follow these [instructions](../wiki/Developers%3A-Sequence-Discovery) to discover more sequences and please update this list!
 
 ## Alexa Routines 
 
