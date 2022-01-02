@@ -26,8 +26,7 @@ doorbell:
       data:
         type: tts
       message: 'Ding-dong. Someone is at the door.'
-    target:
-      entity_id:
+      target:
         - media_player.downstairs
         - media_player.upstairs
 ```
@@ -47,8 +46,7 @@ doorbell:
       data:
         type: announce
       message: 'Yo Remco.. The washing machine is finished. Get off the couch.'
-    target: 
-      entity_id:
+      target:
         - media_player.downstairs
         - media_player.upstairs
 ```
@@ -61,8 +59,8 @@ remco_home:
     timeout: 00:08:00
   - delay: 00:00:12
   - service: notify.alexa_media
-    target: media_player.downstairs
     data:
+      target: media_player.downstairs
       data:
         type: announce
       message: 'Hello Remco. Welcome home. Cherry is {% if is_state("device_tracker.cherry",
