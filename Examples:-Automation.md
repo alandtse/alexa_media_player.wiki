@@ -25,10 +25,11 @@ doorbell:
     data:
       data:
         type: tts
-      target: 
+      message: 'Ding-dong. Someone is at the door.'
+    target:
+      entity_id:
         - media_player.downstairs
         - media_player.upstairs
-      message: 'Ding-dong. Someone is at the door.'
 ```
 
 ### Basic notification automation 
@@ -45,10 +46,11 @@ doorbell:
     data:
       data:
         type: announce
-      target: 
+      message: 'Yo Remco.. The washing machine is finished. Get off the couch.'
+    target: 
+      entity_id:
         - media_player.downstairs
         - media_player.upstairs
-      message: 'Yo Remco.. The washing machine is finished. Get off the couch.'
 ```
 ### Example script using templated message:
 ```yaml
@@ -59,10 +61,10 @@ remco_home:
     timeout: 00:08:00
   - delay: 00:00:12
   - service: notify.alexa_media
+    target: media_player.downstairs
     data:
       data:
         type: announce
-      target: media_player.downstairs
       message: 'Hello Remco. Welcome home. Cherry is {% if is_state("device_tracker.cherry",
         "home") -%} also at home. {%- else -%} not at home. {%- endif %} The temperature
         inside is {{ states("sensor.broadlink_sensor_temperature") }} degrees. And
