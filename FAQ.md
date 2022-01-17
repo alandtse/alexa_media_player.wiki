@@ -12,7 +12,7 @@ Amazon may not have enabled this. Does your mobile app work with the language? I
 
 Don't use the HA media player UI. The HA media player works by assuming you can send a local MP3 file to the media player. Amazon does not allow local playback.
 
-You need to use the [[Notification Component]]. If you can code, you can also fix the HA Media player UI.  Alternatively if you need a UI you can use the Lovelace custom-card, [Mini Media Player](https://github.com/kalkih/mini-media-player) to get it working in lovelace. Or you can script it: [[Examples: Broadcasting with a custom card]].
+You need to use the [[Configuration: Notification Component]]. If you can code, you can also fix the HA Media player UI.  Alternatively if you need a UI you can use the Lovelace custom-card, [Mini Media Player](https://github.com/kalkih/mini-media-player) to get it working in lovelace. Or you can script it: [[Examples: Broadcasting with a custom card]].
 
 ## How do I enable debug logging for the component?
 
@@ -84,7 +84,7 @@ Ensure your Alexa domain is appropriate for your region. For example, if you’r
 The component will only work with Alexa devices that are available.
 
 ## I've just upgraded, now TTS isn't working
-The `media_player.alexa_tts` service has been removed in favor of the new [[Notification Component]]. If you're still using alexa_tts, you'll need to update your automations.
+The `media_player.alexa_tts` service has been removed in favor of the new [[Configuration: Notification Component]]. If you're still using alexa_tts, you'll need to update your automations.
 
 ## idna.core.InvalidCodepoint: Codepoint U+201C at position 1 of '“amazon' not allowed
 
