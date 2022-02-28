@@ -794,6 +794,17 @@ sequence:
 mode: single
 icon: mdi:television
 
+alias: Fernseher aus
+sequence:
+  - service: media_player.play_media
+    data:
+      media_content_id: Fernseher aus
+      media_content_type: routine
+    target:
+      entity_id: media_player.fire_tv_cube
+mode: single
+icon: mdi:television-off
+
 alias: Fernseher lauter
 sequence:
   - service: media_player.play_media
