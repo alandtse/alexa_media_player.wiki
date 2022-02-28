@@ -828,6 +828,8 @@ mode: single
 icon: mdi:volume-minus
 ```
 4. Create buttons in the UI to call the scripts
+
+Now you can create a media player interface like this:
 ![grafik](https://user-images.githubusercontent.com/71088451/156053424-04dcc8f8-eb45-4fdd-9de5-c78510cedb94.png)
 
 ## Uninstalling Integration
