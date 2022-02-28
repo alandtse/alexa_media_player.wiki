@@ -42,6 +42,7 @@ Welcome to the alexa media player wiki! Please help us update this if you see er
     + [Delete from certain accounts](#delete-from-certain-accounts)
     + [Delete fewer entries than 50](#delete-fewer-entries-than-50)
     + [Automation example](#automation-example)
+  * [Fire TV (Cube): Controlling external Speakers](#fire-tv-cube-controlling-external-speakers)
   * [Uninstalling Integration](#uninstalling-integration)
   * [In development](#in-development)
     + [Discover and control devices connected to an Echo](#discover-and-control-devices-connected-to-an-echo)
@@ -772,6 +773,51 @@ This will add new entities for each temperature sensor and light detected. Tempe
 3. Only the temperature sensor of an Echo device is currently supported
 4. If you change the state of lights via Alexa routines or via the Alexa app, you may notice a several minute delay before the Home Assistant entity is updated. This is a limitation of the Alexa API.
 5. Alexa supports a limited number of colors and color temperatures. AMP will use the closest possible color to the requested color.
+
+## Fire TV (Cube): Controlling external Speakers
+
+If you are trying to use this plugin to control a Fire TV (Cube) that is connectected to external speakers (i.e. through HDMI => TV => optical out => Receiver), you won't be able to control the volume. The same would be the case if you use the TVs internal speakers.
+
+However, there is a workaround that is usable on the Cube, as it is able control IR devices and also comes with the little "remote blaster":
+1. Make sure you can control your TV (and Receiver) using the Cube (Settings -> Device Control). You will also run through this when connecting your Cube for the first time (or after a factory reset). After completing it, the devices (TV + Receiver, if any) should show up in your Alexa App.
+2. Setup (4) routines for "TV on/off" (Individual device(s)) and "Volume Up/Down" (Fire TV menu) in your Alexa App. Don't use volume steps of 1 or Alexa will ignore most of the commands if you smash the button too fast.
+3. Create scripts to call these routines:
+```yaml
+alias: Fernseher an
+sequence:
+ - service: media_player.play_media
+    data:
+     media_content_id: Fernseher an # name from Alexa App
+      media_content_type: routine
+    target:
+      entity_id: media_player.fire_tv_cube
+mode: single
+icon: mdi:television
+
+alias: Fernseher lauter
+sequence:
+  - service: media_player.play_media
+    data:
+      media_content_id: Fernseher lauter
+      media_content_type: routine
+    target:
+      entity_id: media_player.fire_tv_cube
+mode: single
+icon: mdi:volume-plus
+
+alias: Fernseher leiser
+sequence:
+  - service: media_player.play_media
+    data:
+      media_content_id: Fernseher leiser
+      media_content_type: routine
+    target:
+      entity_id: media_player.fire_tv_cube
+mode: single
+icon: mdi:volume-minus
+```
+4. Create buttons in the UI to call the scripts
+![grafik](https://user-images.githubusercontent.com/71088451/156053424-04dcc8f8-eb45-4fdd-9de5-c78510cedb94.png)
 
 ## Uninstalling Integration
 
