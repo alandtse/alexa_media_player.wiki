@@ -423,7 +423,7 @@ template:
         state: >
           {{ expand('group.echos') | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
         availability: >
-          {{ expand('group.echos') | selectattr('attributes.last_called','eq', True) | first is defined }}
+          {{ expand('group.echos') | selectattr('attributes.last_called','eq',True) | first is defined }}
 ```
 
 If you are using more than one Amazon account use the following template sensor to evaluate the group based on timestamp data:
@@ -437,7 +437,7 @@ template:
         state: >
           {{ expand('group.echos') | selectattr('attributes.last_called_timestamp') | map(attribute='entity_id') | first }}
         availability: >
-          {{ expand('group.echos') | selectattr('attributes.last_called','eq', True) | first is defined }}
+          {{ expand('group.echos') | selectattr('attributes.last_called','eq',True) | first is defined }}
 ```
 
 <details>
