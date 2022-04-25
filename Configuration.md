@@ -9,7 +9,7 @@
     + [Integrations Page](#integrations-page)
     + [Cookie import](#cookie-import)
     + [Configuration.yaml](#configurationyaml)
-      - [Captcha challenge](#captcha-challenge)
+      - [CAPTCHA challenge](#CAPTCHA-challenge)
   * [Alexapy Dependency](#alexapy-dependency)
   * [Advanced Configuration](#advanced-configuration)
     + [Configuring Inclusions or Exclusions (versions >= 0.9.6)](#configuring-inclusions-or-exclusions)
@@ -146,8 +146,8 @@ alexa_media:
       password: your amazon password
       url: amazon.com
 ```
-#### Captcha challenge
-Once you restart HA you **may** need to complete the Captcha challenge to log in. If so, you will be prompted with a notification alert on your dashboard (on the left side).  Complete the Captcha (which may require multiple pop-ups, checking email or your phone for 2FA) and restart again. Once this is complete you should now see the `notify.alexa_media` service and media_players.
+#### CAPTCHA challenge
+Once you restart HA you **may** need to complete the CAPTCHA challenge to log in. If so, you will be prompted with a notification alert on your dashboard (on the left side).  Complete the CAPTCHA (which may require multiple pop-ups, checking email or your phone for 2FA) and restart again. If the CAPTCHA does not appear, enter anything (e.g. 123456) in the CAPTCHA field and submit. That should cause the CAPTCHA to appear. Then, you may need to enter the password, CAPTCHA, and 2FA and click submit multiple times before it is accepted. Once this is complete you should now see the `notify.alexa_media` service and media_players.
 
 ## Alexapy Dependency
 
