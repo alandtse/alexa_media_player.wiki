@@ -128,3 +128,22 @@ This is an example of how to use this service in an automation using the "announ
 
 ## Echo Show Output Example
 ![Echo Show Notification Photo](https://github.com/brianhanifin/Home-Assistant-Config/raw/master/README-images/alexa_media_notification.jpeg)
+
+# TTS automation announcement example.
+Here is an example of what a TTS announcement would look like when configured in an integration.
+
+![image](https://user-images.githubusercontent.com/60527938/168420031-50124002-c4a7-4029-9aef-52b1c18f3b06.png)
+
+And the YAML code.
+
+```yaml
+service: notify.alexa_media
+data:
+  message: The fridge door has been left open
+  title: Fridge door is open.
+  target: media_player.living_room
+  data:
+    type: tts
+```
+
+Replacing ```type: tts``` with ```type: announce``` will play an announcement sound before reading out the messsage.
