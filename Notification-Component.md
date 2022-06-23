@@ -1,1 +1,1 @@
-[The page has moved.](../Configuration:-Notification-Component)
+[The page has moved.](Configuration:-Notification-Component)
