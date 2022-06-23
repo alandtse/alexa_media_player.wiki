@@ -1,1 +1,1 @@
-teart
+[The page has moved.](../Configuration:-Notification-Component)
