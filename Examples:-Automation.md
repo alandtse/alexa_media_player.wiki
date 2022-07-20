@@ -301,7 +301,7 @@ alexa_turn_on_the_lights:
   sequence:
   - service: light.turn_on
     data:
-      area_id: '{{area_id(states('sensor.last_alexa'))}}'
+      area_id: '{{area_id(states("sensor.last_alexa"))}}'
   mode: single
 
 # "Alexa, turn off the lights"
@@ -310,7 +310,7 @@ alexa_turn_off_the_lights:
   sequence:
   - service: light.turn_off
     data:
-      area_id: '{{area_id(states('sensor.last_alexa'))}}'
+      area_id: '{{area_id(states("sensor.last_alexa"))}}'
   mode: single
 ```
 
