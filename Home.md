@@ -19,7 +19,7 @@ Welcome to the alexa media player wiki! Please help us update this if you see er
     + [Query errors](#query-errors)
   * [Play sounds](#play-sounds)
     + [Examples](#examples-1)
-    + [Known available sounds:](#known-available-sounds-)
+    + [Known available sounds:](#known-available-sounds)
   * [Set Echo Show background](#set-echo-show-background)
     + [Examples](#examples-2)
   * [Notification service](#notification-service)
