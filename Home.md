@@ -3,7 +3,7 @@ Welcome to the alexa media player wiki! Please help us update this if you see er
 - [What It Does](#what-it-does)
 - [Notable Additional Features](#notable-additional-features)
   * [Run Custom Command](#run-custom-command)
-  *  Have Alexa Invoke an HA Script
+  *[Have Alexa Invoke an HA Script](https://github.com/custom-components/alexa_media_player/wiki#have-alexa-invoke-an-ha-script-not-automation)
   * [Play Music](#play-music)
     + [Examples](#examples)
       - [Spotify](#spotify)
