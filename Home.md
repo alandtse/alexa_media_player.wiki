@@ -92,28 +92,9 @@ data:
 
 HA Scripts (You cannot use an HA Automation) will appear as "scenes" in Alexa. If the HA script is going to verbally respond to your command, then you must be able to identify the device to which you issued the command. Also note the use of the "<break time=".6s" />" construct to get a .6 second pause in the response.   The following yaml script reports some household temperatures back to the echo to which the command was issued:
 
+![image](https://user-images.githubusercontent.com/35972142/192116961-30bd2c5d-faf9-4e32-b242-0b2d431a2b74.png)
 
-alias: House Climate Report
-sequence:
-  - service: alexa_media.update_last_called
-    data: {}
-    enabled: true
-  - service: notify.alexa_media_last_called
-    data:
-      title: temperature reports
-      message: >-
-        The backyard temperature is
-        {{states('sensor.upstairs_outdoor_temperature')}} Celcius <break
-        time=".6s" /> The family room is
-        {{states('sensor.sensor_family_room_motion_temperature_measurement')}}
-        <break time=".6s" /> hot tub 
-        {{states('sensor.temperature_sensor_hot_tub_temperature')}} <break
-        time=".6s" /> garage 
-        {{states('sensor.sensor_garage_motion_temperature_measurement')}} 
-      data:
-        type: tts
-        method: speak
-mode: single
+
 
 ## Play Music
 
