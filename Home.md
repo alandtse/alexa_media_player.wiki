@@ -90,7 +90,7 @@ data:
 ```
 ## Have Alexa Invoke an HA Script (not automation)
 
-HA Scripts (You cannot use an HA Automation) will appear as "scenes" in Alexa. If the HA script is going to verbally respond to your command, then you must be able to identify the device to which you issued the command. Also note the use of the "<break time=".6s" />" construct to get a .6 second pause in the response.   The following yaml script reports some household temperatures back to the echo to which the command was issued:
+HA Scripts (You cannot use an HA Automation) will appear as "scenes" in Alexa. If the HA script is going to verbally respond to your command, then you must be able to identify the device to which you issued the command. Also note the use of the "break time" construct to get a .6 second pause in the response.   The following yaml script reports some household temperatures back to the echo to which the command was issued:
 
 ![image](https://user-images.githubusercontent.com/35972142/192116961-30bd2c5d-faf9-4e32-b242-0b2d431a2b74.png)
 
