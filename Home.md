@@ -3,7 +3,7 @@ Welcome to the alexa media player wiki! Please help us update this if you see er
 - [What It Does](#what-it-does)
 - [Notable Additional Features](#notable-additional-features)
   * [Run Custom Command](#run-custom-command)
-  * [Have Alexa Invoke an HA Script
+  *  Have Alexa Invoke an HA Script
   * [Play Music](#play-music)
     + [Examples](#examples)
       - [Spotify](#spotify)
@@ -90,7 +90,7 @@ data:
 ```
 ## Have Alexa Invoke an HA Script (not automation)
 
-HA Scripts (You cannot use an HA Automation) will appears as scenes in Alexa. If the HA script is going to respond to your command, then you must be able to identify the device to which you issued the verbal command. Also note the use of the "<break time=".6s" />" construct to get a .6 second pause in the response.   The following yaml script reports some household temperatures back to the echo at which the command was issued:
+HA Scripts (You cannot use an HA Automation) will appear as "scenes" in Alexa. If the HA script is going to verbally respond to your command, then you must be able to identify the device to which you issued the command. Also note the use of the "<break time=".6s" />" construct to get a .6 second pause in the response.   The following yaml script reports some household temperatures back to the echo to which the command was issued:
 
 
 alias: House Climate Report
