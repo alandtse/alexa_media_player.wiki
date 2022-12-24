@@ -399,7 +399,9 @@ alexa_disconnect_kitchen_speaker:
 ```
 (Replace **sensor.kitchen_next_timer** and **notify.alexa_media_kitchen** as required for your setup.)
 
-**Note:** This may have issues determining the duration of the timer if there are multiple overlapping times. If this is an issue, you may need to remove the duration from the announcement (the time remaining should still work).
+**Notes:** This may have issues determining the duration of the timer if there are multiple overlapping times. If this is an issue, you may need to remove the duration from the announcement (the time remaining should still work).
+
+This automation requires the [Time & Date](https://www.home-assistant.io/integrations/time_date/) to be enabled. 
 
 
 ---
