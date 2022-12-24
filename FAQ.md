@@ -16,42 +16,9 @@ You need to use the [[Configuration: Notification Component]]. If you can code, 
 
 ## How do I enable debug logging for the component?
 
-To turn on DEBUG logs, you’d need to edit your configuration.yaml. This will output the logs to `/config/homeassistant.log`.  **Before publicly posting logs, please scrub emails, passwords, cookies, serialNumbers, etc.**
-```yaml
-logger:
-  default: critical
-  logs:
-    custom_components.alexa_media: debug  
-# for API debugging (verbose and intended for service debugging)
-    alexapy: debug
-# for proxy debugging
-    authcaptureproxy: debug
-```
+![image](https://user-images.githubusercontent.com/7086117/209416834-ff687ae7-7943-4ad2-9c10-772715600269.png)
 
-## How do I enable advanced debugging to debug login issues?
-
-The component can also capture the various Amazon webpages it is processing. This may be helpful to debug issues logging in as it will provide the raw html of the webpages.  This is done by enabling debug in the component configuration. 
-**Please note, Amazon pages may store login credentials in the html, so be careful sharing these files without scrubbing. Also, this debug functionality may change between versions depending on the last issue debugged.**
-
-### Configuration.yaml
-```yaml
-alexa_media:
-  accounts:
-    - email: your amazon email
-      password: your amazon password
-      url: amazon.com
-      debug: True
-```
-### Integrations Page
-This is an option in the add integration page
-
-### Effect
-This will generate two debug files in the configuration directory.
-
-* `alexa_media.(email).get.html` - This will show the initial form where the credentials will be input.
-* `alexa_media.(email).post.html` - This is the webpage immediately after submitting login credential data via a post.  This will often show Amazon's response indicating a need for 2FA or a captcha.
-
-While you can use these html files in your browser to see where you are in the login process, actually logging in won't solve the component login problems as the component won't be able to save any cookies you generate in your browser.
+Enable "Debug Logging" under Integrations.
 
 ## ModuleNotFoundError: No module named 'alexapy'
 Alexapy may need to be manually installed. Run the `pip3 install alexapy` or `pip install alexapy` in the appropriate python environment. For example:
