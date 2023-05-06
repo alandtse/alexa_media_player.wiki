@@ -18,7 +18,7 @@ You need to use the [[Configuration: Notification Component]]. If you can code, 
 
 ![image](https://user-images.githubusercontent.com/7086117/209416834-ff687ae7-7943-4ad2-9c10-772715600269.png)
 
-Enable "Debug Logging" under Integrations.
+[Enable "Debug Logging" under Integrations.](https://www.home-assistant.io/docs/configuration/troubleshooting/#enabling-debug-logging)
 
 ## ModuleNotFoundError: No module named 'alexapy'
 Alexapy may need to be manually installed. Run the `pip3 install alexapy` or `pip install alexapy` in the appropriate python environment. For example:
