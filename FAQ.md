@@ -20,6 +20,20 @@ You need to use the [[Configuration: Notification Component]]. If you can code, 
 
 [Enable "Debug Logging" under Integrations.](https://www.home-assistant.io/docs/configuration/troubleshooting/#enabling-debug-logging)
 
+If the issue is related to initial setup, you will need to enable logging manually instead.
+
+To turn on DEBUG logs, you’d need to edit your configuration.yaml. This will output the logs to `/config/homeassistant.log`.  **Before publicly posting logs, please scrub emails, passwords, cookies, serialNumbers, etc.**
+```yaml
+logger:
+  default: critical
+  logs:
+    custom_components.alexa_media: debug  
+# for API debugging (verbose and intended for service debugging)
+    alexapy: debug
+# for proxy debugging
+    authcaptureproxy: debug
+```
+
 ## ModuleNotFoundError: No module named 'alexapy'
 Alexapy may need to be manually installed. Run the `pip3 install alexapy` or `pip install alexapy` in the appropriate python environment. For example:
 
