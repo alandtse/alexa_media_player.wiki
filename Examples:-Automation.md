@@ -121,7 +121,7 @@ automation.yaml
 ```
 ---
 ## Live Sensor Reports
-Combine the [Last Alexa Sensor](https://github.com/custom-components/alexa_media_player/wiki#last-called-device) and Alexa Routines to have Alexa provide information about your HA sensors.
+Combine the [Last Alexa Sensor](https://github.com/custom-components/alexa_media_player/wiki#setting-up-a-last-alexa-sensor) and Alexa Routines to have Alexa provide information about your HA sensors.
 
 Put this in your configuration.yaml:
 
@@ -197,7 +197,7 @@ Good uses of this would be to get temp info of a sensor, distance/time to a loca
 
 ---
 ## Room Aware Alexa Routines
-Use the [Last Alexa Sensor](#last-alexa-sensor) to turn lights or switches on or off in the room you are currently in.
+Use the [Last Alexa Sensor](https://github.com/custom-components/alexa_media_player/wiki#setting-up-a-last-alexa-sensor) to turn lights or switches on or off in the room you are currently in.
 
 ### Alexa Routines
 Here are four variations of `turn on the lights` routines you may like to setup.
@@ -257,7 +257,7 @@ alexa_turn_off_the_lights:
 
 ---
 ## Room Aware Live Sensor Reports
-Using the [Last Alexa Sensor](#last-alexa-sensor) and Alexa Routines, scripts can be extended to get room-specific sensor values using the same trigger phrase throughout the house.
+Using the [Last Alexa Sensor](https://github.com/custom-components/alexa_media_player/wiki#setting-up-a-last-alexa-sensor) and Alexa Routines, scripts can be extended to get room-specific sensor values using the same trigger phrase throughout the house.
 
 scripts.yaml
 ```yaml
@@ -313,6 +313,8 @@ alexa_turn_off_the_lights:
       area_id: '{{area_id(states("sensor.last_alexa"))}}'
   mode: single
 ```
+
+Be aware that some custom integrations add devices as light entities that you might not normally consider "lights". With Area-based and Room-based approaches these entities will be turned on and off as well, which may be undesirable.
 
 ### Area Aware Live Sensors
 
