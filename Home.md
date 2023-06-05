@@ -399,7 +399,24 @@ alexa_tts:
 
 ### Setting Up a Last Alexa Sensor
 
-First, you will need to create a group of your Alexa devices.
+Add the following Template sensor configuration to `configuration.yaml` or `templates.yaml` to create the sensor.
+
+```yaml
+template:
+  - sensor:
+      - name: Last Alexa
+        state: |-
+          {{ expand(integration_entities('alexa_media') | select('search', 'media_player'))
+          | selectattr('attributes.last_called', 'eq', True) | map(attribute='entity_id') | first }}
+        availability: |-
+          {{ expand(integration_entities('alexa_media') | select('search', 'media_player'))
+          | selectattr('attributes.last_called','eq',True) | first is defined }}
+```
+
+<details>
+<summary> Group-Based and Multi-Account Methods </summary>
+
+First, create a group of your Alexa devices.
 
 ```yaml
 ###configuration.yaml
@@ -440,9 +457,10 @@ template:
         availability: >
           {{ expand('group.echos') | selectattr('attributes.last_called','eq',True) | first is defined }}
 ```
+</details>
 
 <details>
-<summary>Examples</summary>
+<summary>Script Examples</summary>
 
 #### Using a script to set the volume for the last called device
 
@@ -466,37 +484,7 @@ alexa_set_volume:
           {% endif %}
 ```
 
-Automation example using a [light template](https://github.com/custom-components/alexa_media_player/wiki/Examples:-Automation#live-sensor-reports):
-
-```yaml
-###automations.yaml
-
-- alias: Alexa Routine TTS
-  initial_state: "on"
-  trigger:
-    platform: state
-    entity_id: light.alexa_dummy_bulb
-    to: "on"
-  condition:
-    - condition: template
-      value_template: "{{ states.light.alexa_dummy_bulb.attributes.brightness == (1 * 255)//100 }}" # Replace 1 with the percentage you set in the Alexa app
-  action:
-    - delay:
-        seconds: 0.5
-    - service: alexa_media.update_last_called
-    - delay:
-        seconds: 0.5
-    - service: homeassistant.turn_on
-      target:
-        entity_id: >
-          {% if is_state("binary_sensor.some_state", "on") %}
-            script.some_state_on_tts
-          {% else %}
-            script.some_state_off_tts
-          {% endif %}
-```
-
-Further [Examples](https://github.com/custom-components/alexa_media_player/wiki/Examples:-Automation#guides)
+[Further Script and Automation Examples](https://github.com/custom-components/alexa_media_player/wiki/Examples:-Automation#guides)
 
 </details>
 
