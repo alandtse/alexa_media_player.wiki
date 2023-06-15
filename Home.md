@@ -42,8 +42,6 @@ Welcome to the alexa media player wiki! Please help us update this if you see er
     + [Delete from certain accounts](#delete-from-certain-accounts)
     + [Delete fewer entries than 50](#delete-fewer-entries-than-50)
     + [Automation example](#automation-example)
-  * [Alexa Timers as Sensors](#alexa-timers)
-  * [Fire TV (Cube): Controlling external Speakers](#fire-tv-cube-controlling-external-speakers)
   * [Uninstalling Integration](#uninstalling-integration)
   * [In development](#in-development)
     + [Discover and control devices connected to an Echo](#discover-and-control-devices-connected-to-an-echo)
@@ -414,51 +412,8 @@ template:
           | selectattr('attributes.last_called','eq',True) | first is defined }}
 ```
 
-<details>
-<summary> Group-Based and Multi-Account Methods </summary>
+If you are using more than one Amazon account, see [Legacy Last Called Sensor](https://github.com/custom-components/alexa_media_player/wiki/Examples%3A-Sensors).
 
-First, create a group of your Alexa devices.
-
-```yaml
-###configuration.yaml
-group:
-  echos:
-    name: All Echos
-    entities:
-      - media_player.this_echo
-      - media_player.that_echo
-      - media_player.his_echo_show
-      - media_player.her_echo_show
-```
-
-Then, use a [template sensor](https://www.home-assistant.io/integrations/template#state-based-template-sensors) to evaluate the group. You have two options when creating your template sensor. The first will work for most users:
-
-```yaml
-###configuration.yaml
-
-template:
-  - sensor:
-      - name: last_alexa
-        state: >
-          {{ expand('group.echos') | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
-        availability: >
-          {{ expand('group.echos') | selectattr('attributes.last_called','eq',True) | first is defined }}
-```
-
-If you are using more than one Amazon account use the following template sensor to evaluate the group based on timestamp data:
-
-```yaml
-###configuration.yaml
-
-template:
-  - sensor:
-      - name: last alexa
-        state: >
-          {{ expand('group.echos') | selectattr('attributes.last_called_timestamp') | map(attribute='entity_id') | first }}
-        availability: >
-          {{ expand('group.echos') | selectattr('attributes.last_called','eq',True) | first is defined }}
-```
-</details>
 
 <details>
 <summary>Script Examples</summary>
