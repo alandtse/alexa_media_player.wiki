@@ -9,7 +9,7 @@
 * [Connecting Bluetooth Speakers](#selecting-bluetooth-speakers-for-alexa-output)
 * [Time Remaining Announcements for Timers](#time-remaining-announcements-for-timers)
 * [Notification when Amazon Login Required](#notification-when-amazon-login-required)
-* [Fire TV (Cube): Controlling external Speakers](#controlling_fire_tv_cube_external_speakers)
+* [Fire TV (Cube): Controlling external Speakers](#controlling-fire-tv-cube-external-speakers)
 ---
 ## Text to Speech (TTS)
 
