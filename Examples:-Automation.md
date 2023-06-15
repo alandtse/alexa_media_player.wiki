@@ -276,18 +276,18 @@ mode: single
 variables:
   active_therm: |-
     {% set last = states("sensor.last_alexa") -%}  
-    {% set echo_room = dict([
-          ('media_player.living_room_dot', ['living room', states("sensor.living_room_temperature")] ),
-          ('media_player.basement_dot', ['basement', states("sensor.basement_temperature")] ),
-          ('media_player.kitchen_dot', ['kitchen', states("sensor.kitchen_temperature")] )
-      ]) %}
-      {%- if last in echo_room -%}
-        {%- set room = echo_room[last][0] -%}
-        {%- set temp = echo_room[last][1] -%}
-          The temperature in the {{ room }} is {{temp}} degrees
-      {%- else -%}
-        The average temperature in the house is {{states("sensor.average_household_temp")}} degrees
-      {%- endif %}
+    {% set echo_room = {
+      'media_player.living_room_dot': ['living room', states("sensor.living_room_temperature")],
+      'media_player.basement_dot': ['basement', states("sensor.basement_temperature")],
+      'media_player.kitchen_dot': ['kitchen', states("sensor.kitchen_temperature")] }
+    %}
+    {%- if last in echo_room -%}
+      {%- set room = echo_room[last][0] -%}
+      {%- set temp = echo_room[last][1] -%}
+        The temperature in the {{ room }} is {{temp}} degrees
+    {%- else -%}
+      The average temperature in the house is {{states("sensor.average_household_temp")}} degrees
+    {%- endif %}
 ```
 
 ---
