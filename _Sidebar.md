@@ -7,7 +7,8 @@
   - [Known Endpoints](./Developers%3A-Known-Endpoints)
   - [Sequence Discovery](./Developers%3A-Sequence-Discovery)
 - Examples
-  - [Automation](./Examples%3A-Automation)
+  - [Automations and Scripts](./Examples%3A-Automation)
+  - [Sensors](./Examples%3A-Sensors)
   - [Broadcasting with a custom card](./Examples%3A-Broadcasting-with-a-custom-card)
   - [NodeRed](./Examples%3A-NodeRed)
   - [UI](./Examples%3A-UI)
