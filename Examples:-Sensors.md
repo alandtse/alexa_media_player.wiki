@@ -1,5 +1,6 @@
 ## Sensors
 * [Alexa Timers](#alexa_timers)
+* [Legacy Last Called Sensor](#legacy_last_called_sensor)
 ---
 
 ### Alexa Timers
@@ -43,3 +44,53 @@ template:
           {% else %}unavailable{% endif %}       
 ```
 ![image](https://github.com/custom-components/alexa_media_player/assets/52110065/94066b81-2076-467c-a235-8264b4aea6f6)
+
+
+---
+
+### Legacy Last Called Sensor
+
+<summary> Group-Based and Multi-Account Methods </summary>
+
+First, create a group of your Alexa devices.
+
+```yaml
+###configuration.yaml
+group:
+  echos:
+    name: All Echos
+    entities:
+      - media_player.this_echo
+      - media_player.that_echo
+      - media_player.his_echo_show
+      - media_player.her_echo_show
+```
+
+Then, use a [template sensor](https://www.home-assistant.io/integrations/template#state-based-template-sensors) to evaluate the group. You have two options when creating your template sensor. The first will work for most users:
+
+```yaml
+###configuration.yaml
+
+template:
+  - sensor:
+      - name: last_alexa
+        state: >
+          {{ expand('group.echos') | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
+        availability: >
+          {{ expand('group.echos') | selectattr('attributes.last_called','eq',True) | first is defined }}
+```
+
+If you are using more than one Amazon account use the following template sensor to evaluate the group based on timestamp data:
+
+```yaml
+###configuration.yaml
+
+template:
+  - sensor:
+      - name: last alexa
+        state: >
+          {{ expand('group.echos') | selectattr('attributes.last_called_timestamp') | map(attribute='entity_id') | first }}
+        availability: >
+          {{ expand('group.echos') | selectattr('attributes.last_called','eq',True) | first is defined }}
+```
+
