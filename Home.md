@@ -25,9 +25,8 @@ Welcome to the alexa media player wiki! Please help us update this if you see er
   * [Notification service](#notification-service)
   * [Online status of devices](#online-status-of-devices)
   * [Last called device](#last-called-device)
-    + [Creating sensor.last_alexa](#creating-sensorlast-alexa)
-    + [Setting the volume for the last called device at a certain level](#setting-the-volume-for-the-last-called-device-at-a-certain-level)
-    + [Send a tts to the last called alexa device:](#send-a-tts-to-the-last-called-alexa-device-)
+    + [Sending Notifications to the Last Called Device](#sending-notifications-to-the-last-called-device)
+    + [Setting Up a Last Alexa Sensor](#setting-up-a-last-alexa-sensor)
     + [update_last_called service](#update-last-called-service)
   * [Sequence commands](#sequence-commands)
   * [Automation routines](#automation-routines)
@@ -382,7 +381,7 @@ Each device will report whether it is the `last_called` for a specific Alexa acc
 
 For basic TTS notifications you do not need to create your own sensor, but it can be useful for other purposes like [room-aware lighting](https://github.com/custom-components/alexa_media_player/wiki/Examples:-Automations#room-aware-scripts-using-areas) or [sensor reports](https://github.com/custom-components/alexa_media_player/wiki/Examples:-Automations#room-aware-live-sensor-reports).
 
-### Send a TTS to the last called Alexa device:
+### Sending Notifications to the Last Called Device
 
 ```yaml
 ###scripts.yaml
@@ -412,7 +411,7 @@ template:
           | selectattr('attributes.last_called','eq',True) | first is defined }}
 ```
 
-If you are using more than one Amazon account, see [Legacy Last Called Sensor](https://github.com/custom-components/alexa_media_player/wiki/Examples%3A-Sensors).
+If you are using more than one Amazon account, see [Legacy Last Called Sensor](https://github.com/custom-components/alexa_media_player/wiki/Examples%3A-Sensors#legacy-last-called-sensor).
 
 
 <details>
