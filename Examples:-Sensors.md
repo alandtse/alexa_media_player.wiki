@@ -1,6 +1,6 @@
 ## Sensors
 * [Alexa Timers](#alexa_timers)
-* [Legacy Last Called Sensor](#legacy_last_called_sensor)
+* [Legacy Last Called Sensor](#legacy-last-called-sensor)
 ---
 
 ### Alexa Timers
