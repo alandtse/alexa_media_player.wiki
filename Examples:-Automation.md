@@ -9,6 +9,7 @@
 * [Connecting Bluetooth Speakers](#selecting-bluetooth-speakers-for-alexa-output)
 * [Time Remaining Announcements for Timers](#time-remaining-announcements-for-timers)
 * [Notification when Amazon Login Required](#notification-when-amazon-login-required)
+* [Fire TV (Cube): Controlling external Speakers](#controlling_fire_tv_cube_external_speakers)
 ---
 ## Text to Speech (TTS)
 
@@ -430,3 +431,64 @@ This automation will notify a phone when the `alexa_media_player_relogin_require
 ```
 
 **Note:** The `notify.mobile_app` includes an actionable notification in order to simply open your Lovelace dashboard and quickly access the Persistent Notification drawer. (Reported working on Android)
+
+---
+## Controlling Fire TV Cube external Speakers
+
+If you are trying to use this plugin to control a Fire TV (Cube) that is connectected to external speakers (i.e. through HDMI => TV => optical out => Receiver), you won't be able to control the volume. The same would be the case if you use the TVs internal speakers.
+
+However, there is a workaround that is usable on the Cube, as it is able control IR devices and also comes with the little "remote blaster":
+1. Make sure you can control your TV (and Receiver) using the Cube (Settings -> Device Control). You will also run through this when connecting your Cube for the first time (or after a factory reset). After completing it, the devices (TV + Receiver, if any) should show up in your Alexa App.
+2. Setup (4) routines for "TV on/off" (Individual device(s)) and "Volume Up/Down" (Fire TV menu) in your Alexa App. Don't use volume steps of 1 or Alexa will ignore most of the commands if you smash the button too fast.
+3. Create scripts to call these routines:
+```yaml
+alias: Fernseher an
+sequence:
+ - service: media_player.play_media
+    data:
+     media_content_id: Fernseher an # name from Alexa App
+      media_content_type: routine
+    target:
+      entity_id: media_player.fire_tv_cube
+mode: single
+icon: mdi:television
+
+alias: Fernseher aus
+sequence:
+  - service: media_player.play_media
+    data:
+      media_content_id: Fernseher aus
+      media_content_type: routine
+    target:
+      entity_id: media_player.fire_tv_cube
+mode: single
+icon: mdi:television-off
+
+alias: Fernseher lauter
+sequence:
+  - service: media_player.play_media
+    data:
+      media_content_id: Fernseher lauter
+      media_content_type: routine
+    target:
+      entity_id: media_player.fire_tv_cube
+mode: single
+icon: mdi:volume-plus
+
+alias: Fernseher leiser
+sequence:
+  - service: media_player.play_media
+    data:
+      media_content_id: Fernseher leiser
+      media_content_type: routine
+    target:
+      entity_id: media_player.fire_tv_cube
+mode: single
+icon: mdi:volume-minus
+```
+4. Create buttons in the UI to call the scripts
+
+Now you can create a media player interface like this:
+
+![grafik](https://user-images.githubusercontent.com/71088451/156053424-04dcc8f8-eb45-4fdd-9de5-c78510cedb94.png)
+
