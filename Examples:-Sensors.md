@@ -45,6 +45,32 @@ template:
 ```
 ![image](https://github.com/custom-components/alexa_media_player/assets/52110065/94066b81-2076-467c-a235-8264b4aea6f6)
 
+Though the above will work, likely better off utilizing the [Timer](https://www.home-assistant.io/integrations/timer/) component within Home Assistant, that way it will count down and not be dependent on API calls to Alexa to update the timer. Create a timer helper entity, and then you can use the same above logic in an automation to set a timer.
+
+```
+alias: Alexa Kitchen Timer
+description: ""
+trigger:
+  - platform: numeric_state
+    entity_id: sensor.kitchen_original_next_timer
+    attribute: total_active
+    above: 0
+condition: []
+action:
+  - service: timer.start
+    data_template:
+      entity_id: timer.kitchen_echo_timer
+      duration: >
+        {% if state_attr("sensor.kitchen_original_next_timer", "sorted_active")
+        != None %}
+         {% set sorted_active = state_attr("sensor.kitchen_original_next_timer", "sorted_active") | from_json %}
+         {% if sorted_active[0] in sorted_active %}
+           {{ (sorted_active[0][1].triggerTime|int /1000 - (as_timestamp(now()))) | timestamp_custom('%H:%M:%S', false)}}
+         {% else %}unavailable{% endif %}
+         {% else %}unavailable{% endif %} 
+mode: single
+```
+
 
 ---
 
