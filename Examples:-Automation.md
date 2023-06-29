@@ -167,7 +167,7 @@ light:
         type: tts
       message: >-
        {% set brightness = state_attr('light.alexa_virtual', 'brightness') %}
-       {% set id = (brightness | int(0) / 255 * 100 ) | round | string %}
+       {% set id = (brightness | int(0) / 255 * 100 ) | int | string %}
        {% if id in messages %}
          {{ messages.get(id) }}
        {% else %}
