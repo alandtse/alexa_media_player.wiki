@@ -127,7 +127,7 @@ This is an example of how to use this service in an automation using the "announ
 **(Be sure to use 'data_template:' when templating.)**
 
 ## Echo Show Output Example
-![Echo Show Notification Photo](https://github.com/brianhanifin/Home-Assistant-Config/raw/master/README-images/alexa_media_notification.jpeg)
+![Echo Show Notification Photo](https://github.com/brianhanifin/Home-Assistant-Config/blob/e4adf7e5b890060a8afc01235281a2cc6e00eecd/README-images/archive/alexa_media_notification.jpeg)
 
 # TTS automation announcement example.
 Here is an example of what a TTS announcement would look like when configured in an integration.
