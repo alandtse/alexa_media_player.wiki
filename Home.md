@@ -37,7 +37,7 @@ Welcome to the alexa media player wiki! Please help us update this if you see er
   * [Guard Mode](#guard-mode)
   * [Switches](#switches)
   * [Notifications](#notifications)
-  * [clear_history service](#clear-history-service)
+  * [clear_history service](#clear_history-service)
     + [Delete from certain accounts](#delete-from-certain-accounts)
     + [Delete fewer entries than 50](#delete-fewer-entries-than-50)
     + [Automation example](#automation-example)
