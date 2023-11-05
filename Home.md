@@ -664,6 +664,8 @@ We currently only support reading Notifications.
 
 ## clear_history service 
 
+**Important note:** Since the end of October 2023, this service no longer works due to a change in the API by Amazon.
+
 (versions >= 2.3.0)
 
 This service can clear Alexa's voice history recordings. It cannot delete history entries without a recording. You have to still delete those manually in the Alexa app.
