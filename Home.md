@@ -27,7 +27,7 @@ Welcome to the alexa media player wiki! Please help us update this if you see er
   * [Last called device](#last-called-device)
     + [Sending Notifications to the Last Called Device](#sending-notifications-to-the-last-called-device)
     + [Setting Up a Last Alexa Sensor](#setting-up-a-last-alexa-sensor)
-    + [update_last_called service](#update-last-called-service)
+    + [update_last_called service](#update_last_called_service)
   * [Sequence commands](#sequence-commands)
   * [Automation routines](#alexa-routines)
   * [Triggering a skill](#triggering-a-skill)
