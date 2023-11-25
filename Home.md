@@ -29,7 +29,7 @@ Welcome to the alexa media player wiki! Please help us update this if you see er
     + [Setting Up a Last Alexa Sensor](#setting-up-a-last-alexa-sensor)
     + [update_last_called service](#update-last-called-service)
   * [Sequence commands](#sequence-commands)
-  * [Automation routines](#automation-routines)
+  * [Automation routines](#alexa-routines)
   * [Triggering a skill](#triggering-a-skill)
     + [Common Skill IDs](#common-skill-ids)
   * [Automatic updates](#automatic-updates)
