@@ -35,6 +35,8 @@ logger:
 ```
 
 ## ModuleNotFoundError: No module named 'alexapy'
+On HA upgrade, it will wipe out custom component dependencies, including alexapy. HA may attempt to reinstall the dependencies when you try to add the integration again (you do not need to complete the install if you already have it configured).
+
 Alexapy may need to be manually installed. Run the `pip3 install alexapy` or `pip install alexapy` in the appropriate python environment. For example:
 
 ### Docker:
