@@ -42,6 +42,7 @@ Instead of using a separate 2FA code, you can also register a 2FA app with Alexa
 2. Instead of scanning the QR code, select `Can't scan the barcode`.
 3. Select the bolded value under `Enter your Key` (e.g., **35T5 LQSY I5IO 3EFQ LGAJ I6YB JWBY JJPR PYT7 XPPW IDAK SQBJ CVXA**)(Remove spaces)
 4. Enter the value from Step 3 in the `Built-in 2FA App Key` when adding the integration. 2FA should be automatically generated from now on and can be left blank.
+5. (Optional) All these steps only add another authentication method but do not activate 2FA. In case you haven’t enabled 2FA yet, follow Amazon's [instructions](https://www.amazon.com/gp/help/customer/display.html?nodeId=202073820).
 
 NOTE: If you are using a public URL, such as one through duckdns.org, but get an error, try using your local url (e.g., "http://192.168.0.123:8123/").
 
