@@ -574,6 +574,7 @@ You can find skill ID's by inspecting the JSON when navigating to https://alexa.
 - NPR: amzn1.ask.skill.8e0fbda3-b70c-481d-878f-a2e5e17158c9
 - Jeopardy: amzn1.echo-sdk-ams.app.6d474311-b5aa-4f47-a97b-1036bc3e1954
 - Question of the Day: amzn1.ask.skill.0f26244c-7411-4c2c-8401-d808c57eedef
+- My Media for Alexa: amzn1.ask.skill.e4c09d45-60d3-4684-a23f-aeb8c1e28586
 
 
 This functionality is intended to be used with [Alexa Actions](https://github.com/keatontaylor/alexa-actions), a guide a custom skill designed to allow for actionable notifications from Home Assistant to your Alexa devices.
