@@ -224,7 +224,7 @@ This automation requires the [Time & Date](https://www.home-assistant.io/integra
   trigger:
     - platform: template
       value_template: >
-        {% if not is_state('sensor.kitchen_next_timer', "unavailable") -%}
+        {% if not states('sensor.kitchen_next_timer') in ["unavailable", "unknown"] -%}
         {%- set sorted_active = state_attr('sensor.kitchen_next_timer', 'sorted_active') | from_json -%}
         {%- set duration = (sorted_active[0][1].originalDurationInMillis / 60000)|int %}
         {% set remaining = ((as_datetime(states('sensor.kitchen_next_timer')) - states.sensor.time.last_changed|as_local).seconds // 60) -%}
@@ -241,12 +241,12 @@ This automation requires the [Time & Date](https://www.home-assistant.io/integra
   mode: single
   variables:
     timer_duration: >
-      {% if not is_state('sensor.kitchen_next_timer', "unavailable") -%}
+      {% if not states('sensor.kitchen_next_timer') in ["unavailable", "unknown"] -%}
       {%- set sorted_active = state_attr('sensor.kitchen_next_timer', 'sorted_active') | from_json -%}
       {{ (sorted_active[0][1].originalDurationInMillis / 60000)|int }}
       {% endif %}
     time_remaining: >
-      {% if not is_state('sensor.kitchen_next_timer', "unavailable")-%}
+      {% if not states('sensor.kitchen_next_timer') in ["unavailable", "unknown"] -%}
       {{ ((as_datetime(states('sensor.kitchen_next_timer')) - states.sensor.time.last_changed|as_local).seconds // 60) }}
       {% endif %}
 ```
