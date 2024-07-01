@@ -164,7 +164,7 @@ media_content_type: I_HEART_RADIO
   "media_content_type": "TUNEIN"
 }
 
-_Please note the BBC services are not available via TuneIn in the United Kingdom_
+_Please note the BBC services are not available via Tune in the United Kingdom_
 _Try using a custom command instead :)_
 {
   "entity_id": "media_player.guest_room",
@@ -490,6 +490,7 @@ Supported sequences (may be region specific):
 - Alexa.Calendar.PlayToday
 - Alexa.Calendar.PlayNext
 - Alexa.Date.Play
+- Alexa.Time.Play
 - Alexa.CleanUp.Play
 - Alexa.ImHome.Play
 
@@ -511,7 +512,7 @@ Example json:
 }
 ```
 
-Example script to use a Routine called Radio Paradise that is set to play the radio station Radio Paradise from TuneIn on All Speakers
+Example script to use a Routine called Radio Paradise that is set to play the radio station Radio Paradise from Tune on All Speakers
 
 ```yaml
 
