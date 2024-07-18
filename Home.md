@@ -677,38 +677,6 @@ Since the end of October 2023, this service no longer worked due to a change in 
 2. Enable deletion by voice
 * [Ask Alexa to Delete Your Voice History](https://www.amazon.com/gp/help/customer/display.html?nodeId=GYRPHMGANH7M2BNH)
 
-### Delete from certain accounts
-
-With no service data, it will delete the last 50 entries for all accounts. If you want to selectively delete from an email account:
-
-```json
-{
-  "email": ["email1", "email2"]
-}
-```
-
-### Delete fewer entries than 50
-
-Alexa has a hard limit of 50 per request, but you can select fewer.
-
-```json
-{
-  "entries": 30
-}
-```
-
-### Automation example
-
-```
-- alias: Clear Alexa History
-  trigger:
-    platform: time_pattern
-    minutes: '/15'
-  condition:[]
-  action:
-    - service: alexa_media.clear_history
-```
-
 ## Discover and control devices connected to an Echo
 
 Some recent Echo devices include an integrated temperature sensor and the ability to control Zigbee lights directly. Alexa Media Player can be configured to add these entities to Home Assistant.
