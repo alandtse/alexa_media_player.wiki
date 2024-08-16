@@ -3,9 +3,6 @@
 * [Legacy Last Called Sensor](#legacy-last-called-sensor)
 ---
 
-Note: When two accounts are configured, all Alexa device names have to be unique across both accounts when calling the service `alexa_media.update_last_called` with no email account specified which tries to update the `last_called` device from both accounts. If not, the `alexa_media.update_last_called` service will fail to complete and the `last_called` device will not update correctly until the next scheduled poll.
-Alternatively, you can issue two separate `alexa_media.update_last_called` service calls, one for each account.
-
 ### Alexa Timers
 The following template will give you the results of multiple Alexa Timers.
 ```
@@ -78,6 +75,9 @@ mode: single
 ---
 
 ### Legacy Last Called Sensor
+
+Note: When two accounts are configured, all Alexa device names have to be unique across both accounts when calling the service `alexa_media.update_last_called` with no email account specified which tries to update the `last_called` device from both accounts. If not, the `alexa_media.update_last_called` service will fail to complete and the `last_called` device will not update correctly until the next scheduled poll.
+Alternatively, you can issue two separate `alexa_media.update_last_called` service calls, one for each account.
 
 <summary> Group-Based and Multi-Account Methods </summary>
 
