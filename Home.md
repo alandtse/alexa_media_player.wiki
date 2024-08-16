@@ -446,6 +446,8 @@ alexa_set_volume:
 
 (versions >= 1.1.0)
 
+Note: When two accounts are configured, all Alexa device names have to be unique across both accounts when calling the service alexa_media.update_last_called with no email account specified which tries to update the last_called device from both accounts. If not, the alexa_media.update_last_called service will fail to complete and the last_called device will not update correctly until the next scheduled poll. Alternatively, you can issue two separate alexa_media.update_last_called service calls, one for each account.
+
 You can now force a last_called update with the `alexa_media.update_last_called` service . This is intended to be used in scripts/automations to get the latest data.
 With no service data, it will refresh all accounts. If you want to selectively refresh an email account:
 
@@ -455,8 +457,6 @@ https://github.com/alandtse/alexa_media_player/wiki/Examples:-Sensors#legacy-las
   "email": ["email1", "email2"]
 }
 ```
-
-Note: When two accounts are configured, all Alexa device names have to be unique across both accounts when calling the service alexa_media.update_last_called with no email account specified which tries to update the last_called device from both accounts. If not, the alexa_media.update_last_called service will fail to complete and the last_called device will not update correctly until the next scheduled poll. Alternatively, you can issue two separate alexa_media.update_last_called service calls, one for each account.
 
 ## Sequence commands 
 
