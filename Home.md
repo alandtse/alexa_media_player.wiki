@@ -479,6 +479,9 @@ Supported sequences (may be region specific):
 - Alexa.Weather.Play
 - Alexa.Traffic.Play
 - Alexa.FlashBriefing.Play
+- Alexa.News.LocalNews
+- Alexa.News.NationalNews
+- Alexa.GoodNews.Play
 - Alexa.GoodMorning.Play
 - Alexa.GoodNight.Play
 - Alexa.SingASong.Play
