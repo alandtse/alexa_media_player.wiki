@@ -121,7 +121,8 @@ alexa.amazon.com	FALSE	/spa	FALSE	253402300799	DISPLAY_DEPRECATION_BANNER_STATUS
 
 > Alternatively, you can copy the cookies.txt to `/config/.storage/alexa_media.{account}.txt` before adding the component.
 
-### Configuration.yaml <<< To be deprecated as of v4.14.0  >>>
+### Configuration.yaml
+<<< To be deprecated as of v4.14.0  >>>
 
 While this currently still works, it is completely unsupported and any issues encountered will NOT be fixed. 
 Please use [Integrations](#integrations-page) to add Alexa Media Player.
@@ -193,7 +194,7 @@ Enter your devices during setup without spaces, comma-separated, and case-sensit
 ```
 This Device,Alan's Alexa Apps,Stairs,Garage,Master Bedroom repeat switch
 ```
-#### Configuration.yaml
+#### Configuration.yaml-1
 ##### Exclusions
 To exclude devices, you will need to exclude them with the `exclude_devices` key.  Please note it is case sensitive and you will need to use quotations for entries with spaces.
 
