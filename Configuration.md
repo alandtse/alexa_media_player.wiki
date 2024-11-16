@@ -17,7 +17,7 @@
         * [Media players](#media-players)
           + [Other devices](#other-devices)
       - [Integration Page](#integration-page)
-      - [Configuration.yaml](#configurationyaml-1)
+      - [Configuration.yaml](#exclusions)
         * [Exclusions](#exclusions)
         * [Inclusions](#inclusions)
         * [Inclusions and Exclusions at the same time](#inclusions-and-exclusions-at-the-same-time)
@@ -194,7 +194,7 @@ Enter your devices during setup without spaces, comma-separated, and case-sensit
 ```
 This Device,Alan's Alexa Apps,Stairs,Garage,Master Bedroom repeat switch
 ```
-#### Configuration.yaml-1
+#### Configuration.yaml
 ##### Exclusions
 To exclude devices, you will need to exclude them with the `exclude_devices` key.  Please note it is case sensitive and you will need to use quotations for entries with spaces.
 
