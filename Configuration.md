@@ -121,8 +121,11 @@ alexa.amazon.com	FALSE	/spa	FALSE	253402300799	DISPLAY_DEPRECATION_BANNER_STATUS
 
 > Alternatively, you can copy the cookies.txt to `/config/.storage/alexa_media.{account}.txt` before adding the component.
 
-### Configuration.yaml
-While this still works, it will be deprecated in the future. Please use [Integrations](#integrations-page).
+### Configuration.yaml <<< To be deprecated as of v4.14.0  >>>
+
+While this currently still works, it is completely unsupported and any issues encountered will NOT be fixed. 
+Please use [Integrations](#integrations-page) to add Alexa Media Player.
+
 Once the files are downloaded, you’ll need to **update your config** to include the following under the **`alexa_media` domain**:
 
 ```yaml
