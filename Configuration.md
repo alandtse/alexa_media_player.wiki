@@ -195,7 +195,11 @@ Enter your devices during setup without spaces, comma-separated, and case-sensit
 This Device,Alan's Alexa Apps,Stairs,Garage,Master Bedroom repeat switch
 ```
 #### Configuration.yaml
+<<< "yaml" config will be deprecated as of v4.14.0 >>>
+
 ##### Exclusions
+<<< "yaml" config will be deprecated as of v4.14.0 >>>
+
 To exclude devices, you will need to exclude them with the `exclude_devices` key.  Please note it is case sensitive and you will need to use quotations for entries with spaces.
 
 ```yaml
@@ -218,6 +222,7 @@ Alternatively, you can only include specific devices using the `include_devices`
 ##### Inclusions and Exclusions at the same time
 If you have both `include_devices` and `exclude_devices`, the exclude will only remove devices already included. So in the example below, only "Master Bedroom" will be added.
 
+<<< "yaml" config will be deprecated as of v4.14.0 >>>
 ```yaml
 alexa_media:
   accounts:
