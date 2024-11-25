@@ -27,7 +27,7 @@ The following args are supported in the Service Data:
 * "message:" - The message to send. **(Required)** For TTS, this can be the `cannedTtsStringId` discovered through [Sequence Discovery](https://github.com/custom-components/alexa_media_player/wiki/Developers%3A-Sequence-Discovery). 
 * "title:" - The title to display. Only works for Announce and Mobile Push. (Optional)
 * "data:type:" - The type of notification. [tts, announce, push] **(Required)**
-* "data:method:" - For Announce only, controls whether the announcement should be (1) spoken or (2) spoken and shown. [speak, all] (Optional).  NOTE: The show option [appears to have been removed by Amazon](https://github.com/keatontaylor/alexa_media_player/issues/231).
+* "data:method:" - For Announce only, controls whether the announcement should be (1) spoken or (2) spoken and shown. [speak, all] (Optional).  NOTE: The show option [appears to have been removed by Amazon](https://github.com/keatontaylor/alexa_media_player/issues/231), but there is a workaround - see Announce.
 * "target:" - The target Alexa devices. This can be the Friendly Name, Serial Number, entity_id, or Home Assistant Group.  **(Required) **
 **Warning:** Mobile Push using groups will result in a push from every Echo device to every Alexa App.
 
@@ -70,7 +70,7 @@ When using Announce [SSML markup](https://developer.amazon.com/docs/custom-skill
 }
 ```
 Notes:
-1. When using SSML it is best to have **method** as "speak", rather than "show" or "all", as otherwise the SSML markup will be displayed on devices with a screen;
+1. When using SSML it is best to have **method** as "speak", rather than "show" or "all", as otherwise the SSML markup will be displayed on devices with a screen; An exceptions appears to be the "prosody" tag. For example, `<prosody volume='silent'>this will be displayed only</prosody>` when sent to an Echo Show will display `this will be displayed only` and won't read the text.
 2. "Announce" method **requires** having "Communications" enabled under Alexa app device configuration. "Drop In" is not needed, but "Communications" must be active. If "Communications" is not enabled, Home Assistant logs won't give any error while calling notify.alexa_media service, but Alexa remains quiet.
 3. If "Do Not Disturb" mode is enabled, Home Assistant logs won't give any error while calling notify.alexa_media service, but Alexa remains quiet.
 
