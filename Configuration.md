@@ -120,7 +120,7 @@ After downloading the integration in HACS, restart twice. The first restart just
 
 ## Advanced Configuration
 
-### Configuring Inclusions or Exclusions 
+## Configuring Inclusions -or- Exclusions 
 Requires >= 0.9.6
 HA now has the ability to use the [Entity Registry to disable items](https://www.home-assistant.io/blog/2019/08/28/release-98/#entity-management). That may be the preferred mechanism and we may deprecate this at any time.
 
@@ -160,7 +160,7 @@ Use a comma separated list for multiple devices. Please note it is case sensitiv
 
 Devices specified here will be excluded from the available devices discovered and will not be added to HA.
 Use a comma separated list for multiple devices. Please note it is case sensitive.
-**This entry only works if include_devices is not used**
+**This entry only works if `include_devices` is not used**
 
 #### Polling interval 
 Requires  >= 1.0.0
