@@ -151,10 +151,17 @@ Enter your devices during setup without spaces, comma-separated, and case-sensit
 This Device,Alan's Alexa Apps,Stairs,Garage,Master Bedroom repeat switch
 ```
 
+##### Inclusions
+
+Devices specified here will be the **only** ones which the integration will include and add to HA (if they exist).
+Use a comma separated list for multiple devices. Please note it is case sensitive.
+**This entry takes precedence over `exclude_devices` so you cannot use both!**
+
 ##### Exclusions
 
-To exclude devices, you will need to exclude them with the `exclude_devices` key.  Please note it is case sensitive and you will need to use quotations for entries with spaces.
-
+Devices specified here will be excluded from the available devices discovered and will not be added to HA.
+Use a comma separated list for multiple devices. Please note it is case sensitive.
+**This entry only works if include_devices is not used**
 
 ## Polling interval 
 Requires  >= 1.0.0
