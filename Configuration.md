@@ -1,7 +1,7 @@
 - [Installation and Configuration](#installation-and-configuration)
   * [Enable Two Factor Authentication for your Amazon account](#enable-two-factor-authentication-for-your-amazon-account)
     + [Built-in 2FA App](#built-in-2fa-app)
-  * [Update HA to 2024.12.0 or above.](#Update-HA-to-2024.12.0-or-above)
+  * [Update HA to 2024.12.0 or above.](#update-ha-to-2024.12.0-or-above)
   * [Get the files](#get-the-files)
     + [Easy Mode](#easy-mode)
     + [Manual Mode](#manual-mode)
@@ -55,7 +55,7 @@ Register a 2SV app with Alexa Media Player.
 
 Use your local URL (e.g. "http://192.168.0.123:8123/") for initial proxy callback authentication.
 
-## Update HA to 2024.12.0 or above.
+## Update HA to 2024.12.0 or above
 It's highly recommended to always run the latest version of AMP on the latest version of HA Core. At the time of writing, this is AMP 5.0.1 and Core 2024.12.0. 
 AMP 5.0.1 will work on Core 2024.11.x but will force that Core version to use aiofiles 24.1.0 and compatibility issues could exist.  Anything older is strongly not advised and no support will be given!
 
