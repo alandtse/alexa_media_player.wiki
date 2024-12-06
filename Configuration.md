@@ -1,6 +1,6 @@
 - [Installation and Configuration](#installation-and-configuration)
-  * [Enable Two Factor Authentication for your Amazon account](#enable-two-factor-authentication-for-your-amazon-account)
-    + [Built-in 2FA App](#built-in-2fa-app)
+  * [Enable Two-Step (2SV) Verification for your Amazon account](#enable-two-factor-authentication-for-your-amazon-account)
+    + [2SV Authenticator App Key](#2sv-authenticator-app-key)
   * [Update HA Core](#update-ha-core)
   * [Get the files](#get-the-files)
     + [Easy Mode](#easy-mode)
@@ -26,16 +26,17 @@
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
 # Installation and Configuration 
-## Enable Two Factor Authentication for your Amazon account
-> Only use an account with Amazon 2SV via Authenticator App enabled.
+## Enable Two-Step Verification for your Amazon account
+Enable Two Factor Authentication for your Amazon account
+> Your preferred method needs to be via Authenticator App.
 > **No help will be provided for any authentication issues if configured otherwise.**
 
 Follow Amazon's [instructions](https://www.amazon.com/gp/help/customer/display.html?nodeId=202073820)
 You **must** use an authenticator app to generate your own OTP codes without relying on Amazon sending them to you.  
 
-### Built-in 2FA App
+### 2SV Authenticator App Key
 Requires >= 3.3.0
-> WARNING: By using this, your configuration files in Home Assistant will have **all information to log into your Amazon account** since it will have your password and the key to generate 2FA codes. Anyone who gets a copy of your `core.config_entries` file will be able to log in as you.
+> NOTICE: By using this, your configuration files in Home Assistant will have **all information to log into your Amazon account** since it will have your password and the key to generate 2FA codes. Anyone who gets a copy of your `core.config_entries` file will be able to log in as you.
 
 Register a 2SV app with Alexa Media Player.
 ** In case you haven’t enabled 2SV yet, follow Amazon's [instructions](https://www.amazon.com/gp/help/customer/display.html?nodeId=202073820)**
