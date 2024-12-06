@@ -27,7 +27,6 @@
 
 # Installation and Configuration 
 ## Enable Two-Step Verification for your Amazon account
-Enable Two Factor Authentication for your Amazon account
 > Your preferred method needs to be via Authenticator App.
 > **No help will be provided for any authentication issues if configured otherwise.**
 
