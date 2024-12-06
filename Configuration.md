@@ -12,7 +12,7 @@
     + [Configuration.yaml (deprecated)](#configurationyaml)
   * [`alexapy` Dependency](#alexapy-dependency)
   * [Advanced Configuration](#advanced-configuration)
-    + [Configuring Inclusions or Exclusions (versions >= 0.9.6)](#configuring-inclusions-or-exclusions)
+    + [Configuring Inclusions OR Exclusions (versions >= 0.9.6)](#configuring-inclusions--or--exclusions)
       - [Finding names](#finding-names)
         * [Media players](#media-players)
           + [Other devices](#other-devices)
