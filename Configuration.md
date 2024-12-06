@@ -133,7 +133,7 @@ The filters require a case-sensitive name and quotes if including spaces.  You c
 ```
 The entity being excluded is "Guest Room shuffle switch".
 
-##### Media players
+#### Media players
 The configuration file needs the Amazon name and **not** the homeassistant entity_id.  To find the Amazon name, check the Alexa app or get it from the raw json from [here (update to your region url](https://alexa.amazon.com/api/devices-v2/device). 
  Specifically, look for the “accountName” attribute in the json response.
 
@@ -141,34 +141,34 @@ The configuration file needs the Amazon name and **not** the homeassistant entit
 {"devices":[{"accountName":"Kitchen"},  {"accountName":"Stairs"}]}
 ```
 
-###### Other devices
+##### Other devices
 The configuration file needs the HA friendly name. Alexa Guard includes the last 5 digits of the serial number and is admittedly difficult to find without using debug logs. The other switches should follow a standard naming convention, e.g. “Echo Bedroom do not disturb switch”, “Echo Bedroom repeat switch”, “Echo Bedroom shuffle switch”.
 
-#### Integration Page
+### Integration Page
 Enter your devices during setup without spaces, comma-separated, and case-sensitive.  Quotations are **not** needed.
 ```
 This Device,Alan's Alexa Apps,Stairs,Garage,Master Bedroom repeat switch
 ```
 
-##### Inclusions
+#### Inclusions
 
 Devices specified here will be the **only** ones which the integration will include and add to HA (if they exist).
 Use a comma separated list for multiple devices. Please note it is case sensitive.
 **This entry takes precedence over `exclude_devices` so you cannot use both!**
 
-##### Exclusions
+#### Exclusions
 
 Devices specified here will be excluded from the available devices discovered and will not be added to HA.
 Use a comma separated list for multiple devices. Please note it is case sensitive.
 **This entry only works if include_devices is not used**
 
-##### Polling interval 
+#### Polling interval 
 Requires  >= 1.0.0
 The default scan_interval has been increased from 30 seconds to 60 seconds and is now configurable. There is still a non-user configurable hard limiter at 15 seconds.
 
 **Please be careful as each additional Alexa device on your network will contact Amazon and excessive flooding may result in Amazon throttling your account.**  As of 1.0.0, we have implemented countermeasures so media players will stop polling when idle. Polling will resume automatically if controlled via voice or through HA. 
 
-##### Multiple Command Queue Delay 
+#### Multiple Command Queue Delay 
 Requires >= 2.6.0
 
 Queue delay controls how long each command will wait to queue up other commands. This will help reduce `too many requests errors` but will delay running the command. The default is 1.5 seconds. 0 seconds will result in no queuing behavior.
