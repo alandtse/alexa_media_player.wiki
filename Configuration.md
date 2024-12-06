@@ -1,7 +1,7 @@
 - [Installation and Configuration](#installation-and-configuration)
   * [Enable Two Factor Authentication for your Amazon account](#enable-two-factor-authentication-for-your-amazon-account)
     + [Built-in 2FA App](#built-in-2fa-app)
-  * [Update HA to 0.88.0 or above.](#update-ha-to-0880-or-above)
+  * [Update HA to 2024.12.0 or above.](#Update-HA-to-2024.12.0-or-above)
   * [Get the files](#get-the-files)
     + [Easy Mode](#easy-mode)
     + [Manual Mode](#manual-mode)
