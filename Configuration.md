@@ -41,9 +41,11 @@ Requires >= 3.3.0
 
 Register a 2SV app with Alexa Media Player.
 ** In case you haven’t enabled 2SV yet, follow Amazon's [instructions](https://www.amazon.com/gp/help/customer/display.html?nodeId=202073820)**
-1. Go to your Amazon's Two-Step Verification (2SV) page for your domain: 
+1. Go to your Amazon's Two-Step Verification (2SV) page for your domain
 
-(`https://www.<your_amazon_domain>/a/settings/approval`) and `Add a new app`. Save the key so you can reuse it if you reinstall!
+* `https://www.<your_amazon_domain>/a/settings/approval`
+* `Add a new app`
+* Save the key so you can reuse it if you reinstall!
 
 **Alternatively, you can re-use an already registered app if you have the key for it.**
 
