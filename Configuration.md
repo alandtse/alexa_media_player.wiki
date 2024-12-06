@@ -126,8 +126,8 @@ HA now has the ability to use the [Entity Registry to disable items](https://www
 
 Starting with version 0.9.6 you have the ability to only include or only exclude devices (e.g., media_player, switch, alarm_control_panel) that will be added in Home Assistant.  **NOTE: These two filters are mutually exclusive so do not attempt to use both!  The include filter will ONLY include the devices you specify if they exist and nothing else!
 
-#### Finding names
-The filters require a case-sensitive name and quotes if including spaces.  You can discover the name by looking at the `developer-tools/state` in Home Assistant and reviewing the `friendly_name` attribute.  If you ever want to determine if a device is being filtered (e.g., you use `include_devices` and don't see a new entity), you can discover what is being excluded by enabling debug logging on `alexa_media.helpers` and searching for the `Excluding device:` line.
+### Finding names
+The filters require a case-sensitive name.  You can discover the name by looking at the `developer-tools/state` in Home Assistant and reviewing the `friendly_name` attribute.  If you ever want to determine if a device is being filtered (e.g., you use `include_devices` and don't see a new entity), you can discover what is being excluded by enabling debug logging on `alexa_media.helpers` and searching for the `Excluding device:` line.
 ```
 2019-09-04 02:08:11 DEBUG (MainThread) [custom_components.alexa_media.helpers] a******e@g*******m: Excluding device: <Entity Guest Room shuffle switch: off>
 ```
@@ -144,7 +144,7 @@ The configuration file needs the Amazon name and **not** the homeassistant entit
 #### Other devices
 The configuration file needs the HA friendly name. Alexa Guard includes the last 5 digits of the serial number and is admittedly difficult to find without using debug logs. The other switches should follow a standard naming convention, e.g. “Echo Bedroom do not disturb switch”, “Echo Bedroom repeat switch”, “Echo Bedroom shuffle switch”.
 
-#### Integration Page
+### Integration Page
 Enter your devices during setup without spaces, comma-separated, and case-sensitive.  Quotations are **not** needed.
 ```
 This Device,Alan's Alexa Apps,Stairs,Garage,Master Bedroom repeat switch
