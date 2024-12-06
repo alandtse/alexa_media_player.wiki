@@ -9,7 +9,7 @@
     + [Integrations Page](#integrations-page)
     + [Cookie import](#cookie-import)
       - [CAPTCHA challenge](#CAPTCHA-challenge)
-      - [Configuration.yaml (deprecated)](#configuration-yaml)
+      - [Configuration.yaml (deprecated)](#configurationyaml)
   * [Alexapy Dependency](#alexapy-dependency)
   * [Advanced Configuration](#advanced-configuration)
     + [Configuring Inclusions or Exclusions (versions >= 0.9.6)](#configuring-inclusions-or-exclusions)
