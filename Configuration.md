@@ -110,7 +110,7 @@ As of AMP 2.2.0, the component can be configured via the Integrations page in HA
 ### Configuration.yaml
 ** Deprecated **
 
-#### CAPTCHA challenge
+### CAPTCHA challenge
 **This seems to currently be an issue and is likely one of the causes for "Error 500" when setting up**
 
 Once you restart HA you **may** need to complete a CAPTCHA challenge to log in. If so, you will be prompted with a notification alert on your dashboard (on the left side).  Complete the CAPTCHA (which may require multiple pop-ups, checking email or your phone for 2FA) and restart again. If the CAPTCHA does not appear, enter anything (e.g. 123456) in the CAPTCHA field and submit. That should cause the CAPTCHA to appear. Then, you may need to enter the password, CAPTCHA, and 2FA and click submit multiple times before it is accepted. Once this is complete you should now see the `notify.alexa_media` service and media_players.
