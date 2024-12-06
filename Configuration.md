@@ -51,7 +51,7 @@ Register a 2SV app with Alexa Media Player.
 
 2. Instead of scanning the QR code, select `Can't scan the barcode`.
 3. Select the bolded value under `Enter your Key` (e.g., **35T5 LQSY I5IO 3EFQ LGAJ I6YB JWBY JJPR PYT7 XPPW IDAK SQBJ CVXA**)
-4. Enter the value from Step 3 in the `Amazon 2SV Authenticator App Key` when adding the integration and the OTP should be automatically generated from now on.
+4. Enter the value from Step 3 in the `Amazon 2SV Authenticator App Key` when adding the integration and an OTP will be automatically generated from now on.
 
 Use your local URL (e.g. "http://192.168.0.123:8123/") for initial proxy callback authentication.
 
