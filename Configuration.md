@@ -1,5 +1,5 @@
 - [Installation and Configuration](#installation-and-configuration)
-  * [Enable Two-Step (2SV) Verification for your Amazon account](#enable-two-factor-authentication-for-your-amazon-account)
+  * [Enable Two-Step (2SV) Verification for your Amazon account](#enable-two-step-verification-for-your-amazon-account)
     + [2SV Authenticator App Key](#2sv-authenticator-app-key)
   * [Update HA Core](#update-ha-core)
   * [Get the files](#get-the-files)
