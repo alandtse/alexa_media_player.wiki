@@ -289,9 +289,11 @@ door_bell_alexa:
         media_content_id: amzn_sfx_doorbell_chime_01
 ```
 
-Additional potential sounds can be found [here.](https://developer.amazon.com/en-US/docs/alexa/custom-skills/ask-soundlibrary.html)
+### Known available sounds
 
-### Known available sounds:
+The full listing of ASK (Alexa Skills Kit) sounds is found [here.](https://developer.amazon.com/en-US/docs/alexa/custom-skills/ask-soundlibrary.html)
+
+Some common ones are:
 
 <details>
 <summary>Click to expand</summary>
