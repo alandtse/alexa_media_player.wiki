@@ -94,8 +94,8 @@ Once the files are installed, you’ll need to configure the component.
 > This is now the **only** method as YAML configuration has been deprecated.
 
 As of AMP 2.2.0, the component can be configured via the Integrations page in HA. 
-1. Goto the `Configuration` -> `Integrations` page.  
-2. On the bottom right of the page, click on the Orange `+` sign to add an integration.
+1. Goto the `Settings` -> `Devices and Services`. It should default to the `Integrations` tab. Alternately, navigate to `config/integrations/dashboard`
+2. On the bottom right of the page, click on the Blue `+ ADD INTEGRATION` button to add an integration.
 3. Search for `Alexa Media Player`. (If you don't see it, try refreshing your browser page to reload the cache.)
 4. Enter the required information. (Account/Password/2SV Key) 
    1. As of 3.5.0, the login mode is by using the login proxy method which will initiates login through Amazon's UI to verify credentials.
