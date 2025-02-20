@@ -39,7 +39,8 @@ Requires >= 3.3.0
 
 Register a 2SV app with Alexa Media Player.
 ** In case you haven’t enabled 2SV yet, follow Amazon's [instructions](https://www.amazon.com/gp/help/customer/display.html?nodeId=202073820)**
-1. Go to your Amazon's Two-Step Verification (2SV) page for your domain: `https://www.<your_amazon_domain>/a/settings/approval`
+1. Go to your Amazon's Two-Step Verification (2SV) page for your domain: 
+   `https://www.<your_amazon_domain>/a/settings/approval`
 2. `Add a new app`
 2. Instead of scanning the QR code, select `Can't scan the barcode`.
 3. Select the 52-charcter bolded value under 3. `Enter your Key` (e.g., **35T5 LQSY I5IO 3EFQ LGAJ I6YB JWBY JJPR PYT7 XPPW IDAK SQBJ CVXA**)
