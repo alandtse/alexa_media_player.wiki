@@ -27,8 +27,8 @@
 
 # Installation and Configuration 
 ## Enable Two-Step Verification for your Amazon account
-> Your preferred method needs to be via Authenticator App.
-> **No help will be provided for any authentication issues if configured otherwise.**
+> Your preferred method must be via Authenticator App.
+> **No help will be provided for any authentication issues if you attempt to configure otherwise.**
 
 Follow Amazon's [instructions](https://www.amazon.com/gp/help/customer/display.html?nodeId=202073820)
 You **must** use an authenticator app to generate your own OTP codes without relying on Amazon sending them to you.  
@@ -40,16 +40,16 @@ Requires >= 3.3.0
 Register a 2SV app with Alexa Media Player.
 ** In case you haven’t enabled 2SV yet, follow Amazon's [instructions](https://www.amazon.com/gp/help/customer/display.html?nodeId=202073820)**
 1. Go to your Amazon's Two-Step Verification (2SV) page for your domain
-
 * `https://www.<your_amazon_domain>/a/settings/approval`
-* `Add a new app`
-* Save the key so you can reuse it if you reinstall!
 
-**Alternatively, you can re-use an already registered app if you have the key for it.**
-
+2. `Add a new app`
 2. Instead of scanning the QR code, select `Can't scan the barcode`.
 3. Select the bolded value under `Enter your Key` (e.g., **35T5 LQSY I5IO 3EFQ LGAJ I6YB JWBY JJPR PYT7 XPPW IDAK SQBJ CVXA**)
 4. Enter the value from Step 3 in the `Amazon 2SV Authenticator App Key` when adding the integration and an OTP will be automatically generated from now on.
+
+* Save the key so you can reuse it if you reinstall!
+
+**Alternatively, you can re-use an already registered app if you have the key for it.**
 
 Use your local URL (e.g. "http://192.168.0.123:8123/") for initial proxy callback authentication.
 
