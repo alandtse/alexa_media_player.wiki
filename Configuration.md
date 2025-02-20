@@ -33,7 +33,7 @@
 Follow Amazon's [instructions](https://www.amazon.com/gp/help/customer/display.html?nodeId=202073820)
 You **must** use an authenticator app to generate your own OTP codes without relying on Amazon sending them to you.  
 
-### 2SV Authenticator App Key
+### 2SV Authenticator App Key - Required
 Requires >= 3.3.0
 > NOTICE: By using this, your configuration files in Home Assistant will have **all information to log into your Amazon account** since it will have your password and the key to generate 2FA codes. Anyone who gets a copy of your `core.config_entries` file will be able to log in as you.
 
