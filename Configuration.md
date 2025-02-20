@@ -44,7 +44,7 @@ Register a 2SV app with Alexa Media Player.
    `https://www.<your_amazon_domain>/a/settings/approval`
 2. `Add a new app`
 2. Instead of scanning the QR code, select `Can't scan the barcode`.
-3. Select the 52-charcter bolded value under 3. `Enter your Key` (e.g., **35T5 LQSY I5IO 3EFQ LGAJ I6YB JWBY JJPR PYT7 XPPW IDAK SQBJ CVXA**)
+3. Select the 52-charcter bolded value under `3. "Enter your key" type the following key` (e.g., **35T5 LQSY I5IO 3EFQ LGAJ I6YB JWBY JJPR PYT7 XPPW IDAK SQBJ CVXA**)
 4. Enter the value from Step 3 in the `Amazon 2SV Authenticator App Key` when adding the integration and an OTP will be automatically generated from now on.
 
 * Save the key so you can reuse it if you reinstall!
