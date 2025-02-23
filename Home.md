@@ -75,12 +75,12 @@ Allows for control of Amazon Echo products as Home Assistant media devices with 
 You can now issue a voice command directly to a device as if you're speaking to it.
 
 ```yaml
-service: media_player.play_media
-target:
-  entity_id: media_player.guest_room
+action: media_player.play_media
 data:
   media_content_type: custom
   media_content_id: 'what time is it'
+target:
+  entity_id: media_player.guest_room
 ```
 
 
