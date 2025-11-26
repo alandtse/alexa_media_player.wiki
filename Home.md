@@ -417,7 +417,7 @@ When asked, ChatGPT can generate correct, modern trigger-based template sensors 
 
 Additionally, the following resources are highly relevant and provide useful background information:
 
-* [https://github.com/alandtse/alexa_media_player/issues/2929)](https://github.com/alandtse/alexa_media_player/issues/3175)
+* [https://github.com/alandtse/alexa_media_player/issues/3175)](https://github.com/alandtse/alexa_media_player/issues/3175)
 * [https://github.com/alandtse/alexa_media_player/issues/2929](https://github.com/alandtse/alexa_media_player/issues/2929)
 
 If you are using more than one Amazon account, see [Legacy Last Called Sensor](https://github.com/custom-components/alexa_media_player/wiki/Examples%3A-Sensors#legacy-last-called-sensor).
