@@ -708,7 +708,7 @@ This will add new entities for each temperature sensor and light detected. Tempe
 1. This will add devices connected directly to your Echo device. It will NOT add smart devices connected to Alexa via Skills.
 2. If the emulated_hue integration is enabled, older Hue lights will be ignored and not added to HA. 
 3. Only the temperature sensor of an Echo device is currently supported
-4. If you change the state of lights via Alexa routines or via the Alexa app, you may notice a several minute delay before the Home Assistant entity is updated. This is a limitation of the Alexa API.
+4. If you change the state of lights via Alexa routines or via the Alexa app, you will notice an unavoidable delay before the Home Assistant entity is updated as real time or even near real time updates are impossible. This is a limitation of the Alexa API which can only be polled periodically.  The average update time is 5 minutes with a default scan interval of 60s which converts to a polling frequency of every 10 minutes and polling more frequently will likely result in the all too familiar "Too many requests" error.
 5. Alexa supports a limited number of colors and color temperatures. AMP will use the closest possible color to the requested color.
 
 ## Uninstalling Integration
