@@ -526,7 +526,7 @@ Example json:
 }
 ```
 
-Example script to use a Routine called Radio Paradise that is set to play the radio station Radio Paradise from Tune on All Speakers
+Example script to use a Routine called "Radio Paradise" that is set to play the radio station Radio Paradise from Tune on All Speakers
 
 ```yaml
 
