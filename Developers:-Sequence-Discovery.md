@@ -1,7 +1,7 @@
 As of version 1.0.0 we now support Alexa sequences. To discover more sequences, you will need access to the Alexa App and a web browser.
 
 ## Alexa App:
-1. [Create a new routine](https://www.amazon.com/gp/help/customer/display.html?nodeId=G202200080). Use the `When this happens > voice` and enter an utterance trigger (e.g., `sequence discovery`).  It doesn't matter if it's enabled or disabled as you don't have to run the routine and the trigger does not matter. You are only using this to be able to look the **Actions**.
+1. [Create a new routine](https://www.amazon.com/gp/help/customer/display.html?nodeId=G202200080). Use the `When this happens > voice` and enter an utterance trigger (e.g., `sequence discovery`).  It doesn't matter if it's enabled or disabled as you don't have to run the routine and the trigger does not matter. You are only using this to be able to look up the **Actions**.
 2. Browse the available actions and select the ones you are interested in. You can add all if you want.
 3. Save the Routine.
 
