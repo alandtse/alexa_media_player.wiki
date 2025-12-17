@@ -281,7 +281,7 @@ Script sample:
 ###scripts.yaml
 door_bell_alexa:
   sequence:
-    - service: media_player.play_media
+    - action: media_player.play_media
       target:
         entity_id: media_player.guest_room
       data:
@@ -389,7 +389,7 @@ For basic TTS notifications you do not need to create your own sensor, but it ca
 
 alexa_tts:
   sequence:
-    - service: notify.alexa_media_last_called
+    - action: notify.alexa_media_last_called
       data:
         message: "YOUR MESSAGE"
         data:
@@ -437,7 +437,7 @@ This can be useful if you want to set up different default volume levels for dif
 
 alexa_set_volume:
   sequence:
-    - service: media_player.volume_set
+    - action: media_player.volume_set
       target:
         entity_id: "{{ states('sensor.last_alexa') }}"
       data:
@@ -535,7 +535,7 @@ script:
     alias: Play Radio Paradise
     icon: "mdi:play"
     sequence:
-    - service: media_player.play_media
+    - action: media_player.play_media
       data:
         media_content_id: Radio Paradise # Routine name in Alexa app, this is set to play on All Speakers
         media_content_type: routine
@@ -572,7 +572,7 @@ title: Radio Paradise
     to: "on"
   condition: []
   action:
-    - service: media_player.play_media
+    - action: media_player.play_media
       data:
         media_content_id: <Skill ID>
         media_content_type: skill
@@ -613,7 +613,7 @@ Arm and disarm Alexa guard mode using an Alarm Control Panel. To arm, use `ARM_A
 
 ```yaml
 # Arms Alexa Guard.  
-     - service: alarm_control_panel.alarm_arm_away
+     - action: alarm_control_panel.alarm_arm_away
        entity_id: alarm_control_panel.alexa_guard # (or whatever yours is called)
 ```
 ```yaml
@@ -622,7 +622,7 @@ Arm and disarm Alexa guard mode using an Alarm Control Panel. To arm, use `ARM_A
       entity_id: alarm_control_panel.alexa_guard
       state: armed
 
-    - service: alarm_control_panel.alarm_disarm
+    - action: alarm_control_panel.alarm_disarm
       entity_id: alarm_control_panel.alexa_guard # (or whatever yours is called)
 ```
 
@@ -634,7 +634,7 @@ I found that I needed to use my unique name plus use state: armed_away to detect
       entity_id: alarm_control_panel.alexa_guard_ # (or whatever yours is called)
       state: armed_away
 
-    - service: alarm_control_panel.alarm_disarm
+    - action: alarm_control_panel.alarm_disarm
       entity_id: alarm_control_panel.alexa_guard_ # (or whatever yours is called)
 ```
 
