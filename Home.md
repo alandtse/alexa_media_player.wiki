@@ -405,11 +405,11 @@ template:
   - sensor:
       - name: Last Alexa
         state: |-
-          {{ expand(integration_entities('alexa_media') | select('search', 'media_player'))
-          | selectattr('attributes.last_called', 'eq', True) | map(attribute='entity_id') | first }}
+          {{ integration_entities('alexa_media') | select('match', 'media_player.')
+          | select('is_state_attr', 'last_called', True) | first }}
         availability: |-
-          {{ expand(integration_entities('alexa_media') | select('search', 'media_player'))
-          | selectattr('attributes.last_called','eq',True) | first is defined }}
+          {{ integration_entities('alexa_media') | select('match', 'media_player.')
+          | select('is_state_attr', 'last_called', True) | first is defined }}
 ```
 According to ChatGPT, this older version of the template sensor **does not reliably update anymore** due to recent changes in Home Assistant’s template engine.
 
