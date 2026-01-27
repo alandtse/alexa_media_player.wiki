@@ -181,6 +181,18 @@ Requires >= 2.6.0
 
 Queue delay controls how long each command will wait to queue up other commands. This will help reduce `too many requests errors` but will delay running the command. The default is 1.5 seconds. 0 seconds will result in no queuing behavior.
 
+## Persistent DEBUG`
+
+If you would like to have `debug` always enabled rather than just 'per session', the following settings should be added to `logger:` in `configuration.yaml`:
+
+```
+logger:
+  logs:
+    alexapy: debug
+    authcaptureproxy: debug
+    custom_components.alexa_media: debug
+```
+
 # Uninstalling Integration
 
 If you wish to uninstall this integration, you can click Uninstall on the component in HACS.
