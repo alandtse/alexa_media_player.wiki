@@ -22,8 +22,8 @@
   * [Scan interval (versions >= 1.0.0)](#scan-interval)
   * [Queue Delay (versions >= 2.6.0)](#queue-delay)
 - [Uninstalling Integration](#uninstalling-integration)
-- [Troubleshooting](troubleshooting)
-  * [Debugging](debugging)
+- [Troubleshooting](#troubleshooting)
+  * [Debugging](#debugging)
     + [Persistent DEBUG](#persistent-debug)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
