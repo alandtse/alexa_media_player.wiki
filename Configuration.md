@@ -22,6 +22,9 @@
   * [Scan interval (versions >= 1.0.0)](#scan-interval)
   * [Queue Delay (versions >= 2.6.0)](#queue-delay)
 - [Uninstalling Integration](#uninstalling-integration)
+- [Troubleshooting](troubleshooting)
+  * [Debugging](debugging)
+    + [Persistent DEBUG](#persistent-debug)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
@@ -128,7 +131,7 @@ After downloading the integration in HACS, restart twice. The first restart just
 
 ## Advanced Configuration
 
-## Configuring Inclusions -or- Exclusions 
+### Configuring Inclusions -or- Exclusions 
 Requires >= 0.9.6
 HA now has the ability to use the [Entity Registry to disable items](https://www.home-assistant.io/blog/2019/08/28/release-98/#entity-management). That may be the preferred mechanism and we may deprecate this at any time.
 
@@ -181,7 +184,16 @@ Requires >= 2.6.0
 
 Queue delay controls how long each command will wait to queue up other commands. This will help reduce `too many requests errors` but will delay running the command. The default is 1.5 seconds. 0 seconds will result in no queuing behavior.
 
-## Persistent DEBUG`
+# Uninstalling Integration
+
+If you wish to uninstall this integration, you can click Uninstall on the component in HACS.
+First: Remove the integration from your Integrations page, under Configuration > Integrations to avoid an error condition: 'error setting up alexa_media' when you restart HA after you've uninstalled via HACS.
+
+# Troubleshooting
+
+## Debugging
+
+### Persistent `DEBUG`
 
 If you would like to have `debug` always enabled rather than just 'per session', the following settings should be added to `logger:` in `configuration.yaml`:
 
@@ -193,7 +205,3 @@ logger:
     custom_components.alexa_media: debug
 ```
 
-# Uninstalling Integration
-
-If you wish to uninstall this integration, you can click Uninstall on the component in HACS.
-First: Remove the integration from your Integrations page, under Configuration > Integrations to avoid an error condition: 'error setting up alexa_media' when you restart HA after you've uninstalled via HACS.
