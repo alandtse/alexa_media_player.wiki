@@ -187,6 +187,7 @@ _Try using a custom command instead :)_
 </details>
 
 #### SAAVN (JIOSAAVN)
+<details> <summary>Service example</summary>
 
 ```json
 {
@@ -195,6 +196,8 @@ _Try using a custom command instead :)_
   "media_content_type": "SAAVN"
 }
 ```
+
+</details>
 
 #### SiriusXM
 <details> <summary>Service example</summary>
