@@ -11,7 +11,7 @@ Welcome to the alexa media player wiki! Please help us update this if you see er
       - [Deezer](#deezer)
       - [I Heart Radio](#i-heart-radio)
       - [Tunein](#tunein)
-      - [SAAVN (JIOSAAVN)](#saavn--jiosaavn-)
+      - [SAAVN (JIOSAAVN)](#saavn-jiosaavn)
       - [SiriusXM](#siriusxm)
     + [Play in Alexa groups](#play-in-alexa-groups)
     + [Shuffle Play](#shuffle-play)
