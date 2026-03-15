@@ -91,10 +91,9 @@ To play music using the `media_player.play_media` service, you have to define th
 
 ### Music Playback Examples
 
-<details>
-<summary>Service examples</summary>
-
 #### Spotify
+<details>
+<summary>Service example</summary>
 
 ```json
 {
@@ -102,9 +101,11 @@ To play music using the `media_player.play_media` service, you have to define th
   "media_content_id": "Release Radar",
   "media_content_type": "SPOTIFY"
 }
-```
+
+</details>
 
 #### Amazon
+<details> <summary>Service example</summary>
 
 ```json
 {
@@ -124,7 +125,10 @@ Playlist named "Duets"
 }
 ```
 
+</details>
+
 #### Apple Music
+<details> <summary>Service example</summary>
 
 ```
 {
@@ -134,7 +138,10 @@ Playlist named "Duets"
 }
 ```
 
+</details>
+
 #### Deezer
+<details> <summary>Service example</summary>
 
 ```
 {
@@ -144,7 +151,10 @@ Playlist named "Duets"
 }
 ```
 
+</details>
+
 #### I Heart Radio
+<details> <summary>Service example</summary>
 
 ```yaml
 entity_id: media_player.great_room
@@ -152,7 +162,10 @@ media_content_id: kiss
 media_content_type: I_HEART_RADIO
 ```
 
+</details>
+
 #### Tunein
+<details> <summary>Service example</summary>
 
 ```json
 {
@@ -171,6 +184,8 @@ _Try using a custom command instead :)_
 
 ```
 
+</details>
+
 #### SAAVN (JIOSAAVN)
 
 ```json
@@ -182,6 +197,7 @@ _Try using a custom command instead :)_
 ```
 
 #### SiriusXM
+<details> <summary>Service example</summary>
 
 ```
 {
