@@ -100,6 +100,7 @@ To play music using the `media_player.play_media` service, you have to define th
   "media_content_id": "Release Radar",
   "media_content_type": "SPOTIFY"
 }
+```
 
 </details>
 
