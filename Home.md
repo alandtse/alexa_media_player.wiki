@@ -92,8 +92,7 @@ To play music using the `media_player.play_media` service, you have to define th
 ### Music Playback Examples
 
 #### Spotify
-<details>
-<summary>Service example</summary>
+<details> <summary>Service example</summary>
 
 ```json
 {
