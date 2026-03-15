@@ -5,7 +5,7 @@ Welcome to the alexa media player wiki! Please help us update this if you see er
   * [Run Custom Command](#run-custom-command)
   * [Play Music](#play-music)
     + [Examples](#examples)
-      - [Spotify](#spotify)
+      - [Spotify](#play-music-spotify)
       - [Amazon](#amazon)
       - [Apple Music](#apple-music)
       - [Deezer](#deezer)
@@ -94,6 +94,7 @@ To play music using the `media_player.play_media` service, you have to define th
 <details>
 <summary>Service examples</summary>
 
+<a name="play-music-spotify"></a>
 #### Spotify
 
 ```json
