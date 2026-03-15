@@ -4,8 +4,8 @@ Welcome to the alexa media player wiki! Please help us update this if you see er
 - [Notable Additional Features](#notable-additional-features)
   * [Run Custom Command](#run-custom-command)
   * [Play Music](#play-music)
-    + [Examples](#examples)
-      - [Spotify](#play-music-spotify)
+    + [Music Examples](#music-playback-examples)
+      - [Spotify](#spotify)
       - [Amazon](#amazon)
       - [Apple Music](#apple-music)
       - [Deezer](#deezer)
@@ -18,10 +18,10 @@ Welcome to the alexa media player wiki! Please help us update this if you see er
     + [Timer](#timer)
     + [Query errors](#query-errors)
   * [Play sounds](#play-sounds)
-    + [Examples](#examples-1)
+    + [Sound Examples](#sound-examples)
     + [Known available sounds:](#known-available-sounds)
   * [Set Echo Show background](#set-echo-show-background)
-    + [Examples](#examples-2)
+    + [Background Examples](#background-examples)
   * [Notification service](#notification-service)
   * [Online status of devices](#online-status-of-devices)
   * [Last called device](#last-called-device)
@@ -89,12 +89,11 @@ target:
 We can basically do anything an Alexa Routine can do. You'll have to [discover specifics](../wiki/Developers%3A-Sequence-Discovery), but here are some examples (and please help add them below!).
 To play music using the `media_player.play_media` service, you have to define the media_content_type appropriately. Search the [forum](https://community.home-assistant.io/t/echo-devices-alexa-as-media-player-testers-needed/58639/2055) for other examples.
 
-### Examples
+### Music Playback Examples
 
 <details>
 <summary>Service examples</summary>
 
-<a name="play-music-spotify"></a>
 #### Spotify
 
 ```json
@@ -266,7 +265,7 @@ Please also note that **different** services may parse text differently.
 
 Sounds are also available using the `media_player.play_media` service.
 
-### Examples
+### Sound Examples
 
 ```json
 {
@@ -353,7 +352,7 @@ Crowds
 
 You can set the background of an Echo Show using the `media_player.play_media` service with `media_content_type` set to `image`. The url must be a valid https image to be accepted. To undo, follow these [instructions](https://www.amazon.com/gp/help/customer/display.html?nodeId=GEGMQEVETYTEQK3S).
 
-### Examples
+### Background Examples
 
 ```yaml
 entity_id: media_player.echo_show
