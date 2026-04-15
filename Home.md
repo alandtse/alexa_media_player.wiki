@@ -77,7 +77,7 @@ You can now issue a voice command directly to a device as if you're speaking to 
 action: media_player.play_media
 metadata: {}
 target:
-  entity_id: media_player.echo
+  entity_id: media_player.guest_room
 data:
   media:
     media_content_type: custom
