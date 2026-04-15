@@ -71,17 +71,17 @@ Allows for control of Amazon Echo products as Home Assistant media devices with 
 # Notable Additional Features
 ## Run Custom Command
 (versions >= 3.4.0)
-
-### <ins>_NOTE: This no longer works as of Home Assistant 2024.4.2_</ins>
 You can now issue a voice command directly to a device as if you're speaking to it.
 
 ```yaml
 action: media_player.play_media
-data:
-  media_content_type: custom
-  media_content_id: what time is it
+metadata: {}
 target:
-  entity_id: media_player.guest_room
+  entity_id: media_player.echo
+data:
+  media:
+    media_content_type: custom
+    media_content_id: what time is it
 ```
 
 
