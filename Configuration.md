@@ -135,7 +135,7 @@ After downloading the integration in HACS, restart twice. The first restart just
 Requires >= 0.9.6
 HA now has the ability to use the [Entity Registry to disable items](https://www.home-assistant.io/blog/2019/08/28/release-98/#entity-management). That may be the preferred mechanism and we may deprecate this at any time.
 
-Starting with version 0.9.6 you have the ability to only include or only exclude devices (e.g., media_player, switch, alarm_control_panel) that will be added in Home Assistant.  **NOTE: These two filters are mutually exclusive so do not attempt to use both!  The include filter will ONLY include the devices you specify if they exist and nothing else!
+Starting with version 0.9.6 you have the ability to only include or only exclude devices (e.g., media_player, switch, sensor, alarm_control_panel) that will be added in Home Assistant.  **NOTE: These two filters are mutually exclusive so do not attempt to use both!  The include filter will ONLY include the exact device names you specify if they exist and nothing else! "Kitchen Echo Dot" will only include the media player and not "Kitchen Echo Dot next Alarm", etc.
 
 ### Finding names
 The filters require a case-sensitive name.  You can discover the name by looking at the `developer-tools/state` in Home Assistant and reviewing the `friendly_name` attribute.  If you ever want to determine if a device is being filtered (e.g., you use `include_devices` and don't see a new entity), you can discover what is being excluded by enabling debug logging on `alexa_media.helpers` and searching for the `Excluding device:` line.
@@ -163,9 +163,9 @@ This Device,Alan's Alexa Apps,Stairs,Garage,Master Bedroom repeat switch
 
 #### Include Devices
 
-Devices specified here will be the **only** ones which the integration will include and add to HA (if they exist).
-Use a comma separated list for multiple devices. Please note it is case sensitive.
-**This entry takes precedence over `exclude_devices` so you cannot use both!**
+Devices specified here will be the **ONLY** ones which the integration will include and add to HA (if they exist).
+Use a comma separated list for multiple devices. Please note it is case sensitive as well as exact match. If you include an Echo media player device, you will also need to specify their associated switches and sensors (I.e. do not disturb, repeat, shuffle, alarm, reminder, timer) or they will not be included with the media player.
+**This entry takes precedence over `exclude_devices`. You cannot use both!**
 
 #### Exclude Devices
 
