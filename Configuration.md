@@ -33,7 +33,8 @@
 > Your preferred method must be via Authenticator App.
 > **No help will be provided for any authentication issues if you attempt to configure otherwise.**
 
-Follow Amazon's [instructions](https://www.amazon.com/gp/help/customer/display.html?nodeId=202073820)
+Follow Amazon's [instructions](https://www.amazon.com/gp/help/customer/display.html?nodeId=202073820).
+
 You **must** use an authenticator app to generate your own OTP codes without relying on Amazon sending them to you.  
 
 ### 2SV Authenticator App Key - Required
