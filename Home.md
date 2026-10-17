@@ -9,7 +9,7 @@ Welcome to the alexa media player wiki! Please help us update this if you see er
       - [Apple Music](#apple-music)
       - [Deezer](#deezer)
       - [I Heart Radio](#i-heart-radio)
-      - [PANDORA (US Only)](#pandora-us-only)
+      - [Pandora (US Only)](#pandora-us-only)
       - [SAAVN (JIOSAAVN)](#saavn-jiosaavn)
       - [SiriusXM](#siriusxm)
       - [Spotify](#spotify)
@@ -153,7 +153,7 @@ media_content_type: I_HEART_RADIO
 
 </details>
 
-#### PANDORA (US Only)
+#### Pandora (US Only)
 <details> <summary>Service example</summary>
 
 ```yaml
