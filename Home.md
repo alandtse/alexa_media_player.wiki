@@ -5,14 +5,15 @@ Welcome to the alexa media player wiki! Please help us update this if you see er
   * [Run Custom Command](#run-custom-command)
   * [Play Music](#play-music)
     + [Music Examples](#music-playback-examples)
-      - [Spotify](#spotify)
       - [Amazon](#amazon)
       - [Apple Music](#apple-music)
       - [Deezer](#deezer)
       - [I Heart Radio](#i-heart-radio)
-      - [Tunein](#tunein)
+      - [PANDORA (US Only)](#pandora-(us-only))
       - [SAAVN (JIOSAAVN)](#saavn-jiosaavn)
       - [SiriusXM](#siriusxm)
+      - [Spotify](#spotify)
+      - [Tunein](#tunein)
     + [Play in Alexa groups](#play-in-alexa-groups)
     + [Shuffle Play](#shuffle-play)
     + [Timer](#timer)
@@ -92,19 +93,6 @@ To play music using the `media_player.play_media` service, you have to define th
 
 ### Music Playback Examples
 
-#### Spotify
-<details> <summary>Service example</summary>
-
-```json
-{
-  "entity_id": "media_player.guest_room",
-  "media_content_id": "Release Radar",
-  "media_content_type": "SPOTIFY"
-}
-```
-
-</details>
-
 #### Amazon
 <details> <summary>Service example</summary>
 
@@ -165,24 +153,13 @@ media_content_type: I_HEART_RADIO
 
 </details>
 
-#### Tunein
+#### PANDORA (US Only)
 <details> <summary>Service example</summary>
 
-```json
-{
-  "entity_id": "media_player.guest_room",
-  "media_content_id": "BBC one",
-  "media_content_type": "TUNEIN"
-}
-
-_Please note the BBC services are not available via Tune in the United Kingdom_
-_Try using a custom command instead :)_
-{
-  "entity_id": "media_player.guest_room",
-  "media_content_id": "radio paradise main mix",
-  "media_content_type": "TUNEIN"
-}
-
+```yaml
+entity_id: media_player.great_room
+media_content_id: Depeche Mode Radio
+media_content_type: PANDORA
 ```
 
 </details>
@@ -209,6 +186,41 @@ _Try using a custom command instead :)_
   "media_content_id": "Big 40 Countdown",
   "media_content_type": "SIRIUSXM"
 }
+```
+
+</details>
+
+#### Spotify
+<details> <summary>Service example</summary>
+
+```json
+{
+  "entity_id": "media_player.guest_room",
+  "media_content_id": "Release Radar",
+  "media_content_type": "SPOTIFY"
+}
+```
+
+</details>
+
+#### Tunein
+<details> <summary>Service example</summary>
+
+```json
+{
+  "entity_id": "media_player.guest_room",
+  "media_content_id": "BBC one",
+  "media_content_type": "TUNEIN"
+}
+
+_Please note the BBC services are not available via Tune in the United Kingdom_
+_Try using a custom command instead :)_
+{
+  "entity_id": "media_player.guest_room",
+  "media_content_id": "radio paradise main mix",
+  "media_content_type": "TUNEIN"
+}
+
 ```
 
 </details>
