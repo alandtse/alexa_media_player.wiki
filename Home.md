@@ -125,11 +125,11 @@ target:
 
 ```yaml
 action: media_player.play_media
-target:
-  entity_id: media_player.guest_room
 data:
   media_content_id: 7 rings
   media_content_type: APPLE_MUSIC
+target:
+  entity_id: media_player.guest_room
 ```
 
 </details>
@@ -349,11 +349,11 @@ Script sample:
 door_bell_alexa:
   sequence:
     - action: media_player.play_media
-      target:
-        entity_id: media_player.guest_room
       data:
         media_content_type: sound
         media_content_id: amzn_sfx_doorbell_chime_01
+      target:
+        entity_id: media_player.guest_room
 ```
 
 ### Known available sounds
@@ -422,9 +422,12 @@ You can set the background of an Echo Show using the `media_player.play_media` s
 ### Background Examples
 
 ```yaml
-entity_id: media_player.echo_show
-media_content_id: "https://home-assistant.io/images/cast/splash.png"
-media_content_type: image
+action: media_player.play_media
+data:
+  media_content_id: "https://home-assistant.io/images/cast/splash.png"
+  media_content_type: image
+target:
+  entity_id: media_player.echo_show
 ```
 
 ## Notification service 
@@ -479,7 +482,7 @@ template:
           | select('is_state_attr', 'last_called', True) | first is defined }}
 ```
 
-Please note, due to changes made by Amazon, this sensor will be slow to update and may not be reliable for some uses.
+Please note, due to changes made by Amazon, this sensor will be a little slow to update and might not be reliable for some uses.
 
 Additionally, the following resources are highly relevant and provide useful background information:
 
@@ -487,8 +490,6 @@ Additionally, the following resources are highly relevant and provide useful bac
 * [https://github.com/alandtse/alexa_media_player/issues/2929](https://github.com/alandtse/alexa_media_player/issues/2929)
 
 If you are using more than one Amazon account, see [Legacy Last Called Sensor](https://github.com/custom-components/alexa_media_player/wiki/Examples%3A-Sensors#legacy-last-called-sensor).
-
-
 
 <details>
 <summary>Script Examples</summary>
@@ -584,12 +585,13 @@ Running Alexa Routines is now supported. Routines are automations setup inside t
 Please create them using the Alexa [app](https://www.amazon.com/gp/help/customer/display.html?nodeId=G202200080) and ensure they are **enabled**. This is now exposed through the media_player.play_media service when the `media_content_type` is set to `routine`
 Example json:
 
-```json
-{
-  "entity_id": "media_player.alexa",
-  "media_content_id": "Goodnight",
-  "media_content_type": "routine"
-}
+```yaml
+action: media_player.play_media
+data:
+  media_content_id: Goodnight
+  media_content_type: routine
+target:
+  entity_id: media_player.alexa
 ```
 
 Example script to use a Routine called "Radio Paradise" that is set to play the radio station Radio Paradise from Tune on All Speakers
@@ -680,7 +682,8 @@ Arm and disarm Alexa guard mode using an Alarm Control Panel. To arm, use `ARM_A
 ```yaml
 # Arms Alexa Guard.  
      - action: alarm_control_panel.alarm_arm_away
-       entity_id: alarm_control_panel.alexa_guard # (or whatever yours is called)
+       target:
+         entity_id: alarm_control_panel.alexa_guard # (or whatever yours is called)
 ```
 ```yaml
 # Only Disarm if armed.  Otherwise, Exit out.
@@ -689,7 +692,8 @@ Arm and disarm Alexa guard mode using an Alarm Control Panel. To arm, use `ARM_A
       state: armed
 
     - action: alarm_control_panel.alarm_disarm
-      entity_id: alarm_control_panel.alexa_guard # (or whatever yours is called)
+      target:
+        entity_id: alarm_control_panel.alexa_guard # (or whatever yours is called)
 ```
 
 I found that I needed to use my unique name plus use state: armed_away to detect if Guard was active. You can find your unique number by just reviewing your Entities in Developer Tools.
@@ -701,7 +705,9 @@ I found that I needed to use my unique name plus use state: armed_away to detect
       state: armed_away
 
     - action: alarm_control_panel.alarm_disarm
-      entity_id: alarm_control_panel.alexa_guard_ # (or whatever yours is called)
+      target:
+        entity_id: alarm_control_panel.alexa_guard_ # (or whatever yours is called)
+      data: {}
 ```
 
 
