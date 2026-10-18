@@ -89,29 +89,33 @@ data:
 ## Play Music
 
 We can basically do anything an Alexa Routine can do. You'll have to [discover specifics](../wiki/Developers%3A-Sequence-Discovery), but here are some examples (and please help add them below!).
-To play music using the `media_player.play_media` service, you have to define the media_content_type appropriately. Search the [forum](https://community.home-assistant.io/t/echo-devices-alexa-as-media-player-testers-needed/58639/2055) for other examples.
+To play music using the `media_player.play_media` service, you have to define the `media_content_type` appropriately. Search the [forum](https://community.home-assistant.io/t/echo-devices-alexa-as-media-player-testers-needed/58639/2055) for other examples.
 
 ### Music Playback Examples
 
 #### Amazon
 <details> <summary>Service example</summary>
 
-```json
-{
-  "entity_id": "media_player.guest_room",
-  "media_content_id": "cats the musical",
-  "media_content_type": "AMAZON_MUSIC"
-}
+```yaml
+action: media_player.play_media
+data:
+  media:
+    media_content_id: cats the musical
+    media_content_type: AMAZON_MUSIC
+target:
+  entity_id: media_player.home_theater
 ```
 
 Playlist named "Duets"
 
-```json
-{
-  "entity_id": "media_player.guest_room",
-  "media_content_id": "My playlist Duets",
-  "media_content_type": "AMAZON_MUSIC"
-}
+```yaml
+action: media_player.play_media
+data:
+  media:
+    media_content_id: My playlist Duets
+    media_content_type: AMAZON_MUSIC
+target:
+  entity_id: media_player.guest_room
 ```
 
 </details>
@@ -119,12 +123,13 @@ Playlist named "Duets"
 #### Apple Music
 <details> <summary>Service example</summary>
 
-```
-{
-  "entity_id": "media_player.guest_room",
-  "media_content_id": "7 rings",
-  "media_content_type": "APPLE_MUSIC"
-}
+```yaml
+action: media_player.play_media
+target:
+  entity_id: media_player.guest_room
+data:
+  media_content_id: 7 rings
+  media_content_type: APPLE_MUSIC
 ```
 
 </details>
@@ -132,12 +137,13 @@ Playlist named "Duets"
 #### Deezer
 <details> <summary>Service example</summary>
 
-```
-{
-  "entity_id": "media_player.guest_room",
-  "media_content_id": "Falco",
-  "media_content_type": "DEEZER"
-}
+```yaml
+action: media_player.play_media
+data:
+  media_content_id: Falco
+  media_content_type: DEEZER
+target:
+  entity_id: media_player.guest_room
 ```
 
 </details>
@@ -146,9 +152,13 @@ Playlist named "Duets"
 <details> <summary>Service example</summary>
 
 ```yaml
-entity_id: media_player.great_room
-media_content_id: kiss
-media_content_type: I_HEART_RADIO
+action: media_player.play_media
+data:
+  media_content_id: kiss
+  media_content_type: I_HEART_RADIO
+target:
+  entity_id: media_player.guest_room
+
 ```
 
 </details>
@@ -157,9 +167,12 @@ media_content_type: I_HEART_RADIO
 <details> <summary>Service example</summary>
 
 ```yaml
-entity_id: media_player.great_room
-media_content_id: Depeche Mode Radio
-media_content_type: PANDORA
+action: media_player.play_media
+data:
+  media_content_id: <start> depeche mode radio on pandora
+  media_content_type: custom
+target:
+  entity_id: media_player.kitchen_echo_dor
 ```
 
 </details>
@@ -167,12 +180,13 @@ media_content_type: PANDORA
 #### SAAVN (JIOSAAVN)
 <details> <summary>Service example</summary>
 
-```json
-{
-  "entity_id": "media_player.guest_room",
-  "media_content_id": "Madras Melodies",
-  "media_content_type": "SAAVN"
-}
+```yaml
+action: media_player.play_media
+data:
+  media_content_id: Madras Melodies
+  media_content_type: SAAVN
+target:
+  entity_id: media_player.guest_room
 ```
 
 </details>
@@ -180,12 +194,13 @@ media_content_type: PANDORA
 #### SiriusXM
 <details> <summary>Service example</summary>
 
-```
-{
-  "entity_id": "media_player.guest_room",
-  "media_content_id": "Big 40 Countdown",
-  "media_content_type": "SIRIUSXM"
-}
+```yaml
+action: media_player.play_media
+data:
+  media_content_id: Big 40 Countdown
+  media_content_type: SIRIUSXM
+target:
+  entity_id: media_player.guest_room
 ```
 
 </details>
@@ -193,63 +208,75 @@ media_content_type: PANDORA
 #### Spotify
 <details> <summary>Service example</summary>
 
-```json
-{
-  "entity_id": "media_player.guest_room",
-  "media_content_id": "Release Radar",
-  "media_content_type": "SPOTIFY"
-}
+```yaml
+action: media_player.play_media
+data:
+  media_content_type: SPOTIFY
+  media_content_id: Release Radar
+target:
+  entity_id: media_player.guest_room
 ```
-
 </details>
 
 #### Tunein
 <details> <summary>Service example</summary>
 
-```json
-{
-  "entity_id": "media_player.guest_room",
-  "media_content_id": "BBC one",
-  "media_content_type": "TUNEIN"
-}
-
-_Please note the BBC services are not available via Tune in the United Kingdom_
-_Try using a custom command instead :)_
-{
-  "entity_id": "media_player.guest_room",
-  "media_content_id": "radio paradise main mix",
-  "media_content_type": "TUNEIN"
-}
-
+```yaml
+action: media_player.play_media
+data:
+  media_content_type: TUNEIN
+  media_content_id: BBC one
+target:
+  entity_id: media_player.guest_room
 ```
+_Please note the BBC services are not available via TUNEIN the United Kingdom_
+_Try using a custom command instead :)_
 
+```yaml
+action: media_player.play_media
+data:
+  media_content_type: TUNEIN
+  media_content_id: radio paradise main mix
+target:
+  entity_id: media_player.guest_room
+```
 </details>
 
 ### Play in Alexa groups
 
 It is currently not possible to play to an Alexa group using routines. However, there is currently a hack that may or may not work where you can play to an Alexa group using any Alexa entity on that account. For example, to play "boyz ii men" to the "everywhere group", you can set the "media_content_id" like the following. **NOTE: The "entity_id" is set to `media_player.guest_room`(this could be any alexa device) instead of `media_player.everywhere`**
 
-```json
-{
-  "entity_id": "media_player.guest_room",
-  "media_content_id": "boyz ii men in everywhere group",
-  "media_content_type": "AMAZON_MUSIC"
-}
+<details><summary>Service example</summary>
+
+```yaml
+action: media_player.play_media
+data:
+  media_content_id: boyz ii men in everywhere group
+  media_content_type: AMAZON_MUSIC
+target:
+  entity_id: media_player.guest_room
 ```
+</details>
 
 ### Shuffle Play
 
 You can [shuffle](https://github.com/custom-components/alexa_media_player/issues/667), if supported, by mentioning shuffle at the beginning of the `media_content_id`.
 
 Please note that **Amazon seems to have removed** shuffle command as stated in the following [issue](https://github.com/custom-components/alexa_media_player/issues/1327)
-We leave the reference here as noone knows if Amazon will ever enable it again...
+We leave the reference here as no one knows if Amazon will ever enable it again...
 A possible workaround would be to play the media, enable the shuffle entity then use the media_player.media_next_track service adding some wait in the middle.
 
+<details><summary>Service example</summary>
+
 ```yaml
-entity_id: media_player.echo_show
-media_content_id: shuffle greenday
-media_content_type: AMAZON_MUSIC
+action: media_player.play_media
+data:
+  media_content_id: shuffle greenday
+  media_content_type: AMAZON_MUSIC
+target:
+  entity_id: media_player.echo_show
 ```
+</details>
 
 ### Timer
 
@@ -257,12 +284,18 @@ media_content_type: AMAZON_MUSIC
 
 You can specify the amount of seconds the music will play before stopping. **NOTE: This will only work if the target device is the playing device. If your target device will play on another device, the timer will not work.**
 
+<details><summary>Service example</summary>
+
 ```yaml
-entity_id: media_player.echo_show
-media_content_id: taylor swift
-media_content_type: AMAZON_MUSIC
-extra: {"timer": 30}
+action: media_player.play_media
+data:
+  media_content_id: taylor swift
+  media_content_type: AMAZON_MUSIC
+  extra: {"timer": 30}
+target:
+  entity_id: media_player.echo_show
 ```
+</details>
 
 ### Query errors
 
@@ -272,12 +305,13 @@ If you get errors, please check Alexa history to see if there's special parsing 
 
 [ESPN](https://community.home-assistant.io/t/echo-devices-alexa-as-media-player-testers-needed/58639/2086)
 
-```json
-{
-  "entity_id": "media_player.guest_room",
-  "media_content_id": "e._s._p._n. radio",
-  "media_content_type": "TUNEIN"
-}
+```yaml
+action: media_player.play_media
+data:
+  media_content_id: e._s._p._n. radio
+  media_content_type: TUNEIN
+target:
+  entity_id: media_player.guest_room
 ```
 
 [NPR](https://community.home-assistant.io/t/echo-devices-alexa-as-media-player-testers-needed/58639/2092)
@@ -299,12 +333,13 @@ Sounds are also available using the `media_player.play_media` service.
 
 ### Sound Examples
 
-```json
-{
-  "entity_id": "media_player.guest_room",
-  "media_content_id": "amzn_sfx_doorbell_chime_01",
-  "media_content_type": "sound"
-}
+```yaml
+action: media_player.play_media
+data:
+  media_content_id: amzn_sfx_doorbell_chime_01
+  media_content_type: sound
+target:
+  entity_id: media_player.guest_room
 ```
 
 Script sample:
