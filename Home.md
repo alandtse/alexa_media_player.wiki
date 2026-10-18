@@ -172,7 +172,7 @@ data:
   media_content_id: <start> depeche mode radio on pandora
   media_content_type: custom
 target:
-  entity_id: media_player.kitchen_echo_dor
+  entity_id: media_player.kitchen_echo_dot
 ```
 
 </details>
