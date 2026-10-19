@@ -168,9 +168,10 @@ target:
 
 `media_content_type: PANDORA` doesn't currently work.  Use `media_content-type: custom` as indicated below.
 
-In `media_content_id`, do not begin with _**play**_. "play..." on Pandora fails with "couldn't find" but the same text without _**play **_ works.
+In `media_content_id`, do not begin with _**play**_. 
+`play ...` on Pandora fails with "couldn't find" but the same text without _**play**_ works.
 
-You can optionally use `Start...` if you wish.
+You can optionally use `start ...` if you wish.
 
 ```yaml
 action: media_player.play_media
