@@ -167,7 +167,9 @@ target:
 <details> <summary>Service example</summary>
 
 `media_content_type: PANDORA` doesn't currently work.  Use `media_content-type: custom`.
+
 In `media_content_id`, do not begin with `play`. `play...` on Pandora fails with "couldn't find" but the same text without _**play **_works.
+
 You can optionally use `Start...` if you wish.
 
 ```yaml
