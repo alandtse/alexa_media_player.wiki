@@ -166,15 +166,18 @@ target:
 #### Pandora (US Only)
 <details> <summary>Service example</summary>
 
+`media_content_type: PANDORA` doesn't currently work.  Use `media_content-type: custom`.
+In `media_content_id`, do not begin with `play`. `play...` on Pandora fails with "couldn't find" but the same text without _**play **_works.
+You can optionally use `Start...` if you wish.
+
 ```yaml
 action: media_player.play_media
 data:
-  media_content_id: <start> depeche mode radio on pandora
+  media_content_id: depeche mode radio on pandora
   media_content_type: custom
 target:
   entity_id: media_player.kitchen_echo_dot
 ```
-
 </details>
 
 #### SAAVN (JIOSAAVN)
