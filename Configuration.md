@@ -197,7 +197,9 @@ First: Remove the integration from your Integrations page, under Configuration >
 `debug` logs for `alexa_media` can be enabled via the UI as follows:
 
 - Settings > Integrations > Alexa Media Player
-- three-dot-menu > Logs > Enable debug logging
+- The Overflow menu > Logs > Enable debug logging
+
+<img width="251" height="140" alt="image" src="https://github.com/user-attachments/assets/c070f030-ef94-46b8-b405-95b54d323fa3" />
 
 ### Persistent `DEBUG`
 
