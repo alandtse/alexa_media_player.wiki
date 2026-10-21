@@ -194,24 +194,32 @@ First: Remove the integration from your Integrations page, under Configuration >
 
 ## Debugging
 
-Per-session `debug` logs for `alexa_media` can be enabled via the UI as follows. If you've been asked to provide `debug` logs for the `alexapy` library, it needs to be enabled via YAML.  See **Persistent `DEBUG`** below.
+`debug` logs for `alexa_media` can be enabled via the UI as follows:
 
 - Settings > Integrations > Alexa Media Player
 - three-dot-menu > Logs > Enable debug logging
 
-Note: This enables debug logging for this session only and will revert when Home Assistant is restarted unless persistent `debug` is configured.
-
 ### Persistent `DEBUG`
 
-To have `debug` always enabled rather than just 'per session', add the following in `configuration.yaml`.
-
-- `alexapy` is the underlying library of functions and API calls the integration uses. 
-- `authcaptureproxy` is an additional library that is invoked during authentication and its debug logs are useful when troubleshooting login issues.
+`debug` can also be enabled via `configuration.yaml`.  When configured this way, it's always enabled when Home Assistant is started.  It can be disabled via the UI but will revert to `enabled` when Home Assistant restarts.
 
 ```
 logger:
   logs:
-    custom_components.alexa_media: debug
+    homeassistant.components.alexa_media: debug
+```
+
+Alternate method:
+
+```
+logger:
+  logs:
     alexapy: debug
     authcaptureproxy: debug
+    custom_components.alexa_media: debug
 ```
+
+Where:
+- `alexapy` is the underlying library of functions and API calls the integration uses. 
+- `authcaptureproxy` is an additional library that is invoked during authentication and its debug logs are useful when troubleshooting login issues.
+
