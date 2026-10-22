@@ -211,7 +211,7 @@ logger:
     homeassistant.components.alexa_media: debug
 ```
 
-Alternate method:
+Alternate method which can't be disabled via the UI:
 
 ```
 logger:
