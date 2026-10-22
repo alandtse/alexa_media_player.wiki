@@ -205,25 +205,12 @@ First: Remove the integration from your Integrations page, under Configuration >
 
 `debug` can also be enabled via `configuration.yaml`.  When configured this way, it's always enabled when Home Assistant is started.  It can be disabled via the UI but will revert to `enabled` when Home Assistant restarts.
 
-##### Note: `homeassistant.components.alexa_media` is the namespace Home Assistant uses to track the integration's debug status, not AMP's actual Python package namespace.  Specifying it this way will also include the underlying libraries `alexapy` and `authcaptureproxy`.
-
-```
-logger:
-  logs:
-    homeassistant.components.alexa_media: debug
-```
-
-Alternate method which can't be disabled via the UI:
-
+##### Note: `homeassistant.components.alexa_media` controls Home Assistant's displayed debug status, while `custom_components.alexa_media` enables actual AMP debug output. The `alexapy` and `authcaptureproxy` entries enable debugging for the underlying libraries. All four entries are required to obtain both the UI indication and complete debug logging through YAML alone.
 ```
 logger:
   logs:
     alexapy: debug
     authcaptureproxy: debug
     custom_components.alexa_media: debug
+    homeassistant.components.alexa_media: debug
 ```
-
-Where:
-- `alexapy` is the underlying library of functions and API calls the integration uses. 
-- `authcaptureproxy` is an additional library that is invoked during authentication and its debug logs are useful when troubleshooting login issues.
-
