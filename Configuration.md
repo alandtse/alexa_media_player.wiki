@@ -210,7 +210,7 @@ logger:
   logs:
     homeassistant.components.alexa_media: debug
 ```
-##### Note: homeassistant.components.alexa_media is the namespace Home Assistant uses to track the integration's debug status, not AMP's actual Python package namespace.
+##### Note: `homeassistant.components.alexa_media` is the namespace Home Assistant uses to track the integration's debug status, not AMP's actual Python package namespace.
 
 Alternate method which can't be disabled via the UI:
 
