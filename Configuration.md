@@ -196,8 +196,8 @@ First: Remove the integration from your Integrations page, under Configuration >
 
 `debug` logs for `alexa_media` (including its libraries `alexapy` and `authcaptureproxy`) can be enabled via the UI as follows:
 
-- Settings > Integrations > Alexa Media Player
-- ⋮ (overflow menu) > Logs > Enable debug logging
+- Settings → Integrations → Alexa Media Player
+- Overflow menu ( ⋮ )  → Enable debug logging
 
 <img width="251" height="140" alt="image" src="https://github.com/user-attachments/assets/c070f030-ef94-46b8-b405-95b54d323fa3" />
 
