@@ -194,7 +194,7 @@ First: Remove the integration from your Integrations page, under Configuration >
 
 ## Debugging
 
-`debug` logs for `alexa_media` can be enabled via the UI as follows:
+`debug` logs for `alexa_media` (including its libraries `alexapy` and `authcaptureproxy`) can be enabled via the UI as follows:
 
 - Settings > Integrations > Alexa Media Player
 - The Overflow menu > Logs > Enable debug logging
@@ -205,12 +205,13 @@ First: Remove the integration from your Integrations page, under Configuration >
 
 `debug` can also be enabled via `configuration.yaml`.  When configured this way, it's always enabled when Home Assistant is started.  It can be disabled via the UI but will revert to `enabled` when Home Assistant restarts.
 
+##### Note: `homeassistant.components.alexa_media` is the namespace Home Assistant uses to track the integration's debug status, not AMP's actual Python package namespace.  Specifying it this way will also include the underlying libraries `alexapy` and `authcaptureproxy`.
+
 ```
 logger:
   logs:
     homeassistant.components.alexa_media: debug
 ```
-##### Note: `homeassistant.components.alexa_media` is the namespace Home Assistant uses to track the integration's debug status, not AMP's actual Python package namespace.
 
 Alternate method which can't be disabled via the UI:
 
