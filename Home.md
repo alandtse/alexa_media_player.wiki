@@ -222,7 +222,11 @@ target:
 </details>
 
 #### Tunein
-<details> <summary>Service example</summary>
+
+TuneIn radio stations can be played using `media_player.play_media` with `media_content_type: TUNEIN`. Specify the station name as `media_content_id`.
+
+<details>
+<summary>Service examples</summary>
 
 ```yaml
 action: media_player.play_media
@@ -232,8 +236,6 @@ data:
 target:
   entity_id: media_player.guest_room
 ```
-_Please note the BBC services are not available via TUNEIN in the United Kingdom_
-_Try using a custom command instead :)_
 
 ```yaml
 action: media_player.play_media
@@ -243,7 +245,49 @@ data:
 target:
   entity_id: media_player.guest_room
 ```
+
 </details>
+
+**Regional restrictions and playback issues**
+
+Some stations available through the TuneIn website may not be available through Alexa due to regional licensing or other restrictions.
+
+*Please note that BBC services are not available via TuneIn in the United Kingdom.*
+
+If a station fails to play using `TUNEIN`, try using `media_content_type: custom` instead. This sends an Alexa-style command rather than requesting the station directly through TuneIn.
+
+<details>
+<summary>Custom command workaround</summary>
+
+```yaml
+action: media_player.play_media
+data:
+  media_content_type: custom
+  media_content_id: play BBC Radio One on TuneIn
+target:
+  entity_id: media_player.guest_room
+```
+
+Alternatively, for another station:
+
+```yaml
+action: media_player.play_media
+data:
+  media_content_type: custom
+  media_content_id: play radio paradise main mix on TuneIn
+target:
+  entity_id: media_player.guest_room
+```
+
+</details>
+
+The `custom` method may work when direct TuneIn playback fails, but it does not bypass regional licensing restrictions.
+
+If neither method works, try requesting the same station directly from your Echo using a voice command, such as:
+
+"Alexa, play Radio Paradise on TuneIn."
+
+If the voice command succeeds but playback through Home Assistant fails, please open an issue and include the station name, `media_content_id`, `media_content_type`, and relevant debug logs.
 
 ### Play in Alexa groups
 
