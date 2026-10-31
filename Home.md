@@ -263,7 +263,7 @@ If a station fails to play using `TUNEIN`, try using `media_content_type: custom
 action: media_player.play_media
 data:
   media_content_type: custom
-  media_content_id: play BBC Radio One on TuneIn
+  media_content_id: BBC Radio One on TuneIn
 target:
   entity_id: media_player.guest_room
 ```
@@ -274,9 +274,14 @@ Alternatively, for another station:
 action: media_player.play_media
 data:
   media_content_type: custom
-  media_content_id: play radio paradise main mix on TuneIn
+  media_content_id: radio paradise main mix on TuneIn
 target:
   entity_id: media_player.guest_room
+```
+
+If these fail, try using the word `play` in the `media_content_id:`:
+```
+media_content_id: play BBC Radio One on TuneIn
 ```
 
 </details>
