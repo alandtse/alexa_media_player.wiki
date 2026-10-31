@@ -279,7 +279,7 @@ target:
   entity_id: media_player.guest_room
 ```
 
-If these fail, try using the word `play` in the `media_content_id:`:
+If these fail, try using the word `play` in the `media_content_id:`
 ```
 media_content_id: play BBC Radio One on TuneIn
 ```
