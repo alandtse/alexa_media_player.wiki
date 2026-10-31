@@ -232,7 +232,7 @@ data:
 target:
   entity_id: media_player.guest_room
 ```
-_Please note the BBC services are not available via TUNEIN the United Kingdom_
+_Please note the BBC services are not available via TUNEIN in the United Kingdom_
 _Try using a custom command instead :)_
 
 ```yaml
