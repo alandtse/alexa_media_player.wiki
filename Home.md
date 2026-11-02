@@ -824,7 +824,7 @@ If you wish to uninstall this integration:
 
 ## Discover additional sensors, switches and lights
 
-Some Echo devices include the ability to control Zigbee lights directly. Alexa Media Player can be configured to add these entities to Home Assistant.
+Some Echo devices include the ability to control Zigbee lights directly. Alexa Media Player can be configured to add these and other entities to Home Assistant.
 
 ### Setup
 
