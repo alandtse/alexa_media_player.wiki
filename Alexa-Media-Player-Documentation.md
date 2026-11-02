@@ -1,4 +1,4 @@
-Welcome to the Alexa Media Player wiki! Please help us update this if you see errors or things to add.
+Welcome to the Alexa Media Player Wiki! Please help us update this if you see errors or things to add.
 - [What This Is](#what-this-is)
 - [What It Does](#what-it-does)
 - [Installation and Configuration](https://github.com/alandtse/alexa_media_player/wiki/Configuration)
