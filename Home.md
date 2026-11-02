@@ -1,7 +1,7 @@
 Welcome to the alexa media player wiki! Please help us update this if you see errors or things to add.
 - [What This Is](#what-this-is)
 - [What It Does](#what-it-does)
-- [Installation and Configuration](https://github.com/alandtse/alexa_media_player/wiki/Configuation)
+- [Installation and Configuration](https://github.com/alandtse/alexa_media_player/wiki/Configuration)
 - [Notable Additional Features](#notable-additional-features)
   * [Run Custom Command](#run-custom-command)
   * [Play Music](#play-music)
