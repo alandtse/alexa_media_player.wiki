@@ -841,9 +841,8 @@ This will add new entities for each temperature sensor and light detected. Tempe
 If you wish to uninstall this integration:
 1. Remove the integration from your Integrations page, under Configuration > Integrations.
 2. Remove any configuration from your configuration.yaml. If you do not, you will get an error message every time you restart Home Assistant that says 'error setting up alexa_media'.
-3. Click Uninstall on the component in HACS. This step will delete the custom_component files.  
-4. Manually delete any .pickle files from /config/.storage. 
-5. (>= 3.4.2) Deregister Amazon Media Player from the Alexa app under [Amazon devices](https://www.amazon.com/hz/mycd/digital-console/devicedetails?deviceFamily=ALEXA_APP) (Manage my devices).
+3. Click Uninstall on the component in HACS. This step will delete the `custom_component` files.  
+4. (>= 3.4.2) Deregister Amazon Media Player from the Alexa app under [Amazon devices](https://www.amazon.com/hz/mycd/digital-console/devicedetails?deviceFamily=ALEXA_APP) (Manage my devices).
 
 ## In development
 
