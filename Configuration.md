@@ -10,7 +10,6 @@
   * [Configure HA](#configure-ha)
     + [Integrations Page](#integrations-page)
     + [Cookie import (deprecated)](#cookie-import)
-    + [CAPTCHA challenge (issue)](#CAPTCHA-challenge)
     + [Configuration.yaml (deprecated)](#configurationyaml)
   * [`alexapy` Dependency](#alexapy-dependency)
   * [Advanced Configuration](#advanced-configuration)
@@ -62,8 +61,7 @@ Register a 2SV app with Alexa Media Player.
 Use your local URL (e.g. "http://192.168.0.123:8123/") for initial proxy callback authentication.
 
 ## Update HA Core
-It's highly recommended to always run the latest version of AMP on the latest version of HA Core. At the time of writing, this is AMP 5.0.1 and Core 2024.12.0. 
-AMP 5.0.1 will work on Core 2024.11.x but will force that Core version to use aiofiles 24.1.0 and compatibility issues could exist.  Anything older is strongly not advised and no support will be given!
+It's highly recommended to always run the latest version of AMP on the latest version of HA Core. 
 
 ## Get the files
 ### Easy Mode
@@ -122,11 +120,6 @@ For example one kind of how the UI is getting displayed is to show 3 pages. The 
 
 ### Configuration.yaml
 ** Deprecated **
-
-### CAPTCHA challenge
-**This seems to currently be an issue and is likely one of the causes for "Error 500" when setting up**
-
-Once you restart HA you **may** need to complete a CAPTCHA challenge to log in. If so, you will be prompted with a notification alert on your dashboard (on the left side).  Complete the CAPTCHA (which may require multiple pop-ups, checking email or your phone for 2FA) and restart again. If the CAPTCHA does not appear, enter anything (e.g. 123456) in the CAPTCHA field and submit. That should cause the CAPTCHA to appear. Then, you may need to enter the password, CAPTCHA, and 2FA and click submit multiple times before it is accepted. Once this is complete you should now see the `notify.alexa_media` service and media_players.
 
 ## 'alexapy' Dependency
 
