@@ -41,8 +41,7 @@ Welcome to the Alexa Media Player Wiki! Please help us update this if you see er
   * [Notifications](#notifications)
   * [clear_history service (removed)](#clear_history-service)
   * [Uninstalling Integration](#uninstalling-integration)
-  * [In development](#in-development)
-    + [Discover and control devices connected to an Echo](#discover-and-control-devices-connected-to-an-echo)
+  * [Discover additional sensors, switches and lights](#discover-additional-sensors-switches-and-lights)
       - [Setup](#setup)
       - [Limitations](#limitations)
 - [Guides](#guides)
@@ -816,39 +815,32 @@ Since the end of October 2023, this service no longer worked due to a change in 
 2. Enable deletion by voice
 * [Ask Alexa to Delete Your Voice History](https://www.amazon.com/gp/help/customer/display.html?nodeId=GYRPHMGANH7M2BNH)
 
-## Discover and control devices connected to an Echo
-
-Some recent Echo devices include an integrated temperature sensor and the ability to control Zigbee lights directly. Alexa Media Player can be configured to add these entities to Home Assistant.
-
-### Setup
-1. Install and configure Alexa Media Player as normal
-2. Go to the Integrations page in Home Assistant
-3. Press "Options" on the Alexa Media Player integration card
-4. Check the box for "Include devices connected via Echo"
-5. Press "Submit"
-
-This will add new entities for each temperature sensor and light detected. Temperature sensors will be associated to the Echo device directly and should have a name of "[Echo name] Temperature". Light entities will _not_ be associated with the Echo device and should have a name that matches their current name in the Alexa app.
-
-### Limitations
-1. This will add devices connected directly to your Echo device. It will NOT add smart devices connected to Alexa via Skills.
-2. If the emulated_hue integration is enabled, older Hue lights will be ignored and not added to HA. 
-3. Only the temperature sensor of an Echo device is currently supported
-4. If you change the state of lights via Alexa routines or via the Alexa app, you will notice an unavoidable delay before the Home Assistant entity is updated as real time or even near real time updates are impossible. This is a limitation of the Alexa API which can only be polled periodically.  The average update time is 5 minutes with a default scan interval of 60s which converts to a polling frequency of every 10 minutes and polling more frequently will likely result in the all too familiar "Too many requests" error.
-5. Alexa supports a limited number of colors and color temperatures. AMP will use the closest possible color to the requested color.
-
 ## Uninstalling Integration
 
 If you wish to uninstall this integration:
 1. Remove the integration from your Integrations page, under Configuration > Integrations.
-2. Remove any configuration from your configuration.yaml. If you do not, you will get an error message every time you restart Home Assistant that says 'error setting up alexa_media'.
-3. Click Uninstall on the component in HACS. This step will delete the `custom_component` files.  
-4. (>= 3.4.2) Deregister Amazon Media Player from the Alexa app under [Amazon devices](https://www.amazon.com/hz/mycd/digital-console/devicedetails?deviceFamily=ALEXA_APP) (Manage my devices).
+2. Click Uninstall on the component in HACS. This step will delete the `custom_component` files.  
+3. (>= 3.4.2) Deregister Amazon Media Player from the Alexa app under [Amazon devices](https://www.amazon.com/hz/mycd/digital-console/devicedetails?deviceFamily=ALEXA_APP) (Manage my devices).
 
-## In development
+## Discover additional sensors, switches and lights
 
-**PLEASE NOTE: These features are not in the main release and are for testing only. Check the [`dev` branch](https://github.com/custom-components/alexa_media_player/tree/dev) if you want to try it. We may not be able to help you with configuration questions as we'll be focusing on getting it ready for release, but appreciate bug reports.**
+Some Echo devices include the ability to control Zigbee lights directly. Alexa Media Player can be configured to add these entities to Home Assistant.
 
+### Setup
 
+1. Install and configure Alexa Media Player as normal
+2. Go to the Integrations page in Home Assistant
+3. Press "Options" on the Alexa Media Player integration card
+4. Check the box for "Include additional sensors, switches and lights"
+5. Press "Submit"
+
+This will add new entities for each discovered device. Echo Temperature sensors are automatically added regardless of the "Include devices connected via Echo" setting. These entities will _not_ be associated with the Echo device and should have a name that matches their current name in the Alexa app.
+
+### Limitations
+1. This only adds devices connected directly to your Echo device. It will NOT add smart devices connected to Alexa via Skills.
+2. If the emulated_hue integration is enabled, older Hue lights will be ignored and not added to HA. 
+3. If you change the state of lights via Alexa routines or via the Alexa app, you will notice an unavoidable delay before the Home Assistant entity is updated as real time or even near real time updates are impossible. This is a limitation of the Alexa API which can only be polled periodically.  The average update time is 5 minutes with a default scan interval of 60s which converts to a polling frequency of every 10 minutes.  Choosing to poll more frequently will likely result in the all too familiar "Too many requests" error.
+5. Alexa supports a limited number of colors and color temperatures. AMP will use the closest possible color to the requested color.
 
 # Guides
 
