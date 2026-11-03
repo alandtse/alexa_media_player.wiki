@@ -1,1 +1,0 @@
-[The page has moved.](https://github.com/custom-components/alexa_media_player/wiki/Configuration)
