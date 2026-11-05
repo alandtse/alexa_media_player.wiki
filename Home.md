@@ -397,7 +397,8 @@ target:
 Script sample:
 
 ```yaml
-###scripts.yaml
+# scripts.yaml
+
 door_bell_alexa:
   sequence:
     - action: media_player.play_media
