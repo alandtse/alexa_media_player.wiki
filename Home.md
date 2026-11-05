@@ -793,14 +793,6 @@ Additional attributes are exposed:
 
 ## Services
 
-### Notifications
-
-  - notify.alexa_media
-  - notify.alexa_media + entity_id
-  - notify.alexa_media_last_called
-
-  See [Notifications Component](https://github.com/alandtse/alexa_media_player/wiki/Configuration%3A-Notification-Component)
-
 ### alexa_media.restore_volume
 
 ### alexa_media.amazon_kids_disable
@@ -826,6 +818,14 @@ Additional attributes are exposed:
 ### alexa_media.enable_alarm
 
 ### alexa_media.disable_alarm
+
+### Notifications
+
+  - notify.alexa_media
+  - notify.alexa_media + entity_id
+  - notify.alexa_media_last_called
+
+  See [Notification Component](https://github.com/alandtse/alexa_media_player/wiki/Configuration%3A-Notification-Component)
 
 ### alexa_media.clear_history (deprecated)
 
