@@ -38,7 +38,8 @@ Welcome to the Alexa Media Player Wiki! Please help us update this if you see er
   * [Guard Mode](#guard-mode)
   * [Switches](#switches)
   * [Notifications](#notifications)
-  * [clear_history service (removed)](#clear_history-service)
+  * [Services](#services)
+    + [clear_history service (deprecated)](#clear_history-service)
   * [Uninstalling Integration](#uninstalling-integration)
   * [Discover additional sensors, switches and lights](#discover-additional-sensors-switches-and-lights)
       - [Setup](#setup)
@@ -803,7 +804,9 @@ Additional attributes are exposed:
 
 We currently only support reading Notifications.
 
-## clear_history service 
+## Services
+
+### clear_history service (deprecated)
 
 **Removed 2024-07-19**
 
