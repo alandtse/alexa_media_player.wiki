@@ -795,15 +795,15 @@ We currently only support reading Notifications.
 
 ## Services
 
-### `create_alarm`
+### `alexa_media.create_alarm`
 
-### `delete_alarm`
+### `alexa_media.delete_alarm`
 
-### `enable_alarm`
+### `alexa_media.enable_alarm`
 
-### `disable_alarm`
+### `alexa_media.disable_alarm`
 
-### `clear_history` (deprecated)
+### `alexa_media.clear_history` (deprecated)
 
 **Removed 2024-07-19**
 
