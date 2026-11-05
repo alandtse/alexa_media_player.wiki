@@ -791,19 +791,39 @@ Additional attributes are exposed:
 - recurrence - How often the alarm/reminder will recur
 - reminder - For the Reminder sensor, this it the name of the reminder
 
-We currently only support reading Notifications.
-
 ## Services
 
-### `alexa_media.create_alarm`
+### notify.alexa_media / notify.alexa_media_last_called
 
-### `alexa_media.delete_alarm`
+See Notifications
 
-### `alexa_media.enable_alarm`
+### alexa_media.restore_volume
 
-### `alexa_media.disable_alarm`
+### alexa_media.amazon_kids_disable
 
-### `alexa_media.clear_history` (deprecated)
+### alexa_media.amazon_kids_enable
+
+### alexa_media.enable_network_discovery
+
+### alexa_media.force_logout
+
+### alexa_media.get_history_records
+
+### alexa_media.update_last_called
+
+### notify.alexa_media
+
+### alexa_media.restore_volume
+
+### alexa_media.create_alarm
+
+### alexa_media.delete_alarm
+
+### alexa_media.enable_alarm
+
+### alexa_media.disable_alarm
+
+### alexa_media.clear_history (deprecated)
 
 **Removed 2024-07-19**
 
