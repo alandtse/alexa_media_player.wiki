@@ -37,7 +37,7 @@ Welcome to the Alexa Media Player Wiki! Please help us update this if you see er
   * [Switches](#switches)
   * [Notifications](#notifications)
   * [Services](#services)
-    + [clear_history](#clear_history-service-deprecated) service (deprecated)
+    + [clear_history](#clear_history-deprecated) (deprecated)
   * [Discover additional sensors, switches and lights](#discover-additional-sensors-switches-and-lights)
       - [Setup](#setup)
       - [Limitations](#limitations)
@@ -791,7 +791,7 @@ We currently only support reading Notifications.
 
 ## Services
 
-### `clear_history` service (deprecated)
+### `clear_history` (deprecated)
 
 **Removed 2024-07-19**
 
