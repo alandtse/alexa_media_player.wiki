@@ -43,7 +43,7 @@ Welcome to the Alexa Media Player Wiki! Please help us update this if you see er
     + [delete_alarm](#alexa_mediadelete_alarm)
     + [enable_alarm](#alexa_medianable_alarm)
     + [enable_alarm](#alexa_mediadisable_alarm)
-    + [clear_history](#clear_history-deprecated) (deprecated)
+    + [clear_history](#alexa_mediaclear_history-deprecated) (deprecated)
   * [Discover additional sensors, switches and lights](#discover-additional-sensors-switches-and-lights)
       - [Setup](#setup)
       - [Limitations](#limitations)
