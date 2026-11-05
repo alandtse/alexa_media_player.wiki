@@ -791,7 +791,7 @@ We currently only support reading Notifications.
 
 ## Services
 
-### `clear_history service` (deprecated)
+### `clear_history` service (deprecated)
 
 **Removed 2024-07-19**
 
