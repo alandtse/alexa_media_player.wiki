@@ -793,9 +793,13 @@ Additional attributes are exposed:
 
 ## Services
 
-### notify.alexa_media / notify.alexa_media_last_called
+### Notifications
 
-See Notifications
+  - notify.alexa_media
+  - notify.alexa_media + entity_id
+  - notify.alexa_media_last_called
+
+  See [Notifications Component](https://github.com/alandtse/alexa_media_player/wiki/Configuration%3A-Notification-Component)
 
 ### alexa_media.restore_volume
 
