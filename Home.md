@@ -33,13 +33,12 @@ Welcome to the Alexa Media Player Wiki! Please help us update this if you see er
   * [Automation routines](#alexa-routines)
   * [Triggering a skill](#triggering-a-skill)
     + [Common Skill IDs](#common-skill-ids)
-  * [Automatic updates](#automatic-updates)
-    + [HACS - Home Assistant Community Store](#hacs---home-assistant-community-store)
   * [Guard Mode](#guard-mode)
   * [Switches](#switches)
   * [Notifications](#notifications)
   * [Services](#services)
     + [clear_history service (deprecated)](#clear_history-service-deprecated)
+  * [Downloading / Updating](#downloading-updating)
   * [Uninstalling Integration](#uninstalling-integration)
   * [Discover additional sensors, switches and lights](#discover-additional-sensors-switches-and-lights)
       - [Setup](#setup)
@@ -715,16 +714,12 @@ You can find skill ID's by inspecting the JSON when navigating to https://alexa.
 
 This functionality is intended to be used with [Alexa Actions](https://github.com/keatontaylor/alexa-actions), a guide a custom skill designed to allow for actionable notifications from Home Assistant to your Alexa devices.
 
-## Automatic updates
+## Downloading / Updating
 
-### HACS - Home Assistant Community Store 
+We support [HACS](https://hacs.xyz/) as of AMP v1.3.0.
 
-(versions >= 1.3.0)
-
-We support [HACS](https://hacs.xyz/).
-
-1. Open HACS
-2. Go to the Store and search for `Alexa Media`
+1. Open HACS (HA < 2026.11.0) / Settings → Marketplace (HA >= 2026.11.0}
+2. Search for `Alexa Media`
 
 ## Guard Mode 
 
