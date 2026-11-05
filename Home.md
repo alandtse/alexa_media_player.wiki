@@ -509,15 +509,11 @@ For basic TTS notifications you do not need to create your own sensor, but it ca
 ### Sending Notifications to the Last Called Device
 
 ```yaml
-###scripts.yaml
-
-alexa_tts:
-  sequence:
-    - action: notify.alexa_media_last_called
-      data:
-        message: "YOUR MESSAGE"
-        data:
-          type: "tts"
+action: notify.alexa_media_last_called
+data:
+  message: "YOUR MESSAGE"
+  data:
+    type: "tts"
 ```
 
 ### Setting Up a Last Alexa Sensor
