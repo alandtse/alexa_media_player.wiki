@@ -39,7 +39,7 @@ Welcome to the Alexa Media Player Wiki! Please help us update this if you see er
   * [Switches](#switches)
   * [Notifications](#notifications)
   * [Services](#services)
-    + [clear_history service (deprecated)](#clear_history-service)
+    + [clear_history service (deprecated)](#clear_history-service-deprecated)
   * [Uninstalling Integration](#uninstalling-integration)
   * [Discover additional sensors, switches and lights](#discover-additional-sensors-switches-and-lights)
       - [Setup](#setup)
