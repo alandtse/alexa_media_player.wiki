@@ -1,4 +1,4 @@
-Please see [configuration](./Configuration#configure-ha) for update instructions.
+Please see [Configure HA](./Configuration#configure-ha) for update instructions.
 
 This page will has been archived as we use [automatic builds](https://github.com/custom-components/alexa_media_player/issues/372). The current changelog can be found on the [releases page](https://github.com/custom-components/alexa_media_player/releases).
 
