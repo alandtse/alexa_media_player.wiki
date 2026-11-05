@@ -38,7 +38,6 @@ Welcome to the Alexa Media Player Wiki! Please help us update this if you see er
   * [Notifications](#notifications)
   * [Services](#services)
     + [clear_history service (deprecated)](#clear_history-service-deprecated)
-  * [Downloading / Updating](#downloading-updating)
   * [Uninstalling Integration](#uninstalling-integration)
   * [Discover additional sensors, switches and lights](#discover-additional-sensors-switches-and-lights)
       - [Setup](#setup)
@@ -711,15 +710,7 @@ You can find skill ID's by inspecting the JSON when navigating to https://alexa.
 - Question of the Day: amzn1.ask.skill.0f26244c-7411-4c2c-8401-d808c57eedef
 - My Media for Alexa: amzn1.ask.skill.e4c09d45-60d3-4684-a23f-aeb8c1e28586
 
-
 This functionality is intended to be used with [Alexa Actions](https://github.com/keatontaylor/alexa-actions), a guide a custom skill designed to allow for actionable notifications from Home Assistant to your Alexa devices.
-
-## Downloading / Updating
-
-We support [HACS](https://hacs.xyz/) as of AMP v1.3.0.
-
-1. Open HACS (HA < 2026.11.0) / Settings → Marketplace (HA >= 2026.11.0}
-2. Search for `Alexa Media`
 
 ## Guard Mode 
 
@@ -757,7 +748,6 @@ I found that I needed to use my unique name plus use state: armed_away to detect
         entity_id: alarm_control_panel.alexa_guard_ # (or whatever yours is called)
       data: {}
 ```
-
 
 We do not support any Guard notifications at the moment as the Alexa API does not provide an effective way to monitor.
 
@@ -812,13 +802,6 @@ Since the end of October 2023, this service no longer worked due to a change in 
 * [HelloTech How: How to Delete Your Alexa History and Recordings](https://www.hellotech.com/guide/for/how-to-delete-alexa-history)
 2. Enable deletion by voice
 * [Ask Alexa to Delete Your Voice History](https://www.amazon.com/gp/help/customer/display.html?nodeId=GYRPHMGANH7M2BNH)
-
-## Uninstalling Integration
-
-If you wish to uninstall this integration:
-1. Remove the integration from your Integrations page, under Configuration > Integrations.
-2. Click Uninstall on the component in HACS. This step will delete the `custom_component` files.  
-3. (>= 3.4.2) Deregister Amazon Media Player from the Alexa app under [Amazon devices](https://www.amazon.com/hz/mycd/digital-console/devicedetails?deviceFamily=ALEXA_APP) (Manage my devices).
 
 ## Discover additional sensors, switches and lights
 
