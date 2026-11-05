@@ -37,10 +37,13 @@ Welcome to the Alexa Media Player Wiki! Please help us update this if you see er
   * [Switches](#switches)
   * [Notifications](#notifications)
   * [Services](#services)
-    + [create_alarm](#create_alarm)
-    + [delete_alarm](#delete_alarm)
-    + [enable_alarm](#enable_alarm)
-    + [enable_alarm](#disable_alarm)
+    + [amazon_kids_disable](#alexa_media.amazon_kids_disable)
+    + [amazon_kids_enable](#alexa_media.amazon_kids_enable)
+
+    + [create_alarm](#alexa_media.create_alarm)
+    + [delete_alarm](#alexa_media.delete_alarm)
+    + [enable_alarm](#alexa_media.nable_alarm)
+    + [enable_alarm](#alexa_media.disable_alarm)
     + [clear_history](#clear_history-deprecated) (deprecated)
   * [Discover additional sensors, switches and lights](#discover-additional-sensors-switches-and-lights)
       - [Setup](#setup)
@@ -789,11 +792,17 @@ Additional attributes are exposed:
 
 ## Services
 
-### alexa_media.restore_volume
-
 ### alexa_media.amazon_kids_disable
 
 ### alexa_media.amazon_kids_enable
+
+### alexa_media.create_alarm
+
+### alexa_media.delete_alarm
+
+### alexa_media.disable_alarm
+
+### alexa_media.enable_alarm
 
 ### alexa_media.enable_network_discovery
 
@@ -801,17 +810,9 @@ Additional attributes are exposed:
 
 ### alexa_media.get_history_records
 
-### alexa_media.update_last_called
-
 ### alexa_media.restore_volume
 
-### alexa_media.create_alarm
-
-### alexa_media.delete_alarm
-
-### alexa_media.enable_alarm
-
-### alexa_media.disable_alarm
+### alexa_media.update_last_called
 
 ### Notifications
 
@@ -819,7 +820,7 @@ Additional attributes are exposed:
   - notify.alexa_media + entity_id
   - notify.alexa_media_last_called
 
-  See [Notification Component](https://github.com/alandtse/alexa_media_player/wiki/Configuration%3A-Notification-Component)
+  See [Notification Component](https://github.com/alandtse/alexa_media_player/wiki/Configuration%3A-Notification-Component) for details.
 
 ### alexa_media.clear_history (deprecated)
 
