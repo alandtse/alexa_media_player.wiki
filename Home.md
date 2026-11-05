@@ -37,6 +37,10 @@ Welcome to the Alexa Media Player Wiki! Please help us update this if you see er
   * [Switches](#switches)
   * [Notifications](#notifications)
   * [Services](#services)
+    + [create_alarm](#create_alarm)
+    + [delete_alarm](#delete_alarm)
+    + [enable_alarm](#enable_alarm)
+    + [enable_alarm](#disable_alarm)
     + [clear_history](#clear_history-deprecated) (deprecated)
   * [Discover additional sensors, switches and lights](#discover-additional-sensors-switches-and-lights)
       - [Setup](#setup)
@@ -790,6 +794,14 @@ Additional attributes are exposed:
 We currently only support reading Notifications.
 
 ## Services
+
+### `create_alarm`
+
+### `delete_alarm`
+
+### `enable_alarm`
+
+### `disable_alarm`
 
 ### `clear_history` (deprecated)
 
