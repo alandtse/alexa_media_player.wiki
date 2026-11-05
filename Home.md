@@ -803,8 +803,6 @@ Additional attributes are exposed:
 
 ### alexa_media.update_last_called
 
-### notify.alexa_media
-
 ### alexa_media.restore_volume
 
 ### alexa_media.create_alarm
