@@ -797,17 +797,83 @@ Additional attributes are exposed:
 
 ### alexa_media.create_alarm
 
+You can create an alarm on an Echo. `time` is in the Echo's own time zone. `days` is a list of `mon`, `tue`, `wed`, `thu`, `fri`, `sat` and `sun` to repeat on; leave it out for a one-off alarm, which rings at the next occurrence of `time`.
+
+<details><summary>Service example</summary>
+
+```yaml
+action: alexa_media.create_alarm
+data:
+  entity_id: media_player.guest_room
+  time: "06:30:00"
+  days:
+    - mon
+    - wed
+```
+</details>
+
 ### alexa_media.delete_alarm
+
+You can delete an alarm. `alarm_id` is the alarm's `id` from the `sorted_all` attribute of the Echo's `sensor.<media_player>_next_alarm`.
+
+<details><summary>Service example</summary>
+
+```yaml
+action: alexa_media.delete_alarm
+data:
+  entity_id: media_player.guest_room
+  alarm_id: "{{ state_attr('sensor.guest_room_next_alarm', 'sorted_all')[0].id }}"
+```
+</details>
 
 ### alexa_media.disable_alarm
 
+You can turn an alarm off without deleting it. It takes the same `entity_id` and `alarm_id` as `alexa_media.delete_alarm`.
+
+<details><summary>Service example</summary>
+
+```yaml
+action: alexa_media.disable_alarm
+data:
+  entity_id: media_player.guest_room
+  alarm_id: "{{ state_attr('sensor.guest_room_next_alarm', 'sorted_all')[0].id }}"
+```
+</details>
+
 ### alexa_media.enable_alarm
+
+You can turn an alarm back on at its next ring time. It takes the same `entity_id` and `alarm_id` as `alexa_media.delete_alarm`. **NOTE: Alarms with a repeat the integration cannot read, such as monthly, are refused.**
+
+<details><summary>Service example</summary>
+
+```yaml
+action: alexa_media.enable_alarm
+data:
+  entity_id: media_player.guest_room
+  alarm_id: "{{ state_attr('sensor.guest_room_next_alarm', 'sorted_all')[0].id }}"
+```
+</details>
 
 ### alexa_media.enable_network_discovery
 
 ### alexa_media.force_logout
 
 ### alexa_media.get_history_records
+
+### alexa_media.repeat_last_message
+
+You can resend the last TTS message or announcement sent to an Echo with `notify.alexa_media`. An announcement keeps its title and method, and one sent to a speaker group can be repeated on any of its members. The last message is shown in the media player's `last_message`, `last_message_type` and `last_message_timestamp` attributes.
+
+**NOTE: Push notifications are not kept, and the last message is lost when Home Assistant restarts or the integration reloads.**
+
+<details><summary>Service example</summary>
+
+```yaml
+action: alexa_media.repeat_last_message
+data:
+  entity_id: media_player.guest_room
+```
+</details>
 
 ### alexa_media.restore_volume
 
