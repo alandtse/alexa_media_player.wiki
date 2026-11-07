@@ -826,20 +826,6 @@ data:
 ```
 </details>
 
-### alexa_media.disable_alarm
-
-You can turn an alarm off without deleting it. It takes the same `entity_id` and `alarm_id` as `alexa_media.delete_alarm`.
-
-<details><summary>Service example</summary>
-
-```yaml
-action: alexa_media.disable_alarm
-data:
-  entity_id: media_player.guest_room
-  alarm_id: "{{ state_attr('sensor.guest_room_next_alarm', 'sorted_all')[0].id }}"
-```
-</details>
-
 ### alexa_media.enable_alarm
 
 You can turn an alarm back on at its next ring time. It takes the same `entity_id` and `alarm_id` as `alexa_media.delete_alarm`. **NOTE: Alarms with a repeat the integration cannot read, such as monthly, are refused.**
@@ -848,6 +834,20 @@ You can turn an alarm back on at its next ring time. It takes the same `entity_i
 
 ```yaml
 action: alexa_media.enable_alarm
+data:
+  entity_id: media_player.guest_room
+  alarm_id: "{{ state_attr('sensor.guest_room_next_alarm', 'sorted_all')[0].id }}"
+```
+</details>
+
+### alexa_media.disable_alarm
+
+You can turn an alarm off without deleting it. It takes the same `entity_id` and `alarm_id` as `alexa_media.delete_alarm`.
+
+<details><summary>Service example</summary>
+
+```yaml
+action: alexa_media.disable_alarm
 data:
   entity_id: media_player.guest_room
   alarm_id: "{{ state_attr('sensor.guest_room_next_alarm', 'sorted_all')[0].id }}"
