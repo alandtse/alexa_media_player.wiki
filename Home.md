@@ -257,7 +257,7 @@ Some stations available through the TuneIn website may not be available through 
 
 *Please note that BBC services are not available via TuneIn in the United Kingdom.*
 
-If a station fails to play using `TUNEIN`, try using `media_content_type: custom` instead. This sends an Alexa-style command rather than requesting the station directly through TuneIn.
+If a station fails to play using `TUNEIN`, try using `media_content_type: custom` instead. This sends an Alexa-style command rather than requesting the station directly through TuneIn.  Note: "on tunein" needs to be appended to the `media_content_id`.
 
 <details>
 <summary>Custom command workaround</summary>
