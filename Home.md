@@ -39,10 +39,10 @@ Welcome to the Alexa Media Player Wiki! Please help us update this if you see er
   * [Services](#services)
     + [amazon_kids_enable](#alexa_mediaamazon_kids_enable)
     + [amazon_kids_disable](#alexa_mediaamazon_kids_disable)
-    + [create_alarm](#alexa_mediacreate_alarm)
-    + [delete_alarm](#alexa_mediadelete_alarm)
-    + [enable_alarm](#alexa_mediaenable_alarm)
-    + [disable_alarm](#alexa_mediadisable_alarm)
+    + [create_alarm*](#alexa_mediacreate_alarm) Coming soon!
+    + [delete_alarm*](#alexa_mediadelete_alarm) Coming soon!
+    + [enable_alarm*](#alexa_mediaenable_alarm) Coming soon!
+    + [disable_alarm*](#alexa_mediadisable_alarm) Coming soon!
     + [clear_history](#alexa_mediaclear_history-deprecated) (deprecated)
   * [Discover additional sensors, switches and lights](#discover-additional-sensors-switches-and-lights)
       - [Setup](#setup)
