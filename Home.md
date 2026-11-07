@@ -793,7 +793,32 @@ Additional attributes are exposed:
 
 ### alexa_media.amazon_kids_enable
 
+You can turn on Amazon Kids (child mode) on an Echo by assigning it to one of the household's child profiles. `child` is the child's first name as shown in the Alexa app (not case sensitive) or the profile's `directedId` (`amzn1.account...`). If two children share a first name, the first match is used; pick the child with the Echo's `select.<media_player>_amazon_kids_child` instead.
+
+<details><summary>Service example</summary>
+
+```yaml
+action: alexa_media.amazon_kids_enable
+data:
+  entity_id: media_player.kids_room
+  child: "Sam"
+```
+</details>
+
 ### alexa_media.amazon_kids_disable
+
+You can turn off Amazon Kids on an Echo. This removes its assignment to a child.
+
+<details><summary>Service example</summary>
+
+```yaml
+action: alexa_media.amazon_kids_disable
+data:
+  entity_id: media_player.kids_room
+```
+</details>
+
+Each Echo that supports Amazon Kids also gets a `binary_sensor.<media_player>_amazon_kids` that shows the current state, a `switch.<media_player>_amazon_kids` that turns it on for the child last assigned (or the first child profile), and a `select.<media_player>_amazon_kids_child` to pick the child or `None`. These entities poll every 5 minutes, so a change made with the services above or in the Alexa app can take up to 5 minutes to show.
 
 ### alexa_media.create_alarm
 
