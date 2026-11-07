@@ -37,8 +37,8 @@ Welcome to the Alexa Media Player Wiki! Please help us update this if you see er
   * [Switches](#switches)
   * [Notifications](#notifications)
   * [Services](#services)
-    + [amazon_kids_disable](#alexa_mediaamazon_kids_disable)
     + [amazon_kids_enable](#alexa_mediaamazon_kids_enable)
+    + [amazon_kids_disable](#alexa_mediaamazon_kids_disable)
     + [create_alarm](#alexa_mediacreate_alarm)
     + [delete_alarm](#alexa_mediadelete_alarm)
     + [enable_alarm](#alexa_mediaenable_alarm)
@@ -791,9 +791,9 @@ Additional attributes are exposed:
 
 ## Services
 
-### alexa_media.amazon_kids_disable
-
 ### alexa_media.amazon_kids_enable
+
+### alexa_media.amazon_kids_disable
 
 ### alexa_media.create_alarm
 
