@@ -818,7 +818,7 @@ data:
 ```
 </details>
 
-Each Echo that supports Amazon Kids also gets a `binary_sensor.<media_player>_amazon_kids` that shows the current state, a `switch.<media_player>_amazon_kids` that turns it on for the child last assigned (or the first child profile), and a `select.<media_player>_amazon_kids_child` to pick the child or `None`. These entities poll every 5 minutes, so a change made with the services above or in the Alexa app can take up to 5 minutes to show.
+Each Echo that supports Amazon Kids also gets a `binary_sensor.<media_player>_amazon_kids` that shows the current state, a `switch.<media_player>_amazon_kids` that turns it on for the child last assigned (or the first child profile), and a `select.<media_player>_amazon_kids_child` to pick the child or `None`. These entities poll every 5 minutes, so a change made in the Alexa app can take up to 5 minutes to show.
 
 ### alexa_media.create_alarm
 
