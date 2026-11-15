@@ -51,7 +51,7 @@ Welcome to the Alexa Media Player Wiki! Please help us update this if you see er
     + [update_last_called](#alexa_mediaupdate_last_called)
     + **Planned**
       - [get_history_records](#alexa_mediaget_history_records)
-    + **Deprecated**:
+    + **Deprecated**
       - [clear_history](#alexa_mediaclear_history-deprecated)
   * [Discover additional sensors, switches and lights](#discover-additional-sensors-switches-and-lights)
       - [Setup](#setup)
