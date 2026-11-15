@@ -45,11 +45,12 @@ Welcome to the Alexa Media Player Wiki! Please help us update this if you see er
     + [disable_alarm](#alexa_mediadisable_alarm)
     + [enable_network_discovery](#alexa_mediaenable_network_discovery)
     + [force_logout](#alexa_mediaforce_logout)
-    + [get_history_records](#alexa_mediaget_history_records) (planned)
     + [notify](#notifications)
     + [repeat_last_message](#alexa_mediarepeat_last_message)
     + [restore_volume](#alexa_mediarestore_volume)
     + [update_last_called](#alexa_mediaupdate_last_called)
+    + **Planned**
+      - [get_history_records](#alexa_mediaget_history_records)
     + **Deprecated**:
       - [clear_history](#alexa_mediaclear_history-deprecated)
   * [Discover additional sensors, switches and lights](#discover-additional-sensors-switches-and-lights)
