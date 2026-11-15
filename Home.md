@@ -39,11 +39,19 @@ Welcome to the Alexa Media Player Wiki! Please help us update this if you see er
   * [Services](#services)
     + [amazon_kids_enable](#alexa_mediaamazon_kids_enable)
     + [amazon_kids_disable](#alexa_mediaamazon_kids_disable)
-    + [create_alarm*](#alexa_mediacreate_alarm) Coming soon!
-    + [delete_alarm*](#alexa_mediadelete_alarm) Coming soon!
-    + [enable_alarm*](#alexa_mediaenable_alarm) Coming soon!
-    + [disable_alarm*](#alexa_mediadisable_alarm) Coming soon!
-    + [clear_history](#alexa_mediaclear_history-deprecated) (deprecated)
+    + [create_alarm](#alexa_mediacreate_alarm)
+    + [delete_alarm](#alexa_mediadelete_alarm)
+    + [enable_alarm](#alexa_mediaenable_alarm)
+    + [disable_alarm](#alexa_mediadisable_alarm)
+    + [enable_network_discovery](#alexa_mediaenable_network_discovery)
+    + [force_logout](#alexa_mediaforce_logout)
+    + [get_history_records](#alexa_mediaget_history_records) (planned)
+    + [repeat_last_message](#alexa_mediarepeat_last_message)
+    + [restore_volume](#alexa_mediarestore_volume)
+    + [update_last_called](#alexa_mediaupdate_last_called)
+    + [Notifications](#notifications)
+    Deprecated:
+    + [clear_history](#alexa_mediaclear_history-deprecated)
   * [Discover additional sensors, switches and lights](#discover-additional-sensors-switches-and-lights)
       - [Setup](#setup)
       - [Limitations](#limitations)
