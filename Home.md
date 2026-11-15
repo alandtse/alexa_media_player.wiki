@@ -881,9 +881,35 @@ data:
 
 ### alexa_media.enable_network_discovery
 
+Alexa Media Player normally performs network discovery only when the integration is first loaded. To avoid unnecessary resource usage and lengthy polling cycles, discovery is disabled after each successful run.
+
+This service re-enables network discovery for a one-time discovery pass during the next polling cycle, allowing newly added Alexa devices to be detected without reloading the integration or restarting Home Assistant.
+
+The optional email parameter can target specific Alexa accounts. If omitted, all configured Alexa Media Player accounts are included.
+
 ### alexa_media.force_logout
 
+Forces Alexa Media Player to log out of the selected Amazon Alexa account(s) and deletes their locally cached authentication session files (`.pickle`).
+
+This service is primarily intended for debugging and troubleshooting authentication issues. Removing the cached session forces the affected accounts to establish a new authenticated session before they can resume normal operation.
+
+The optional email` parameter can target specific Alexa accounts. If omitted, all configured Alexa Media Player accounts are affected.
+
+Note: This service does not remove the integration or its configuration. It should only be used when troubleshooting login or authentication problems, as affected accounts may require reauthentication through Home Assistant.
+
 ### alexa_media.get_history_records
+
+**Not yet implemented — planned feature.**
+
+Retrieves Alexa activity history records from Amazon for the selected account, providing detailed information about interactions with Alexa devices.
+
+Depending on the information available from Amazon, records may include the recognized voice command, device that received it, Alexa's response, timestamps, and activity classifications.
+
+This service is intended to support troubleshooting, diagnostics, and automations that require more detailed activity information than the existing `last_called` attribute provides.
+
+The proposed implementation may support filtering by device, date range, or activity type, along with pagination for retrieving larger histories.
+
+**Note:** The service interface, available parameters, and response format have not yet been finalized.
 
 ### alexa_media.repeat_last_message
 
@@ -902,7 +928,27 @@ data:
 
 ### alexa_media.restore_volume
 
+Restores an Alexa device's volume to its previous level before the most recent volume change made through Home Assistant.
+
+Alexa Media Player remembers the volume level whenever it is changed through the integration, allowing this service to restore the previous setting.
+
+This is particularly useful in automations that temporarily adjust the volume for announcements, notifications, or other activities and then return the device to its original volume.
+
+The required `entity_id` parameter specifies the Alexa Media Player device whose volume should be restored.
+
+**Note:** The previous volume is maintained by the integration, not retrieved from the device's volume history. Changes made outside Alexa Media Player may not be reflected in the saved value.
+
 ### alexa_media.update_last_called
+
+Forces Alexa Media Player to refresh the `last_called` information for the selected Amazon Alexa account(s).
+
+The service queries Amazon's activity history to identify the most recently used Alexa device and updates the corresponding media player entities, including their `last_called` attributes.
+
+This is particularly useful in scripts and automations that need to identify which Alexa device was most recently addressed, without waiting for the next scheduled update.
+
+The optional `email` parameter can target specific Alexa accounts. If omitted, all configured Alexa Media Player accounts are refreshed.
+
+**Note:** This service requests the latest available information from Amazon. Updates may be delayed if Amazon has not yet recorded the most recent interaction in its activity history.
 
 ### Notifications
 
@@ -925,7 +971,13 @@ Since the end of October 2023, this service no longer worked due to a change in 
 
 ## Discover additional sensors, switches and lights
 
-Some Echo devices include the ability to control Zigbee lights directly. Alexa Media Player can be configured to add these and other entities to Home Assistant.
+Some Amazon Echo devices include built-in smart home capabilities, such as Zigbee hubs, temperature sensors, and other device-specific features.
+
+Alexa Media Player can discover and expose supported devices and features as entities in Home Assistant, including sensors, switches, and lights.
+
+These additional entities allow you to monitor and control supported Alexa devices and connected smart home accessories directly from Home Assistant, making them available for dashboards, scripts, and automations.
+
+**Note:** Available entities depend on the capabilities of your Echo devices, the devices connected to Alexa, and the features currently supported by Alexa Media Player. Not all devices or features exposed in the Alexa app are necessarily available through the integration.
 
 ### Setup
 
