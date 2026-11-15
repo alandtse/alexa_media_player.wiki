@@ -50,8 +50,8 @@ Welcome to the Alexa Media Player Wiki! Please help us update this if you see er
     + [restore_volume](#alexa_mediarestore_volume)
     + [update_last_called](#alexa_mediaupdate_last_called)
     + [Notifications](#notifications)
-    Deprecated:
-    + [clear_history](#alexa_mediaclear_history-deprecated)
+    + Deprecated:
+      - [clear_history](#alexa_mediaclear_history-deprecated)
   * [Discover additional sensors, switches and lights](#discover-additional-sensors-switches-and-lights)
       - [Setup](#setup)
       - [Limitations](#limitations)
