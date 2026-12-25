@@ -1,23 +1,20 @@
 - [Installation and Configuration](#installation-and-configuration)
   * [Enable Two-Step (2SV) Verification for your Amazon account](#enable-two-step-verification-for-your-amazon-account)
     + [2SV Authenticator App Key - Required](#2sv-authenticator-app-key---required)
-  * [Update HA Core](#update-ha-core)
+  * [Update Home Assistant Core](#update-ha-core)
   * [Get the files](#get-the-files)
     + [Easy Mode](#easy-mode)
     + [Manual Mode](#manual-mode)
-  * [Configure HA](#configure-ha)
-    + [Integrations Page](#integrations-page)
-    + [Cookie import (deprecated)](#cookie-import)
-    + [Configuration.yaml (deprecated)](#configurationyaml)
+  * [Configure Home Assistant](#configure-ha)
+    + [Integrations](#integrations-page)
   * [AlexaPy Dependency](#alexapy-dependency)
-  * [Advanced Configuration](#advanced-configuration)
-    + [Configuring Inclusions OR Exclusions (versions >= 0.9.6)](#configuring-inclusions--or--exclusions)
-      - [Finding names](#finding-names)
-        * [Media players](#media-players)
-        * [Other devices](#other-devices)
-      - [Integration Page](#integration-page)
-        * [Include Devices](#include-devices)
-        * [Exclude Devices](#exclude-devices)
+  * [Configuration Options](#configuration-settings)
+    + [Configure Inclusions OR Exclusions (versions >= 0.9.6)](#configure-inclusions--or--exclusions)
+       - [Include Devices](#include-devices)
+       - [Exclude Devices](#exclude-devices)
+        * [Finding names](#finding-names)
+          - [Media players](#media-players)
+          - [Other devices](#other-devices)
   * [Scan interval (versions >= 1.0.0)](#scan-interval)
   * [Queue Delay (versions >= 2.6.0)](#queue-delay)
 - [Uninstalling Integration](#uninstalling-integration)
@@ -58,12 +55,12 @@ Register a 2SV app with Alexa Media Player.
 
 Use your local URL (e.g. "http://192.168.0.123:8123/") for initial proxy callback authentication.
 
-## Update HA Core
-It's highly recommended to always run the latest version of AMP on the latest version of HA Core. 
+## Update Home Assistant Core
+It's highly recommended to always run the latest version of AMP on the latest version of Home Assistant Core. 
 
 ## Get the files
 ### Easy Mode
-[Use HACS](https://github.com/custom-components/alexa_media_player/wiki#automatic-updates). This will also inform you when there are new releases and you can update easily. If installed this way, you can proceed to configuration either using the [Integrations Page](#Integrations-Page) or [Configuration.yaml (legacy)](#configurationyaml).
+[Use Marketplace](https://github.com/custom-components/alexa_media_player/wiki#automatic-updates). This will also inform you when there are new releases and you can update easily. If installed this way, you can proceed to configuration either using the [Integrations Page](#Integrations-Page) or [Configuration.yaml (legacy)](#configurationyaml).
 
 ### Manual Mode
 
@@ -92,12 +89,12 @@ config
 ```
 Once the files are installed, you’ll need to configure the component.
 
-## Configure HA
+## Configure Home Assistant
 
 ### Integrations Page
 > This is now the **only** method as YAML configuration has been deprecated.
 
-As of AMP 2.2.0, the component can be configured via the Integrations page in HA. 
+As of AMP 2.2.0, the component can be configured via the Integrations page in Home Assistant. 
 1. Goto the `Settings` -> `Devices and Services`. It should default to the `Integrations` tab. Alternately, navigate to `config/integrations/dashboard`
 2. On the bottom right of the page, click on the Blue `+ ADD INTEGRATION` button to add an integration.
 3. Search for `Alexa Media Player`. (If you don't see it, try refreshing your browser page to reload the cache.)
@@ -111,34 +108,27 @@ As of AMP 2.2.0, the component can be configured via the Integrations page in HA
 As just explained above, AMP is using the the login proxy method via Amazon's UI. **AMP expects the first Amazon window to be email+password and an optional second window to enter the OTP code**. If unsuccessful, it opens the 2nd window as instructed by Amazon which should be the entry of the OTP code. If the login is successful upon returning to AMP, AMP processes the cookie and continues. If however after the second window AMP has not seen a "successful login", it returns to the beginning of the sequence to start over, basically meaning an endless login loop. 
 For example one kind of how the UI is getting displayed is to show 3 pages. The first one for entering the username, the second one to enter the password and the third one would need the OTP password. But the login proxy will reset the login process after the 2nd page and return to the first login page. But the login process can be tricked by selecting something like "create a new account" with your persistent username and password. The UI will complain about a an already persistent account and now the "sign in" can be selected which then shows a page where both, username and password, can be entered.
 
+## Configuration Options
 
-
-### Cookie import
-** No longer supported**
-
-### Configuration.yaml
-** Deprecated **
-
-## AlexaPy Dependency
-
-After downloading the integration in HACS, restart twice. The first restart just installs the Alexapy dependency files in the Python libraries. The second restart is required to actually restart and run Python with the loaded dependency and is when AlexaPy actually becomes part of Python and the component is then live and useable.
-
-## Advanced Configuration
-
-### Configuring Inclusions -or- Exclusions 
+### Configure Inclusions -or- Exclusions 
 Requires >= 0.9.6
-HA now has the ability to use the [Entity Registry to disable items](https://www.home-assistant.io/blog/2019/08/28/release-98/#entity-management). That may be the preferred mechanism and we may deprecate this at any time.
+Home Assistant now has the ability to use the [Entity Registry to disable items](https://www.home-assistant.io/blog/2019/08/28/release-98/#entity-management). That may be the preferred mechanism and we may deprecate this at any time.
+
+Enter your devices during setup without spaces, comma-separated, and case-sensitive.  Quotations are **not** needed.
+```
+This Device,Alan's Alexa Apps,Stairs,Garage,Master Bedroom repeat switch
+```
 
 Starting with version 0.9.6 you have the ability to only include or only exclude devices (e.g., media_player, switch, sensor, alarm_control_panel) that will be added in Home Assistant.  **NOTE: These two filters are mutually exclusive so do not attempt to use both!  The include filter will ONLY include the exact device names you specify if they exist and nothing else! "Kitchen Echo Dot" will only include the media player and not "Kitchen Echo Dot next Alarm", etc.
 
-### Finding names
+#### Finding names
 The filters require a case-sensitive name.  You can discover the name by looking at the `developer-tools/state` in Home Assistant and reviewing the `friendly_name` attribute.  If you ever want to determine if a device is being filtered (e.g., you use `include_devices` and don't see a new entity), you can discover what is being excluded by enabling debug logging on `alexa_media.helpers` and searching for the `Excluding device:` line.
 ```
 2019-09-04 02:08:11 DEBUG (MainThread) [custom_components.alexa_media.helpers] a******e@g*******m: Excluding device: <Entity Guest Room shuffle switch: off>
 ```
 The entity being excluded is "Guest Room shuffle switch".
 
-#### Media players
+###### Media players
 The configuration file needs the Amazon name and **not** the homeassistant entity_id.  To find the Amazon name, check the Alexa app or get it from the raw json from [here (update to your region url](https://alexa.amazon.com/api/devices-v2/device). 
  Specifically, look for the “accountName” attribute in the json response.
 
@@ -146,26 +136,21 @@ The configuration file needs the Amazon name and **not** the homeassistant entit
 {"devices":[{"accountName":"Kitchen"},  {"accountName":"Stairs"}]}
 ```
 
-#### Other devices
-The configuration file needs the HA friendly name. Alexa Guard includes the last 5 digits of the serial number and is admittedly difficult to find without using debug logs. The other switches should follow a standard naming convention, e.g. “Echo Bedroom do not disturb switch”, “Echo Bedroom repeat switch”, “Echo Bedroom shuffle switch”.
-
-### Integration Page
-Enter your devices during setup without spaces, comma-separated, and case-sensitive.  Quotations are **not** needed.
-```
-This Device,Alan's Alexa Apps,Stairs,Garage,Master Bedroom repeat switch
-```
+###### Other devices
+The configuration file needs the Home Assistant friendly name. Alexa Guard includes the last 5 digits of the serial number and is admittedly difficult to find without using debug logs. The other switches should follow a standard naming convention, e.g. “Echo Bedroom do not disturb switch”, “Echo Bedroom repeat switch”, “Echo Bedroom shuffle switch”.
 
 #### Include Devices
 
-Devices specified here will be the **ONLY** ones which the integration will include and add to HA (if they exist).
+Devices specified here will be the **ONLY** ones which the integration will include and add to Home Assistant (if they exist).
 Use a comma separated list for multiple devices. Please note it is case sensitive as well as exact match. If you include an Echo media player device, you will also need to specify their associated switches and sensors (I.e. do not disturb, repeat, shuffle, alarm, reminder, timer) or they will not be included with the media player.
 **This entry takes precedence over `exclude_devices`. You cannot use both!**
 
 #### Exclude Devices
 
-Devices specified here will be excluded from the available devices discovered and will not be added to HA.
+**Note: This entry is ignored if `include_devices` is specified**
+
+Devices specified here will be excluded from the available devices discovered and will not be added to Home Assistant.
 Use a comma separated list for multiple devices. Please note it is case sensitive.
-**This entry only works if `include_devices` is not used**
 
 #### Multiple Command Queue Delay 
 Requires >= 2.6.0
@@ -187,8 +172,8 @@ Note: Ensure the Home Assistant logging level for Alexa Media Player (and it's A
 
 # Uninstalling Integration
 
-If you wish to uninstall this integration, you can click Uninstall on the component in HACS.
-First: Remove the integration from your Integrations page, under Configuration > Integrations to avoid an error condition: 'error setting up alexa_media' when you restart HA after you've uninstalled via HACS.
+If you wish to uninstall this integration, you can click Uninstall on the component in Marketpplace.
+First: Remove the integration from your Integrations page, under Configuration > Integrations to avoid an error condition: 'error setting up alexa_media' when you restart Home Assistant after you've uninstalled via Marketplace.
 
 # Troubleshooting
 
