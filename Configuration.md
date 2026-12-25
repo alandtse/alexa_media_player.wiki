@@ -161,15 +161,18 @@ Requires >= 2.6.0
 Queue delay controls how long each command will wait to queue up other commands. This will help reduce `too many requests errors` but will delay running the command. The default is 1.5 seconds. 0 seconds will result in no queuing behavior.
 
 ### Include additional sensors, switches and lights
-Default: Enabled
+[Default: Enabled]
+
 Enables discovery of lights, switches, contact sensors and battery sensors exposed by Alexa and Alexa skills.
 
 ### Include Alexa shopping and to-do lists
-Default: Enabled
+[Default: Enabled]
+
 Enables discovery and synchronized Alexa shopping, to-do and custom lists. Disable to prevent list-related API requests and Alexa lists appearing in Home Assistant.
 
 ### Advanced Debug
-Default: Disabled
+[Default: Disabled]
+
 Enables very verbose, trace-level logging for advanced troubleshooting and is _**not recommended for normal operation due to increased log volume.**_
 Note: Ensure the Home Assistant logging level for Alexa Media Player (and it's AlexaPy API library) is set to DEBUG for full output.
 
