@@ -9,7 +9,7 @@
     + [Integrations](#integrations-page)
       * [AlexaPy Dependency](#alexapy-dependency)
   * [Configuration Options](#configuration-options)
-    + [Configure Inclusions OR Exclusions (versions >= 0.9.6)](#configure-inclusions--or--exclusions)
+    + [Configuring Inclusions OR Exclusions (versions >= 0.9.6)](#configuring-inclusions--or--exclusions)
       - [Include Devices](#include-devices)
       - [Exclude Devices](#exclude-devices)
       - [Finding names](#finding-names)
@@ -113,7 +113,7 @@ For example one kind of how the UI is getting displayed is to show 3 pages. The 
 
 ## Configuration Options
 
-#### Configure Inclusions -or- Exclusions 
+#### Configuring Inclusions -or- Exclusions 
 Requires >= 0.9.6
 Home Assistant now has the ability to use the [Entity Registry to disable items](https://www.home-assistant.io/blog/2019/08/28/release-98/#entity-management). That may be the preferred mechanism and we may deprecate this at any time.
 
@@ -124,14 +124,14 @@ This Device,Alan's Alexa Apps,Stairs,Garage,Master Bedroom repeat switch
 
 Starting with version 0.9.6 you have the ability to only include or only exclude devices (e.g., media_player, switch, sensor, alarm_control_panel) that will be added in Home Assistant.  **NOTE: These two filters are mutually exclusive so do not attempt to use both!  The include filter will ONLY include the exact device names you specify if they exist and nothing else! "Kitchen Echo Dot" will only include the media player and not "Kitchen Echo Dot next Alarm", etc.
 
-#### Finding names
+##### Finding names
 The filters require a case-sensitive name.  You can discover the name by looking at the `developer-tools/state` in Home Assistant and reviewing the `friendly_name` attribute.  If you ever want to determine if a device is being filtered (e.g., you use `include_devices` and don't see a new entity), you can discover what is being excluded by enabling debug logging on `alexa_media.helpers` and searching for the `Excluding device:` line.
 ```
 2019-09-04 02:08:11 DEBUG (MainThread) [custom_components.alexa_media.helpers] a******e@g*******m: Excluding device: <Entity Guest Room shuffle switch: off>
 ```
 The entity being excluded is "Guest Room shuffle switch".
 
-#### Media players
+##### Media players
 The configuration file needs the Amazon name and **not** the homeassistant entity_id.  To find the Amazon name, check the Alexa app or get it from the raw json from [here (update to your region url](https://alexa.amazon.com/api/devices-v2/device). 
  Specifically, look for the “accountName” attribute in the json response.
 
