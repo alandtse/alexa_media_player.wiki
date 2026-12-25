@@ -8,7 +8,7 @@
   * [Configure Home Assistant](#configure-ha)
     + [Integrations](#integrations-page)
       * [AlexaPy Dependency](#alexapy-dependency)
-  * [Configuration Options](#configuration-settings)
+  * [Configuration Options](#configuration-options)
     + [Configure Inclusions OR Exclusions (versions >= 0.9.6)](#configure-inclusions--or--exclusions)
       - [Include Devices](#include-devices)
       - [Exclude Devices](#exclude-devices)
