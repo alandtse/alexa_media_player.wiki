@@ -119,8 +119,10 @@ Home Assistant has the ability to use the [Entity Registry to disable items](htt
 
 Enter your device names (case insensitive) as a CSV list (comma separated without spaces)
 _**Do not use quotation marks!**_
+
+Example:
 ```
-This Device,Alan's Alexa Apps,Stairs,Garage,Master Bedroom repeat switch
+this device,alan's alexa apps,stairs,garage,master bedroom repeat switch
 ```
 
 Starting with version 0.9.6 you have the ability to only include or only exclude devices (e.g., media_player, switch, sensor, alarm_control_panel) that will be added in Home Assistant.  **NOTE: These two filters are mutually exclusive so do not attempt to use both!  The include filter will ONLY include the exact device names you specify if they exist and nothing else! "Kitchen Echo Dot" will only include the media player and not "Kitchen Echo Dot next Alarm", etc.
