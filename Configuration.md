@@ -114,9 +114,10 @@ For example one kind of how the UI is getting displayed is to show 3 pages. The 
 
 #### Configuring Inclusions -or- Exclusions 
 Requires >= 0.9.6
-Home Assistant now has the ability to use the [Entity Registry to disable items](https://www.home-assistant.io/blog/2019/08/28/release-98/#entity-management). That may be the preferred mechanism and we may deprecate this at any time.
+Home Assistant has the ability to use the [Entity Registry to disable items](https://www.home-assistant.io/blog/2019/08/28/release-98/#entity-management) and is the preferred mechanism.
 
-Enter your devices during setup without spaces, comma-separated, and case-sensitive.  Quotations are **not** needed.
+Enter your device names (case insensitive) as a CSV list (comma separated without spaces)
+_**Do not use quotation marks!**_
 ```
 This Device,Alan's Alexa Apps,Stairs,Garage,Master Bedroom repeat switch
 ```
