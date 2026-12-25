@@ -115,25 +115,24 @@ For example one kind of how the UI is getting displayed is to show 3 pages. The 
 #### Configuring Inclusions -or- Exclusions 
 Requires >= 0.9.6
 
-Home Assistant has the ability to use the [Entity Registry to disable items](https://www.home-assistant.io/blog/2019/08/28/release-98/#entity-management) and is the preferred mechanism.
+_**Home Assistant has the ability to use the [Entity Registry to disable items](https://www.home-assistant.io/blog/2019/08/28/release-98/#entity-management) and is the preferred mechanism.**_
+
+You have the ability to include _**or**_ exclude devices (e.g., media_player, switch, sensor, alarm_control_panel) that will be added in Home Assistant.  
 
 Enter your device names (case insensitive) as a CSV list (comma separated without spaces)
 _**Do not use quotation marks!**_
+
+The include filter will ONLY include the exact device names you specify if they exist and nothing else!
+
+"kitchen echo dot" will only include the media player but won't include "kitchen echo dot next alarm", etc.
+
+_**Note: Wildcards are not supported**_
 
 Example:
 ```
 this device,alan's alexa apps,stairs,garage,master bedroom repeat switch
 ```
-
-Starting with version 0.9.6 you have the ability to only include or only exclude devices (e.g., media_player, switch, sensor, alarm_control_panel) that will be added in Home Assistant.  
-
-**NOTE: These two filters are mutually exclusive so do not attempt to use both!
-
-The include filter will ONLY include the exact device names you specify if they exist and nothing else!
-
-"Kitchen Echo Dot" will only include the media player but won't include "Kitchen Echo Dot next Alarm", etc.
-
-_**Note: Wildcards are not supported**_
+**NOTE: The two filters are mutually exclusive so do not attempt to use both!
 
 ### Include Devices
 
