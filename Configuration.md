@@ -9,7 +9,7 @@
     + [Integrations Page](#integrations-page)
     + [Cookie import (deprecated)](#cookie-import)
     + [Configuration.yaml (deprecated)](#configurationyaml)
-  * [`alexapy` Dependency](#alexapy-dependency)
+  * [AlexaPy Dependency](#alexapy-dependency)
   * [Advanced Configuration](#advanced-configuration)
     + [Configuring Inclusions OR Exclusions (versions >= 0.9.6)](#configuring-inclusions--or--exclusions)
       - [Finding names](#finding-names)
@@ -119,9 +119,9 @@ For example one kind of how the UI is getting displayed is to show 3 pages. The 
 ### Configuration.yaml
 ** Deprecated **
 
-## 'alexapy' Dependency
+## AlexaPy Dependency
 
-After downloading the integration in HACS, restart twice. The first restart just installs the `alexapy` dependency files in the Python libraries. The second restart is required to actually restart and run Python with the loaded dependency and is when 'alexapy' actually becomes part of Python and the component is then live and useable.
+After downloading the integration in HACS, restart twice. The first restart just installs the Alexapy dependency files in the Python libraries. The second restart is required to actually restart and run Python with the loaded dependency and is when AlexaPy actually becomes part of Python and the component is then live and useable.
 
 ## Advanced Configuration
 
