@@ -131,7 +131,7 @@ The filters require a case-sensitive name.  You can discover the name by looking
 ```
 The entity being excluded is "Guest Room shuffle switch".
 
-###### Media players
+#### Media players
 The configuration file needs the Amazon name and **not** the homeassistant entity_id.  To find the Amazon name, check the Alexa app or get it from the raw json from [here (update to your region url](https://alexa.amazon.com/api/devices-v2/device). 
  Specifically, look for the “accountName” attribute in the json response.
 
@@ -139,7 +139,7 @@ The configuration file needs the Amazon name and **not** the homeassistant entit
 {"devices":[{"accountName":"Kitchen"},  {"accountName":"Stairs"}]}
 ```
 
-###### Other devices
+#### Other devices
 The configuration file needs the Home Assistant friendly name. Alexa Guard includes the last 5 digits of the serial number and is admittedly difficult to find without using debug logs. The other switches should follow a standard naming convention, e.g. “Echo Bedroom do not disturb switch”, “Echo Bedroom repeat switch”, “Echo Bedroom shuffle switch”.
 
 #### Include Devices
