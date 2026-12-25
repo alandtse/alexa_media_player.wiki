@@ -139,7 +139,7 @@ The configuration file needs the Amazon name and **not** the homeassistant entit
 {"devices":[{"accountName":"Kitchen"},  {"accountName":"Stairs"}]}
 ```
 
-#### Other devices
+##### Other devices
 The configuration file needs the Home Assistant friendly name. Alexa Guard includes the last 5 digits of the serial number and is admittedly difficult to find without using debug logs. The other switches should follow a standard naming convention, e.g. “Echo Bedroom do not disturb switch”, “Echo Bedroom repeat switch”, “Echo Bedroom shuffle switch”.
 
 ### Include Devices
