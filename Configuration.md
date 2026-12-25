@@ -15,7 +15,7 @@
       - [Finding names](#finding-names)
           - [Media players](#media-players)
           - [Other devices](#other-devices)
-    + [Queue Delay](#queue-delay)
+    + [Queue Delay](#queue-delay-multiple-commands)
     + [Include additional sensors, switches and lights](#include-additional-sensors-switches-and-lights)
     + [Include Alexa shopping and to-do lists](#include-alexa-shopping-and-to-do-lists)
     + [Advanced debug](#advanced-debug)
