@@ -15,8 +15,7 @@
       - [Finding names](#finding-names)
           - [Media players](#media-players)
           - [Other devices](#other-devices)
-    + [Scan interval (versions >= 1.0.0)](#scan-interval)
-    + [Queue Delay (versions >= 2.6.0)](#queue-delay)
+    + [Queue Delay](#queue-delay)
     + [Include additional sensors, switches and lights](#include-additional-sensors-switches-and-lights)
     + [Include Alexa shopping and to-do lists](#include-alexa-shopping-and-to-do-lists)
     + [Advanced debug](#advanced-debug)
@@ -155,7 +154,7 @@ The configuration file needs the Amazon name and **not** the homeassistant entit
 ##### Other devices
 The configuration file needs the Home Assistant friendly name. Alexa Guard includes the last 5 digits of the serial number and is admittedly difficult to find without using debug logs. The other switches should follow a standard naming convention, e.g. “Echo Bedroom do not disturb switch”, “Echo Bedroom repeat switch”, “Echo Bedroom shuffle switch”.
 
-### Multiple Command Queue Delay 
+### Queue Delay (multiple commands)
 Requires >= 2.6.0
 
 Queue delay controls how long each command will wait to queue up other commands. This will help reduce `too many requests errors` but will delay running the command. The default is 1.5 seconds. 0 seconds will result in no queuing behavior.
