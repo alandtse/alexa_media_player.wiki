@@ -113,7 +113,7 @@ For example one kind of how the UI is getting displayed is to show 3 pages. The 
 
 ## Configuration Options
 
-### Configure Inclusions -or- Exclusions 
+#### Configure Inclusions -or- Exclusions 
 Requires >= 0.9.6
 Home Assistant now has the ability to use the [Entity Registry to disable items](https://www.home-assistant.io/blog/2019/08/28/release-98/#entity-management). That may be the preferred mechanism and we may deprecate this at any time.
 
@@ -142,33 +142,33 @@ The configuration file needs the Amazon name and **not** the homeassistant entit
 #### Other devices
 The configuration file needs the Home Assistant friendly name. Alexa Guard includes the last 5 digits of the serial number and is admittedly difficult to find without using debug logs. The other switches should follow a standard naming convention, e.g. “Echo Bedroom do not disturb switch”, “Echo Bedroom repeat switch”, “Echo Bedroom shuffle switch”.
 
-#### Include Devices
+### Include Devices
 
 Devices specified here will be the **ONLY** ones which the integration will include and add to Home Assistant (if they exist).
 Use a comma separated list for multiple devices. Please note it is case sensitive as well as exact match. If you include an Echo media player device, you will also need to specify their associated switches and sensors (I.e. do not disturb, repeat, shuffle, alarm, reminder, timer) or they will not be included with the media player.
 **This entry takes precedence over `exclude_devices`. You cannot use both!**
 
-#### Exclude Devices
+### Exclude Devices
 
 **Note: This entry is ignored if `include_devices` is specified**
 
 Devices specified here will be excluded from the available devices discovered and will not be added to Home Assistant.
 Use a comma separated list for multiple devices. Please note it is case sensitive.
 
-#### Multiple Command Queue Delay 
+### Multiple Command Queue Delay 
 Requires >= 2.6.0
 
 Queue delay controls how long each command will wait to queue up other commands. This will help reduce `too many requests errors` but will delay running the command. The default is 1.5 seconds. 0 seconds will result in no queuing behavior.
 
-#### Include additional sensors, switches and lights
+### Include additional sensors, switches and lights
 Default: Enabled
 Enables discovery of lights, switches, contact sensors and battery sensors exposed by Alexa and Alexa skills.
 
-#### Include Alexa shopping and to-do lists
+### Include Alexa shopping and to-do lists
 Default: Enabled
 Enables discovery and synchronized Alexa shopping, to-do and custom lists. Disable to prevent list-related API requests and Alexa lists appearing in Home Assistant.
 
-#### Advanced Debug
+### Advanced Debug
 Default: Disabled
 Enables very verbose, trace-level logging for advanced troubleshooting and is _**not recommended for normal operation due to increased log volume.**_
 Note: Ensure the Home Assistant logging level for Alexa Media Player (and it's AlexaPy API library) is set to DEBUG for full output.
