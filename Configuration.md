@@ -167,16 +167,23 @@ Devices specified here will be excluded from the available devices discovered an
 Use a comma separated list for multiple devices. Please note it is case sensitive.
 **This entry only works if `include_devices` is not used**
 
-#### Polling interval 
-Requires  >= 1.0.0
-The default scan_interval has been increased from 30 seconds to 60 seconds and is now configurable. There is still a non-user configurable hard limiter at 15 seconds.
-
-**Please be careful as each additional Alexa device on your network will contact Amazon and excessive flooding may result in Amazon throttling your account.**  As of 1.0.0, we have implemented countermeasures so media players will stop polling when idle. Polling will resume automatically if controlled via voice or through HA. 
-
 #### Multiple Command Queue Delay 
 Requires >= 2.6.0
 
 Queue delay controls how long each command will wait to queue up other commands. This will help reduce `too many requests errors` but will delay running the command. The default is 1.5 seconds. 0 seconds will result in no queuing behavior.
+
+#### Include additional sensors, switches and lights
+Default: Enabled
+Enables discovery of lights, switches, contact sensors and battery sensors exposed by Alexa and Alexa skills.
+
+#### Include Alexa shopping and to-do lists
+Default: Enabled
+Enables discovery and synchronized Alexa shopping, to-do and custom lists. Disable to prevent list-related API requests and Alexa lists appearing in Home Assistant.
+
+#### Advanced Debug
+Default: Disabled
+Enables very verbose, trace-level logging for advanced troubleshooting and is _**not recommended for normal operation due to increased log volume.**_
+Note: Ensure the Home Assistant logging level for Alexa Media Player (and it's AlexaPy API library) is set to DEBUG for full output.
 
 # Uninstalling Integration
 
