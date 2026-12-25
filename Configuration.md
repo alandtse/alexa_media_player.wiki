@@ -126,13 +126,13 @@ The include filter will ONLY include the exact device names you specify if they 
 
 "kitchen echo dot" will only include the media player but won't include "kitchen echo dot next alarm", etc.
 
-_**Note: Wildcards are not supported**_
+_**Note: Wildcards are not supported!**_
 
 Example:
 ```
 this device,alan's alexa apps,stairs,garage,master bedroom repeat switch
 ```
-**NOTE: The two filters are mutually exclusive so do not attempt to use both!
+_**Note: The two filters are mutually exclusive so only use one or the other!**_
 
 ### Include Devices
 
